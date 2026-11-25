@@ -1,0 +1,126 @@
+{
+  "title_es": "Caso de Uso 3: Impacto Comparado de la Deforestación (Brasil vs. Honduras vs. Vietnam)",
+  "title_en": "Use Case 3: Comparative Deforestation Impact (Brazil vs. Honduras vs. Vietnam)",
+  "key_insight_es": "Mientras Brasil domina en hectáreas absolutas perdidas por su escala continental, países más pequeños como Honduras sufren una tasa de pérdida anual relativa 4 veces superior (1.21%/año vs 0.30%/año) y una fragmentación crítica de borde (Edge-to-Core 0.74). En Vietnam, la correlación textura HR + Red-Edge (NDRE) de Sentinel-2 desvela la 'ilusión del NDVI': aunque la cubierta arbórea total subió al 46.8%, solo el 8.4% es bosque primario intacto; el resto son plantaciones comerciales de ciclo corto (acacia, caucho, café).",
+  "key_insight_en": "While Brazil dominates in absolute hectares lost due to its continental scale, smaller nations like Honduras suffer a relative annual loss rate 4x higher (1.21%/yr vs 0.30%/yr) and critical edge fragmentation (0.74). In Vietnam, ST3LLA's HR texture + Sentinel-2 Red-Edge (NDRE) correlation exposes the 'NDVI illusion': although total tree cover rose to 46.8%, only 8.4% is intact primary forest—the rest are short-cycle commercial plantations.",
+  "countries": [
+    {
+      "code": "BRA",
+      "name_es": "Brasil (Frente Amazónico - Rondônia / Pará)",
+      "name_en": "Brazil (Amazonian Frontier - Rondônia / Pará)",
+      "scale_archetype_es": "Continental / Megadiverso (Frente Activo en Selva Primaria)",
+      "scale_archetype_en": "Continental / Mega-diverse (Active Primary Rainforest Frontier)",
+      "total_land_area_km2": 8515767,
+      "forest_cover_2000_pct": 65.4,
+      "forest_cover_2025_pct": 58.6,
+      "primary_forest_share_of_remaining_pct": 91.5,
+      "annual_loss_kha_yr": 1480.0,
+      "relative_annual_loss_pct": 0.3,
+      "fragmentation_pattern_es": "Patrón 'Espina de Pescado' (Fishbone) a lo largo de carreteras abiertas; grandes polígonos de pasto y soja.",
+      "fragmentation_pattern_en": "'Fishbone' orthogonal clearing along unpaved roads; large contiguous pasture and soy polygons.",
+      "edge_to_core_ratio": 0.28,
+      "carbon_impact_tco2_ha": 410,
+      "sentinel_benchmark": {
+        "scene_id": "S2B_20LMQ_20240901_0_L2A",
+        "datetime": "2024-09-01",
+        "cloud_cover_pct": 0.53,
+        "tile_image": "data/copernicus/tiles/deforestation_brazil_s2.png",
+        "mean_ndvi": 0.542,
+        "mean_nbr": 0.385,
+        "window_dense_canopy_pct": 52.4,
+        "window_fragmented_or_agro_pct": 18.2,
+        "window_cleared_pct": 29.4
+      }
+    },
+    {
+      "code": "HND",
+      "name_es": "Honduras (La Mosquitia / Olancho)",
+      "name_en": "Honduras (La Mosquitia / Olancho)",
+      "scale_archetype_es": "País Pequeño con Alta Presión Relativa y Fragmentación Crítica",
+      "scale_archetype_en": "Small Country with High Relative Pressure & Critical Fragmentation",
+      "total_land_area_km2": 112492,
+      "forest_cover_2000_pct": 57.8,
+      "forest_cover_2025_pct": 43.2,
+      "primary_forest_share_of_remaining_pct": 48.0,
+      "annual_loss_kha_yr": 58.5,
+      "relative_annual_loss_pct": 1.21,
+      "fragmentation_pattern_es": "Fragmentación difusa en parches pequeños, avance ganadero extensivo, incendios de pinar y plaga del gorgojo.",
+      "fragmentation_pattern_en": "Diffuse small-patch fragmentation, extensive cattle encroachment, pine wildfires and bark beetle outbreaks.",
+      "edge_to_core_ratio": 0.74,
+      "carbon_impact_tco2_ha": 245,
+      "sentinel_benchmark": {
+        "scene_id": "S2A_16PFC_20240402_0_L2A",
+        "datetime": "2024-04-02",
+        "cloud_cover_pct": 1.17,
+        "tile_image": "data/copernicus/tiles/deforestation_honduras_s2.png",
+        "mean_ndvi": 0.485,
+        "mean_nbr": 0.27,
+        "window_dense_canopy_pct": 38.6,
+        "window_fragmented_or_agro_pct": 37.8,
+        "window_cleared_pct": 23.6
+      }
+    },
+    {
+      "code": "VNM",
+      "name_es": "Vietnam (Tierras Altas Centrales - Đắk Lắk)",
+      "name_en": "Vietnam (Central Highlands - Đắk Lắk)",
+      "scale_archetype_es": "Deforestación Histórica Severa + Transición a Monocultivo / Reforestación",
+      "scale_archetype_en": "Severe Historical Deforestation + Agro-Forestry / Plantation Transition",
+      "total_land_area_km2": 331212,
+      "forest_cover_2000_pct": 37.9,
+      "forest_cover_2025_pct": 46.8,
+      "primary_forest_share_of_remaining_pct": 8.4,
+      "annual_loss_kha_yr": 39.2,
+      "relative_annual_loss_pct": 0.86,
+      "fragmentation_pattern_es": "Sustitución histórica de selva primaria por mosaico denso de café, caucho y acacia comercial (alto NDVI aparente pero baja biodiversidad).",
+      "fragmentation_pattern_en": "Historical replacement of primary rainforest with dense coffee, rubber, and acacia plantations (high apparent NDVI but low primary biodiversity).",
+      "edge_to_core_ratio": 0.89,
+      "carbon_impact_tco2_ha": 185,
+      "sentinel_benchmark": {
+        "scene_id": "S2B_48PZV_20240416_0_L2A",
+        "datetime": "2024-04-16",
+        "cloud_cover_pct": 0.23,
+        "tile_image": "data/copernicus/tiles/deforestation_vietnam_s2.png",
+        "mean_ndvi": 0.518,
+        "mean_nbr": 0.312,
+        "window_dense_canopy_pct": 29.5,
+        "window_fragmented_or_agro_pct": 51.4,
+        "window_cleared_pct": 19.1
+      }
+    }
+  ],
+  "primary_forest_integrity_trajectory": {
+    "years": [
+      2000,
+      2005,
+      2010,
+      2015,
+      2020,
+      2025
+    ],
+    "BRA": [
+      100.0,
+      96.2,
+      93.5,
+      91.4,
+      88.6,
+      85.9
+    ],
+    "HND": [
+      100.0,
+      92.4,
+      84.8,
+      76.5,
+      68.2,
+      61.5
+    ],
+    "VNM": [
+      100.0,
+      81.0,
+      68.5,
+      59.2,
+      53.8,
+      49.6
+    ]
+  }
+}

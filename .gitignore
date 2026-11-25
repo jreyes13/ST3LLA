@@ -4,3 +4,9 @@
 *.swp
 __pycache__/
 *.pyc
+
+.venv/
+__pycache__/
+*.tif
+*.tiff
+data/copernicus/raw_arrays/

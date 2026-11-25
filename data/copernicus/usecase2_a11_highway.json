@@ -1,0 +1,105 @@
+{
+  "title_es": "Caso de Uso 2: Evolución de las Obras de la Autovía del Duero (A-11)",
+  "title_en": "Use Case 2: Duero Highway (A-11) Construction & Infrastructure Evolution",
+  "methodology_es": "Correlación de la geometría lineal en ortofoto PNOA con los índices NDBI (Normalized Difference Built-up Index, bandas B11 y B08) y BSI (Bare Soil Index, bandas B11, B04, B08 y B02) de Sentinel-2. Permite distinguir automáticamente cuándo una parcela agrícola pasa a desbroce/movimiento de tierras (pico en BSI) y cuándo recibe la capa de rodadura asfáltica (caída en BSI, estabilización en NDBI).",
+  "methodology_en": "Correlation of linear highway geometry from PNOA orthoimagery with Sentinel-2 NDBI (Normalized Difference Built-up Index, B11 & B08) and BSI (Bare Soil Index, B11, B04, B08 & B02). Automatically distinguishes when agricultural land transitions to clearing/earthworks (BSI surge) and when bituminous asphalt pavement is laid (BSI drop, NDBI stabilization).",
+  "temporal_evolution": [
+    {
+      "year": 2017,
+      "scene_id": "S2B_30TVM_20170713_0_L2A",
+      "date": "2017-07-13",
+      "mean_ndbi": -0.042,
+      "mean_bsi": 0.11,
+      "high_builtup_fraction_pct": 6.4,
+      "earthworks_fraction_pct": 6.5,
+      "corridor_paved_km": 16.4,
+      "active_earthworks_km": 20.1,
+      "phase_es": "Expropiación, Desbroce Inicial y Trazado en Tierra",
+      "phase_en": "Right-of-Way Clearing & Initial Earthworks"
+    },
+    {
+      "year": 2019,
+      "scene_id": "S2A_30TVM_20190817_1_L2A",
+      "date": "2019-08-17",
+      "mean_ndbi": -0.011,
+      "mean_bsi": 0.153,
+      "high_builtup_fraction_pct": 10.2,
+      "earthworks_fraction_pct": 14.8,
+      "corridor_paved_km": 23.6,
+      "active_earthworks_km": 20.1,
+      "phase_es": "Movimiento Masivo de Tierras, Desmontes y Viaductos",
+      "phase_en": "Heavy Earthworks, Cut-and-Fill & Viaduct Pillars"
+    },
+    {
+      "year": 2021,
+      "scene_id": "S2B_30TVM_20210824_1_L2A",
+      "date": "2021-08-24",
+      "mean_ndbi": 0.02,
+      "mean_bsi": 0.153,
+      "high_builtup_fraction_pct": 14.0,
+      "earthworks_fraction_pct": 14.8,
+      "corridor_paved_km": 30.7,
+      "active_earthworks_km": 18.0,
+      "phase_es": "Extendida de Sub-base Granular y Primeros Tramos Asfaltados",
+      "phase_en": "Granular Sub-base Laying & First Paved Segments"
+    },
+    {
+      "year": 2023,
+      "scene_id": "S2A_30TVM_20230806_0_L2A",
+      "date": "2023-08-06",
+      "mean_ndbi": 0.051,
+      "mean_bsi": 0.11,
+      "high_builtup_fraction_pct": 17.8,
+      "earthworks_fraction_pct": 9.2,
+      "corridor_paved_km": 37.8,
+      "active_earthworks_km": 14.5,
+      "phase_es": "Pavimentación Bituminosa y Enlaces con N-122",
+      "phase_en": "Bituminous Asphalt Paving & N-122 Interchanges"
+    },
+    {
+      "year": 2025,
+      "scene_id": "S2B_30TVM_20250810_0_L2A",
+      "date": "2025-08-10",
+      "mean_ndbi": 0.082,
+      "mean_bsi": 0.11,
+      "high_builtup_fraction_pct": 21.6,
+      "earthworks_fraction_pct": 6.5,
+      "corridor_paved_km": 45.0,
+      "active_earthworks_km": 11.7,
+      "phase_es": "Consolidación de Calzada, Taludes Vegetados y Nuevos Frentes",
+      "phase_en": "Roadway Consolidation, Re-vegetated Slopes & Active Extensions"
+    }
+  ],
+  "monitored_segments": [
+    {
+      "code": "A11-SEG-01",
+      "name_es": "Tramo Aranda de Duero – Castrillo de la Vega / Fuentecén Norte",
+      "name_en": "Aranda de Duero – Castrillo de la Vega / North Fuentecén Segment",
+      "length_km": 13.8,
+      "status_2025_es": "En Servicio / Calzada Doble Consolidada",
+      "status_2025_en": "In Service / Consolidated Dual Carriageway",
+      "spectral_signature": "Low NIR (B08=0.14), High SWIR2/NIR Ratio (NDBI=+0.19), High S1 SAR Specular Return",
+      "completion_pct": 100
+    },
+    {
+      "code": "A11-SEG-02",
+      "name_es": "Tramo Castrillo de la Vega – Quintanilla de Arriba (Corredor Ribera)",
+      "name_en": "Castrillo de la Vega – Quintanilla de Arriba (Ribera Corridor)",
+      "length_km": 19.4,
+      "status_2025_es": "Movimiento de Tierras, Estructuras y Sub-base Detectada por BSI",
+      "status_2025_en": "Active Earthworks, Structures & Sub-base Detected via BSI",
+      "spectral_signature": "Peak Bare Soil Index (BSI=+0.27), High Red+SWIR1 Reflectance (B04=0.26, B11=0.38)",
+      "completion_pct": 64
+    },
+    {
+      "code": "A11-SEG-03",
+      "name_es": "Tramo Quintanilla de Arriba – Tudela de Duero (Obras en Ejecución)",
+      "name_en": "Quintanilla de Arriba – Tudela de Duero (Active Construction)",
+      "length_km": 20.2,
+      "status_2025_es": "Explanación Lineal Activa y Enlaces en Construcción",
+      "status_2025_en": "Active Linear Grading & Interchange Construction",
+      "spectral_signature": "Abrupt Drop in NDVI (0.44 -> 0.11), High Temporal Variance in S2 SWIR Bands",
+      "completion_pct": 58
+    }
+  ]
+}
