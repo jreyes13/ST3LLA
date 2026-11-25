@@ -1,0 +1,2532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ST3LLA 2.0 — Copernicus Earth Observation & Sub-Pixel Correlation | TRISAT · WINE³ai</title>
+  <link rel="icon" type="image/svg+xml" href="assets/ST3LLA_logo.svg?v=20261125_v3">
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    :root {
+      --primary: #738AAD;          /* Azul Pizarra Pastel */
+      --primary-dark: #4F6485;
+      --secondary: #B9995D;        /* Oro Pastel Suave */
+      --accent: #B9995D;
+      --highlight: #809A7F;        /* Verde Salvia */
+      --crimson: #D96B6B;
+      --bg-page: #0B0F17;
+      --bg-panel: #111723;
+      --bg-card: #182030;
+      --bg-card-hover: #1E293B;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border: #263246;
+      --sidebar-width: 580px;
+    }
+
+    [data-theme="light"] {
+      --bg-page: #F1F5F9;
+      --bg-panel: #FFFFFF;
+      --bg-card: #F8FAFC;
+      --bg-card-hover: #EFF6FF;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --border: #CBD5E1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      background: var(--bg-page);
+      color: var(--text-main);
+    }
+
+    /* ================= TOP COMMAND HEADER ================= */
+    .top-navbar {
+      height: 62px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      z-index: 1200;
+      flex-shrink: 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .back-suite-link {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(115, 138, 173, 0.1);
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+
+    .back-suite-link:hover {
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .brand-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo-wrap img {
+      width: 36px;
+      height: 36px;
+      filter: drop-shadow(0 2px 8px rgba(185, 153, 93, 0.35));
+    }
+
+    .brand-title {
+      font-size: 1.22rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+    }
+
+    .brand-subtitle {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Primary Module Navigation Pills */
+    .module-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px;
+    }
+
+    .mod-tab {
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+
+    .mod-tab:hover {
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .mod-tab.active {
+      background: linear-gradient(135deg, rgba(115, 138, 173, 0.22), rgba(185, 153, 93, 0.18));
+      color: var(--text-main);
+      border-color: var(--secondary);
+      box-shadow: 0 2px 10px rgba(185, 153, 93, 0.15);
+    }
+
+    .mod-tab.camino-secondary {
+      border-left: 1px dashed var(--border);
+      margin-left: 4px;
+      padding-left: 14px;
+      opacity: 0.82;
+      font-weight: 600;
+    }
+
+    .mod-tab.camino-secondary.active {
+      opacity: 1;
+    }
+
+    /* Right Controls: Bilingual Switcher, LM Studio Status, Theme */
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .lang-btn {
+      padding: 5px 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .lang-btn.active {
+      background: var(--secondary);
+      color: #0B0F17;
+    }
+
+    .lms-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      color: var(--text-main);
+      transition: all 0.2s;
+    }
+
+    .lms-badge:hover {
+      border-color: var(--secondary);
+    }
+
+    .lms-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #F59E0B;
+    }
+
+    .lms-dot.online {
+      background: #10B981;
+      box-shadow: 0 0 8px #10B981;
+    }
+
+    .icon-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    /* ================= MAIN WORKSPACE (SIDEBAR + INTERACTIVE MAP) ================= */
+    .workspace {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #sidebar {
+      position: relative;
+      width: var(--sidebar-width);
+      min-width: 380px;
+      max-width: 78vw;
+      height: 100%;
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 1000;
+      transition: margin-left 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+      flex-shrink: 0;
+    }
+
+    #sidebar.collapsed {
+      margin-left: calc(-1 * var(--sidebar-width));
+    }
+
+    #sidebar-resizer {
+      position: absolute;
+      top: 0;
+      right: -5px;
+      width: 10px;
+      height: 100%;
+      cursor: col-resize;
+      z-index: 1010;
+    }
+
+    #sidebar-resizer:hover,
+    #sidebar-resizer.resizing {
+      background: rgba(185, 153, 93, 0.45);
+    }
+
+    #sidebar-toggle {
+      position: absolute;
+      top: 14px;
+      left: calc(var(--sidebar-width) + 12px);
+      z-index: 1100;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--bg-panel);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: left 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    #sidebar.collapsed ~ #sidebar-toggle {
+      left: 14px;
+    }
+
+    .panel-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 18px 28px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      scrollbar-width: thin;
+    }
+
+    .module-pane {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .module-pane.active {
+      display: flex;
+    }
+
+    /* ================= CARDS, BADGES & SCIENTIFIC WIDGETS ================= */
+    .st-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .st-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .st-card-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .st-pill {
+      font-size: 0.68rem;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(185, 153, 93, 0.16);
+      color: var(--secondary);
+      border: 1px solid rgba(185, 153, 93, 0.35);
+      font-weight: 700;
+    }
+
+    .st-pill.blue {
+      background: rgba(115, 138, 173, 0.18);
+      color: var(--primary);
+      border-color: rgba(115, 138, 173, 0.38);
+    }
+
+    .st-pill.green {
+      background: rgba(128, 154, 127, 0.22);
+      color: #A3C6A2;
+      border-color: rgba(128, 154, 127, 0.45);
+    }
+
+    .st-desc {
+      font-size: 0.81rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .kpi-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .kpi-val {
+      font-size: 0.98rem;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--secondary);
+    }
+
+    .kpi-lbl {
+      font-size: 0.67rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    /* Sentinel Mission Selector Matrix */
+    .sentinel-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .sent-tab {
+      padding: 8px 6px;
+      border-radius: 7px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .sent-tab.active {
+      background: rgba(115, 138, 173, 0.22);
+      color: var(--text-main);
+      border-color: var(--primary);
+    }
+
+    /* Spectral Layer Switcher Buttons for Map & Preview */
+    .layer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .layer-btn {
+      padding: 7px 8px;
+      border-radius: 6px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+
+    .layer-btn:hover {
+      border-color: var(--primary);
+      color: var(--text-main);
+    }
+
+    .layer-btn.active {
+      background: var(--secondary);
+      color: #0B0F17;
+      border-color: var(--secondary);
+    }
+
+    /* Interactive Split-Curtain Image Comparator (PNOA 0.25m vs Sentinel-2 10m) */
+    .curtain-container {
+      position: relative;
+      width: 100%;
+      height: 290px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      user-select: none;
+      background: #05080d;
+    }
+
+    .curtain-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .curtain-top {
+      clip-path: inset(0 50% 0 0);
+    }
+
+    .curtain-slider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      background: var(--secondary);
+      cursor: ew-resize;
+      z-index: 10;
+      box-shadow: 0 0 10px rgba(0,0,0,0.8);
+    }
+
+    .curtain-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--secondary);
+      color: #0B0F17;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+
+    .curtain-tag-left, .curtain-tag-right {
+      position: absolute;
+      bottom: 10px;
+      padding: 4px 8px;
+      border-radius: 5px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(11, 15, 23, 0.84);
+      color: #F8FAFC;
+      border: 1px solid rgba(255,255,255,0.18);
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    .curtain-tag-left { left: 10px; }
+    .curtain-tag-right { right: 10px; }
+
+    /* Data Tables */
+    .st-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.74rem;
+    }
+
+    .st-table th {
+      text-align: left;
+      padding: 7px 8px;
+      background: var(--bg-panel);
+      color: var(--text-muted);
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      text-transform: uppercase;
+      font-size: 0.66rem;
+    }
+
+    .st-table td {
+      padding: 7px 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .st-table tr:hover {
+      background: rgba(115, 138, 173, 0.08);
+    }
+
+    /* Progress / Fraction Bars */
+    .unmix-bar-wrap {
+      display: flex;
+      height: 12px;
+      width: 100%;
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+    }
+
+    .unmix-seg-vine { background: #38A169; }
+    .unmix-seg-soil { background: #D69E2E; }
+    .unmix-seg-built { background: #E53E3E; }
+
+    /* SVG Chart Containers */
+    .chart-box {
+      width: 100%;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    /* Deforestation 3-Country Cards */
+    .defor-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .defor-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .defor-card:hover, .defor-card.active {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 1px var(--secondary);
+    }
+
+    .defor-thumb {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    /* Local LM Studio AI Analyst Box */
+    .ai-analyst-box {
+      background: linear-gradient(135deg, rgba(24, 32, 48, 0.95), rgba(17, 23, 35, 0.98));
+      border: 1px solid rgba(185, 153, 93, 0.45);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ai-response-area {
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: var(--text-main);
+      background: rgba(11, 15, 23, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      max-height: 180px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
+    .btn-gold {
+      background: var(--secondary);
+      color: #0B0F17;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.1);
+    }
+
+    .btn-outline {
+      background: var(--bg-panel);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    /* Map Container & Floating Legend */
+    #map {
+      flex: 1;
+      height: 100%;
+      background: #0B0F17;
+      z-index: 1;
+    }
+
+    .map-floating-hud {
+      position: absolute;
+      bottom: 22px;
+      right: 16px;
+      z-index: 950;
+      background: rgba(17, 23, 35, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: #F8FAFC;
+      font-size: 0.73rem;
+      max-width: 330px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+
+    .formula-block {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      background: #070A10;
+      color: #E2E8F0;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border-left: 3px solid var(--secondary);
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= TOP COMMAND NAVBAR ================= -->
+  <header class="top-navbar">
+    <div class="brand-group">
+      <a href="index.html" class="back-suite-link">
+        <i class="fa-solid fa-arrow-left"></i> <span data-i18n="back_landing">Portada ST3LLA</span>
+      </a>
+      <a href="https://jreyes13.net/" class="back-suite-link">
+        <i class="fa-solid fa-compass"></i> jreyes13.net
+      </a>
+      <div class="brand-logo-wrap">
+        <img src="assets/ST3LLA_logo.svg?v=20261125_v3" alt="ST3LLA Triqueta" />
+        <div>
+          <div class="brand-title"><span style="color:#B9995D;">ST3</span><span style="color:#738AAD;">LLA</span> <span style="font-size:0.72rem;font-weight:700;color:#809A7F;">COPERNICUS EO</span></div>
+          <div class="brand-subtitle" data-i18n="header_subtitle">Estación Base Fuentecén · Fusión Sub-Píxel HR ↔ Sentinel-2</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Primary Navigation Modules (Copernicus Core + Camino Secondary) -->
+    <nav class="module-nav" id="module-nav">
+      <button class="mod-tab active" data-mod="mod-station">
+        <i class="fa-solid fa-satellite"></i>
+        <span data-i18n="nav_station">1. Estación Fuentecén & Sentinel</span>
+      </button>
+      <button class="mod-tab" data-mod="mod-correlator">
+        <i class="fa-solid fa-microscope"></i>
+        <span data-i18n="nav_correlator">2. Correlador Sub-Píxel (HR↔S2)</span>
+      </button>
+      <button class="mod-tab" data-mod="mod-vineyards">
+        <i class="fa-solid fa-wine-glass"></i>
+        <span data-i18n="nav_uc1">3. Viñedos & Maduración</span>
+      </button>
+      <button class="mod-tab" data-mod="mod-a11">
+        <i class="fa-solid fa-road"></i>
+        <span data-i18n="nav_uc2">4. Autovía del Duero (A-11)</span>
+      </button>
+      <button class="mod-tab" data-mod="mod-deforestation">
+        <i class="fa-solid fa-tree"></i>
+        <span data-i18n="nav_uc3">5. Deforestación Global</span>
+      </button>
+      <button class="mod-tab" data-mod="mod-roadmap">
+        <i class="fa-solid fa-compass-drafting"></i>
+        <span data-i18n="nav_roadmap">6. Roadmap & Estado</span>
+      </button>
+      <button class="mod-tab camino-secondary" data-mod="mod-camino" title="Módulo Patrimonial Secundario: Red Jacobea (24.493 km)">
+        <i class="fa-solid fa-person-hiking"></i>
+        <span data-i18n="nav_camino">Anexo: Camino de Santiago</span>
+      </button>
+    </nav>
+
+    <!-- Right Controls -->
+    <div class="header-controls">
+      <div class="lms-badge" id="lms-status-btn" title="Estado del servidor local LM Studio (localhost:1234)">
+        <span class="lms-dot" id="lms-dot"></span>
+        <span id="lms-label">LM Studio: Comprobando...</span>
+      </div>
+      <div class="lang-switch">
+        <button class="lang-btn active" id="btn-lang-es">ES</button>
+        <button class="lang-btn" id="btn-lang-en">EN</button>
+      </div>
+      <button class="icon-btn" id="btn-theme-toggle" title="Cambiar tema Claro / Oscuro">🌙</button>
+    </div>
+  </header>
+
+  <!-- ================= MAIN WORKSPACE ================= -->
+  <div class="workspace">
+    <aside id="sidebar">
+      <div class="panel-scroll">
+
+        <!-- =================================================================
+             MÓDULO 1: ESTACIÓN BASE FUENTECÉN & CATÁLOGO SENTINEL (COPERNICUS)
+             ================================================================= -->
+        <section class="module-pane active" id="mod-station">
+          <div class="st-card">
+            <div class="st-card-header">
+              <div class="st-card-title">
+                <i class="fa-solid fa-tower-broadcast" style="color:var(--secondary)"></i>
+                <span data-i18n="st_title">Estación Base Fuentecén (Burgos, Ribera del Duero)</span>
+              </div>
+              <span class="st-pill">ST3LLA-GND-01</span>
+            </div>
+            <p class="st-desc" data-i18n="st_intro">
+              Ubicada a 822 m de altitud en el corazón calizo de la D.O. Ribera del Duero (41.6281° N, -3.8692° W), Fuentecén actúa como el Polígono de Calibración (Ground Truth) de ST3LLA donde se descargan y fusionan las constelaciones Copernicus con ortofotografía aérea PNOA de 0.25 m.
+            </p>
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <span class="kpi-val">41.63°N</span>
+                <span class="kpi-lbl" data-i18n="kpi_lat">Lat / -3.87°W</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-val">30TVM</span>
+                <span class="kpi-lbl" data-i18n="kpi_tile">Tesela MGRS S2</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-val">0.00%</span>
+                <span class="kpi-lbl" data-i18n="kpi_cloud">Nubes Escena Ancla</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-val">1:1600</span>
+                <span class="kpi-lbl" data-i18n="kpi_ratio">Sub-píxeles HR/S2</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+              <button class="btn-gold" id="btn-fly-fuentecen">
+                <i class="fa-solid fa-crosshairs"></i> <span data-i18n="btn_center_fcn">Centrar Estación Fuentecén</span>
+              </button>
+              <button class="btn-outline" id="btn-toggle-s2-overlay">
+                <i class="fa-solid fa-layer-group"></i> <span data-i18n="btn_toggle_overlay">Conmutar Overlay Satelital en Mapa</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Layer & Product Visualizer over Fuentecén -->
+          <div class="st-card">
+            <div class="st-card-header">
+              <div class="st-card-title">
+                <i class="fa-solid fa-eye" style="color:var(--primary)"></i>
+                <span data-i18n="vis_title">Descarga Real Fuentecén: Capas Espectrales Sentinel-2 L2A vs PNOA</span>
+              </div>
+              <span class="st-pill blue" id="active-scene-pill">S2A_30TVM_20240909_0_L2A</span>
+            </div>
+            <div class="layer-grid" id="station-layer-btns">
+              <button class="layer-btn active" data-layer="pnoa_hr" data-img="data/copernicus/tiles/fuentecen_pnoa_hr.jpg">
+                <i class="fa-solid fa-camera"></i> PNOA 0.25m
+              </button>
+              <button class="layer-btn" data-layer="s2_rgb" data-img="data/copernicus/tiles/fuentecen_s2_rgb.png">
+                <i class="fa-solid fa-globe"></i> S2 RGB (B4/3/2)
+              </button>
+              <button class="layer-btn" data-layer="s2_nir" data-img="data/copernicus/tiles/fuentecen_s2_false_nir.png">
+                <i class="fa-solid fa-leaf"></i> Falso NIR (B8/4/3)
+              </button>
+              <button class="layer-btn" data-layer="s2_swir" data-img="data/copernicus/tiles/fuentecen_s2_swir.png">
+                <i class="fa-solid fa-mountain-sun"></i> SWIR (B12/8A/4)
+              </button>
+              <button class="layer-btn" data-layer="s2_ndvi" data-img="data/copernicus/tiles/fuentecen_s2_ndvi.png">
+                <i class="fa-solid fa-seedling"></i> NDVI Vigor
+              </button>
+              <button class="layer-btn" data-layer="s2_ndre" data-img="data/copernicus/tiles/fuentecen_s2_ndre.png">
+                <i class="fa-solid fa-wine-bottle"></i> NDRE Red-Edge
+              </button>
+              <button class="layer-btn" data-layer="s2_ndwi" data-img="data/copernicus/tiles/fuentecen_s2_ndwi.png">
+                <i class="fa-solid fa-droplet"></i> NDWI Estrés Hídrico
+              </button>
+              <button class="layer-btn" data-layer="subpixel" data-img="data/copernicus/tiles/fuentecen_subpixel_correlation.png">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Fusión HR↔S2
+              </button>
+            </div>
+            <div style="display:grid;grid-template-columns:165px 1fr;gap:12px;align-items:center;margin-top:4px;">
+              <img id="station-preview-img" src="data/copernicus/tiles/fuentecen_pnoa_hr.jpg" alt="Fuentecén Preview" style="width:165px;height:165px;object-fit:cover;border-radius:8px;border:1px solid var(--border);" />
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <div style="font-size:0.84rem;font-weight:800;color:var(--secondary);" id="layer-explain-title">Ortofoto Aérea PNOA Máxima Actualidad (0.25 m/px)</div>
+                <p class="st-desc" id="layer-explain-desc">
+                  Referencia geométrica del Día Ancla (t₀). Permite distinguir cada hilera de viña en vaso y espaldera en Fuentecén, el suelo calizo inter-línea y la anchura de calzada de la N-122 y A-11.
+                </p>
+                <div class="formula-block" id="layer-explain-formula">Resolución: 0.25 m · 1 píxel Sentinel-2 (10m) = 1.600 sub-píxeles PNOA (40×40)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Copernicus Sentinel Encyclopedia (S1, S2, S3, S5P Product Differences) -->
+          <div class="st-card">
+            <div class="st-card-header">
+              <div class="st-card-title">
+                <i class="fa-solid fa-book-atlas" style="color:var(--highlight)"></i>
+                <span data-i18n="enc_title">Enciclopedia Interactiva de Satélites Sentinel & Productos Copernicus</span>
+              </div>
+              <span class="st-pill green">ESA Copernicus</span>
+            </div>
+            <div class="sentinel-tabs" id="sentinel-mission-tabs">
+              <button class="sent-tab active" data-mission="S2">Sentinel-2 (MSI)</button>
+              <button class="sent-tab" data-mission="S1">Sentinel-1 (SAR)</button>
+              <button class="sent-tab" data-mission="S3">Sentinel-3 (OLCI/SLSTR)</button>
+              <button class="sent-tab" data-mission="S5P">Sentinel-5P (TROPOMI)</button>
+            </div>
+            <div id="sentinel-mission-content" style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+              <!-- Populated dynamically by JS in ES/EN -->
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             MÓDULO 2: CORRELADOR SUB-PÍXEL (ALTA RESOLUCIÓN ↔ SENTINEL-2)
+             ================================================================= -->
+        <section class="module-pane" id="mod-correlator">
+          <div class="st-card">
+            <div class="st-card-header">
+              <div class="st-card-title">
+                <i class="fa-solid fa-sliders" style="color:var(--secondary)"></i>
+                <span data-i18n="corr_title">Comparador Cortina en Vivo: Día Ancla HR (0.25 m) ↔ Sentinel-2 (10 m)</span>
+              </div>
+              <span class="st-pill">R² = 0.892 · RMSE = 0.316</span>
+            </div>
+            <p class="st-desc" data-i18n="corr_desc">
+              Desliza la cortina sobre Fuentecén para observar cómo un píxel de 10×10 m de Sentinel-2 integra la energía reflejada por las hileras de vid y el suelo calizo. A la derecha puedes conmutar entre el píxel óptico Sentinel-2 y el Mapa de Desmezcla Sub-Píxel entrenado.
+            </p>
+
+            <!-- Interactive Split Curtain -->
+            <div class="curtain-container" id="curtain-box">
+              <img id="curtain-right-img" class="curtain-img" src="data/copernicus/tiles/fuentecen_subpixel_correlation.png" alt="Sentinel-2 Correlated" />
+              <img id="curtain-left-img" class="curtain-img curtain-top" src="data/copernicus/tiles/fuentecen_pnoa_hr.jpg" alt="PNOA High Resolution" />
+              <div class="curtain-slider" id="curtain-slider">
+                <div class="curtain-handle"><i class="fa-solid fa-arrows-left-right"></i></div>
+              </div>
+              <div class="curtain-tag-left">◀ PNOA Alta Resolución (0.25m)</div>
+              <div class="curtain-tag-right" id="curtain-right-label">Desmezcla Sub-Píxel S2 (10m) ▶</div>
+            </div>
+
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="layer-btn active" onclick="setCurtainRight('data/copernicus/tiles/fuentecen_subpixel_correlation.png', 'Desmezcla Sub-Píxel HR↔S2 ▶', this)">
+                Fusión Sub-Píxel (Unmixing)
+              </button>
+              <button class="layer-btn" onclick="setCurtainRight('data/copernicus/tiles/fuentecen_s2_rgb.png', 'Sentinel-2 L2A RGB (10m) ▶', this)">
+                Sentinel-2 RGB Nativo
+              </button>
+              <button class="layer-btn" onclick="setCurtainRight('data/copernicus/tiles/fuentecen_s2_ndvi.png', 'Sentinel-2 NDVI Vigor ▶', this)">
+                Sentinel-2 NDVI
+              </button>
+              <button class="layer-btn" onclick="setCurtainRight('data/copernicus/tiles/fuentecen_s2_ndre.png', 'Sentinel-2 NDRE Maduración ▶', this)">
+                Sentinel-2 NDRE
+              </button>
+            </div>
+          </div>
+
+          <!-- Mathematical Formulation & Endmember Spectral Signatures -->
+          <div class="st-card">
+            <div class="st-card-header">
+              <div class="st-card-title">
+                <i class="fa-solid fa-square-root-variable" style="color:var(--primary)"></i>
+                <span data-i18n="math_title">Algoritmo de Transferencia Temporal & Firmas Espectrales (10 Bandas S2)</span>
+              </div>
+              <span class="st-pill blue">Ridge Spectral Unmixing</span>
+            </div>
+            <div class="formula-block">
+              f_k(x, y, t) = clip( W_k · [B02..B12(t), NDVI, MSAVI2, NDRE, NDWI, NDBI, BSI]ᵀ + b_k, 0, 1 ) ⊙ Prior_HR(x, y, t₀)
+            </div>
+            <div class="chart-box" id="spectral-signature-chart"></div>
+          </div>
+
+          <!-- Interactive Calibration Parcel Inspector -->
+          <div class="st-card">
+            <div class="st-card-header">
+              <div class="st-card-title">
+                <i class="fa-solid fa-magnifying-glass-chart" style="color:var(--highlight)"></i>
+                <span data-i18n="insp_title">Inspector de Píxeles Calibrados en Fuentecén (Descomposición Sub-Píxel)</span>
+              </div>
+            </div>
+            <select id="parcel-inspector-select" style="width:100%;padding:8px 10px;border-radius:6px;background:var(--bg-panel);color:var(--text-main);border:1px solid var(--border);font-weight:700;font-size:0.78rem;"></select>
+            <div id="parcel-inspector-details" style="display:flex;flex-direction:column;gap:8px;margin-top:4px;"></div>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             MÓDULO 3: CASO DE USO 1 — VIÑEDOS DE FUENTECÉN & RIBERA DEL DUERO
+             ================================================================= -->
+        <section class="module-pane" id="mod-vineyards">
+          <div class="st-card">
+            <div class="st-card-header">
+              <div class="st-card-title">
+                <i class="fa-solid fa-wine-glass" style="color:var(--secondary)"></i>
+                <span data-i18n="uc1_title">Caso 1: Viñedos de Fuentecén y D.O. Ribera del Duero (2018–2025)</span>
+              </div>
+              <span class="st-pill">WINE³ai × ST3LLA</span>
+            </div>
+            <p class="st-desc" id="uc1-method-text"></p>
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <span class="kpi-val">642.8 ha</span>
+                <span class="kpi-lbl" data-i18n="uc1_kpi1">Viñedo Fuentecén</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-val">38.4%</span>
+                <span class="kpi-lbl" data-i18n="uc1_kpi2">Viña Vieja en Vaso</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-val" id="uc1-avg-yield">4,685 kg/ha</span>
+                <span class="kpi-lbl" data-i18n="uc1_kpi3">Producción Media</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-val" id="uc1-avg-baume">13.62 °Bé</span>
+                <span class="kpi-lbl" data-i18n="uc1_kpi4">Grado Baumé Medio</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Multi-Year Yield & Ripening Chart + Table -->
+          <div class="st-card">
+            <div class="st-card-header">
+              <div class="st-card-title">
+                <i class="fa-solid fa-chart-line" style="color:var(--primary)"></i>
+                <span data-i18n="uc1_series_title">Evolución Multianual: Producción (kg/ha), Grado Baumé y Madurez Fenólica</span>
+              </div>
+              <span class="st-pill blue">Sentinel-2 L2A (Sept/Oct)</span>
+            </div>
+            <div class="chart-box" id="uc1-vintage-chart"></div>
+            <div style="overflow-x:auto;">
+              <table class="st-table" id="uc1-vintage-table"></table>
+            </div>
+          </div>
+
+          <!-- Ultra-HR 0.25m Fuentecén Vineyard Calibration Patch & Phenology Curve -->
+          <div class="st-card">
+            <div class="st-card-header">
+              <div class="st-card-title">
+                <i class="fa-solid fa-sun-plant-wilt" style="color:var(--highlight)"></i>
+                <span data-i18n="uc1_pheno_title">Curva Fenológica Anual (Abr–Oct) & Detalle Ultra-HR (0.25 m) de Viñedos</span>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;">
+              <img src="data/copernicus/tiles/fuentecen_pnoa_ultrahr_zoom.jpg" alt="Fuentecén Vineyard Rows 0.25m" style="width:150px;height:150px;object-fit:cover;border-radius:8px;border:1px solid var(--border);" />
+              <div class="chart-box" id="uc1-phenology-chart"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             MÓDULO 4: CASO DE USO 2 — EVOLUCIÓN AUTOVÍA DEL DUERO (A-11)
+             ================================================================= -->
+        <section class="module-pane" id="mod-a11">
+          <div class="st-card">
+            <div class="st-card-header">
+              <div class="st-card-title">
+                <i class="fa-solid fa-road" style="color:var(--secondary)"></i>
+                <span data-i18n="uc2_title">Caso 2: Seguimiento Satelital de Obras — Autovía del Duero (A-11)</span>
+              </div>
+              <span class="st-pill">NDBI + BSI + SAR</span>
+            </div>
+            <p class="st-desc" id="uc2-method-text"></p>
+            <div style="display:flex;gap:8px;">
+              <button class="btn-gold" id="btn-fly-a11">
+                <i class="fa-solid fa-location-arrow"></i> <span data-i18n="btn_center_a11">Volar al Corredor A-11 en el Mapa</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="st-card">
+            <div class="st-card-header">
+              <div class="st-card-title">
+                <i class="fa-solid fa-timeline" style="color:var(--primary)"></i>
+                <span data-i18n="uc2_timeline_title">Progresión Espacio-Temporal del Corredor A-11 (2017–2025)</span>
+              </div>
+              <span class="st-pill blue">Desbroce (BSI) → Asfalto (NDBI)</span>
+            </div>
+            <div style="display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:center;">
+              <img src="data/copernicus/tiles/a11_corridor_pnoa_hr.jpg" alt="A-11 Corridor Orthoimage" style="width:170px;height:125px;object-fit:cover;border-radius:8px;border:1px solid var(--border);" />
+              <div class="chart-box" id="uc2-a11-chart"></div>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="st-table" id="uc2-a11-table"></table>
+            </div>
+          </div>
+
+          <div class="st-card">
+            <div class="st-card-header">
+              <div class="st-card-title">
+                <i class="fa-solid fa-bridge" style="color:var(--highlight)"></i>
+                <span data-i18n="uc2_seg_title">Estado Espectral por Tramos Monitorizados de la A-11</span>
+              </div>
+            </div>
+            <div id="uc2-segments-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             MÓDULO 5: CASO DE USO 3 — DEFORESTACIÓN COMPARADA (BRASIL, HONDURAS, VIETNAM)
+             ================================================================= -->
+        <section class="module-pane" id="mod-deforestation">
+          <div class="st-card">
+            <div class="st-card-header">
+              <div class="st-card-title">
+                <i class="fa-solid fa-earth-americas" style="color:var(--secondary)"></i>
+                <span data-i18n="uc3_title">Caso 3: Impacto Comparado de la Deforestación (Escala Continental vs. Compacta)</span>
+              </div>
+              <span class="st-pill">BRA vs HND vs VNM</span>
+            </div>
+            <p class="st-desc" id="uc3-insight-text"></p>
+
+            <!-- 3 Country Benchmark Cards with Real Sentinel-2 False-Color SWIR Tiles -->
+            <div class="defor-grid" id="uc3-country-cards"></div>
+          </div>
+
+          <div class="st-card">
+            <div class="st-card-header">
+              <div class="st-card-title">
+                <i class="fa-solid fa-chart-area" style="color:var(--primary)"></i>
+                <span data-i18n="uc3_chart_title">Índice de Integridad de Bosque Primario (2000=100%) & Fragmentación</span>
+              </div>
+              <span class="st-pill blue">NBR + Red-Edge Texture</span>
+            </div>
+            <div class="chart-box" id="uc3-trajectory-chart"></div>
+            <div style="overflow-x:auto;">
+              <table class="st-table" id="uc3-comparison-table"></table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             MÓDULO 6: ROADMAP ESTRATÉGICO & ESTADO DEL PROYECTO (ES / EN)
+             ================================================================= -->
+        <section class="module-pane" id="mod-roadmap">
+          <div class="st-card">
+            <div class="st-card-header">
+              <div class="st-card-title">
+                <i class="fa-solid fa-compass-drafting" style="color:var(--secondary)"></i>
+                <span data-i18n="rm_title">Hoja de Ruta Estratégica ST3LLA 2.0 (Lo Completado y Lo que Queda por Hacer)</span>
+              </div>
+              <span class="st-pill">Roadmap 2026–2027</span>
+            </div>
+            <p class="st-desc" data-i18n="rm_intro">
+              Visión transparente del progreso técnico de ST3LLA como motor de observación satelital Copernicus integrado con TRISAT (segmento espacial/telemetría) y WINE³ai (inteligencia vitivinícola y enológica).
+            </p>
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <span class="kpi-val" style="color:#68D391;">Fase 1–2</span>
+                <span class="kpi-lbl" data-i18n="rm_k1">100% Operativas</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-val" style="color:var(--secondary);">Fase 3</span>
+                <span class="kpi-lbl" data-i18n="rm_k2">En Expansión (75%)</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-val" style="color:var(--primary);">Fase 4–5</span>
+                <span class="kpi-lbl" data-i18n="rm_k3">Próximos Hitos</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-val">3 / 3</span>
+                <span class="kpi-lbl" data-i18n="rm_k4">Casos de Uso Activos</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="st-card">
+            <div class="st-card-header">
+              <div class="st-card-title">
+                <i class="fa-solid fa-list-check" style="color:var(--primary)"></i>
+                <span data-i18n="rm_phases_title">Desglose Detallado por Fases: Completado vs. Pendiente</span>
+              </div>
+            </div>
+            <div id="roadmap-phases-container" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             MÓDULO ANEXO (SECUNDARIO): RED JACOBEA / CAMINO DE SANTIAGO
+             ================================================================= -->
+        <section class="module-pane" id="mod-camino">
+          <div class="st-card">
+            <div class="st-card-header">
+              <div class="st-card-title">
+                <i class="fa-solid fa-person-hiking" style="color:var(--secondary)"></i>
+                <span data-i18n="cam_title">Módulo Patrimonial Secundario: Red Jacobea Europea (24.493 km)</span>
+              </div>
+              <span class="st-pill">223 Tracks GPX</span>
+            </div>
+            <p class="st-desc" data-i18n="cam_desc">
+              El catálogo histórico de rutas del Camino de Santiago se mantiene integrado en ST3LLA como capa cultural secundaria. Puedes activar u ocultar toda la red sobre el mapa y descargar cualquiera de sus etapas GPX.
+            </p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn-gold" id="btn-toggle-all-caminos">
+                <i class="fa-solid fa-route"></i> <span data-i18n="btn_show_caminos">Mostrar / Ocultar Red Jacobea en el Mapa</span>
+              </button>
+              <button class="btn-outline" id="btn-fit-caminos">
+                <i class="fa-solid fa-globe"></i> <span data-i18n="btn_fit_caminos">Encuadrar Europa Jacobea</span>
+              </button>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:4px;">
+              <input type="text" id="camino-search-input" placeholder="Filtrar ruta jacobea o etapa (ej. Francés, Madrid, Praga)..." style="flex:1;padding:7px 10px;border-radius:6px;background:var(--bg-panel);color:var(--text-main);border:1px solid var(--border);font-size:0.78rem;" />
+            </div>
+            <div id="camino-routes-list" style="display:flex;flex-direction:column;gap:6px;max-height:420px;overflow-y:auto;margin-top:4px;"></div>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             CONECTOR LOCAL LM STUDIO (SIEMPRE DISPONIBLE AL PIE DEL PANEL)
+             ================================================================= -->
+        <div class="ai-analyst-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div style="font-size:0.82rem;font-weight:800;color:var(--secondary);display:flex;align-items:center;gap:7px;">
+              <i class="fa-solid fa-brain"></i>
+              <span data-i18n="ai_box_title">Analista Científico Local (LM Studio · Cero Tokens Cloud)</span>
+            </div>
+            <select id="lms-model-select" style="padding:3px 7px;border-radius:5px;background:var(--bg-panel);color:var(--text-main);border:1px solid var(--border);font-size:0.68rem;font-family:'JetBrains Mono',monospace;">
+              <option value="auto">Auto (Local LLM)</option>
+            </select>
+          </div>
+          <div class="ai-response-area" id="ai-response-text"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:0.66rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace;" id="ai-mode-note">
+              Modo Coexistencia WINEp3dia: Petición ligera (&lt; 1.5 KB vector numérico)
+            </span>
+            <button class="btn-gold" id="btn-ask-lmstudio">
+              <i class="fa-solid fa-bolt"></i> <span data-i18n="btn_ask_ai">Analizar Módulo Activo con LM Studio</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+      <div id="sidebar-resizer" title="Arrastra para redimensionar el panel"></div>
+    </aside>
+
+    <!-- Collapse / Expand Sidebar Button -->
+    <button id="sidebar-toggle" title="Mostrar / Ocultar Panel Analítico">
+      <i class="fa-solid fa-chevron-left" id="toggle-arrow"></i>
+    </button>
+
+    <!-- Interactive Leaflet Map -->
+    <main id="map">
+      <div class="map-floating-hud" id="map-hud">
+        <div style="font-weight:800;color:var(--secondary);margin-bottom:3px;display:flex;align-items:center;justify-content:space-between;">
+          <span id="hud-title">🛰️ Estación Base Fuentecén (30TVM)</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:#809A7F;">LIVE EO</span>
+        </div>
+        <div id="hud-body" style="color:#CBD5E1;line-height:1.4;">
+          Overlay Sentinel-2 / PNOA activo sobre Fuentecén (41.628°N, -3.869°W). Haz clic en las parcelas calibradas o conmuta la capa espectral en el panel.
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <!-- Copernicus Pre-computed Data Bundle -->
+  <script src="data/copernicus_bundle.js"></script>
+  <!-- Secondary Camino de Santiago GeoJSON Bundle -->
+  <script src="data/routes_geojson.js"></script>
+
+  <script>
+    /* =========================================================================
+       1. BILINGUAL DICTIONARY (ESPAÑOL / ENGLISH)
+       ========================================================================= */
+    let currentLang = localStorage.getItem('st3lla_lang') || 'es';
+    let activeModule = 'mod-station';
+    let activeSentinelMission = 'S2';
+    let activeStationLayer = 'pnoa_hr';
+
+    const I18N = {
+      es: {
+        back_landing: "Portada ST3LLA",
+        header_subtitle: "Estación Base Fuentecén · Fusión Sub-Píxel HR ↔ Sentinel-2",
+        nav_station: "1. Estación Fuentecén & Sentinel",
+        nav_correlator: "2. Correlador Sub-Píxel (HR↔S2)",
+        nav_uc1: "3. Viñedos & Maduración",
+        nav_uc2: "4. Autovía del Duero (A-11)",
+        nav_uc3: "5. Deforestación Global",
+        nav_roadmap: "6. Roadmap & Estado",
+        nav_camino: "Anexo: Camino de Santiago",
+        rm_title: "Hoja de Ruta Estratégica ST3LLA 2.0 (Lo Completado y Lo que Queda por Hacer)",
+        rm_intro: "Visión transparente del progreso técnico de ST3LLA como motor de observación satelital Copernicus integrado con TRISAT (segmento espacial/telemetría) y WINE³ai (inteligencia vitivinícola y enológica).",
+        rm_k1: "100% Operativas",
+        rm_k2: "En Expansión (75%)",
+        rm_k3: "Próximos Hitos",
+        rm_k4: "Casos de Uso Activos",
+        rm_phases_title: "Desglose Detallado por Fases: Completado vs. Pendiente",
+        st_title: "Estación Base Fuentecén (Burgos, Ribera del Duero)",
+        st_intro: "Ubicada a 822 m de altitud en el corazón calizo de la D.O. Ribera del Duero (41.6281° N, -3.8692° W), Fuentecén actúa como el Polígono de Calibración (Ground Truth) de ST3LLA donde se descargan y fusionan las constelaciones Copernicus con ortofotografía aérea PNOA de 0.25 m.",
+        kpi_lat: "Lat / -3.87°W",
+        kpi_tile: "Tesela MGRS S2",
+        kpi_cloud: "Nubes Escena Ancla",
+        kpi_ratio: "Sub-píxeles HR/S2",
+        btn_center_fcn: "Centrar Estación Fuentecén",
+        btn_toggle_overlay: "Conmutar Overlay Satelital en Mapa",
+        vis_title: "Descarga Real Fuentecén: Capas Espectrales Sentinel-2 L2A vs PNOA",
+        enc_title: "Enciclopedia Interactiva de Satélites Sentinel & Productos Copernicus",
+        corr_title: "Comparador Cortina en Vivo: Día Ancla HR (0.25 m) ↔ Sentinel-2 (10 m)",
+        corr_desc: "Desliza la cortina sobre Fuentecén para observar cómo un píxel de 10×10 m de Sentinel-2 integra la energía reflejada por las hileras de vid y el suelo calizo. Debajo puedes conmutar entre el píxel óptico Sentinel-2 y el Mapa de Desmezcla Sub-Píxel entrenado.",
+        math_title: "Algoritmo de Transferencia Temporal & Firmas Espectrales (10 Bandas S2)",
+        insp_title: "Inspector de Píxeles Calibrados en Fuentecén (Descomposición Sub-Píxel)",
+        uc1_title: "Caso 1: Viñedos de Fuentecén y D.O. Ribera del Duero (2018–2025)",
+        uc1_kpi1: "Viñedo Fuentecén",
+        uc1_kpi2: "Viña Vieja en Vaso",
+        uc1_kpi3: "Producción Media",
+        uc1_kpi4: "Grado Baumé Medio",
+        uc1_series_title: "Evolución Multianual: Producción (kg/ha), Grado Baumé y Madurez Fenólica",
+        uc1_pheno_title: "Curva Fenológica Anual (Abr–Oct) & Detalle Ultra-HR (0.25 m) de Viñedos",
+        uc2_title: "Caso 2: Seguimiento Satelital de Obras — Autovía del Duero (A-11)",
+        btn_center_a11: "Volar al Corredor A-11 en el Mapa",
+        uc2_timeline_title: "Progresión Espacio-Temporal del Corredor A-11 (2017–2025)",
+        uc2_seg_title: "Estado Espectral por Tramos Monitorizados de la A-11",
+        uc3_title: "Caso 3: Impacto Comparado de la Deforestación (Escala Continental vs. Compacta)",
+        uc3_chart_title: "Índice de Integridad de Bosque Primario (2000=100%) & Fragmentación",
+        cam_title: "Módulo Patrimonial Secundario: Red Jacobea Europea (24.493 km)",
+        cam_desc: "El catálogo histórico de rutas del Camino de Santiago se mantiene integrado en ST3LLA como capa cultural secundaria. Puedes activar u ocultar toda la red sobre el mapa y descargar cualquiera de sus etapas GPX.",
+        btn_show_caminos: "Mostrar / Ocultar Red Jacobea en el Mapa",
+        btn_fit_caminos: "Encuadrar Europa Jacobea",
+        ai_box_title: "Analista Científico Local (LM Studio · Cero Tokens Cloud)",
+        btn_ask_ai: "Analizar Módulo Activo con LM Studio"
+      },
+      en: {
+        back_landing: "ST3LLA Home",
+        header_subtitle: "Fuentecén Base Station · Sub-Pixel HR ↔ Sentinel-2 Fusion",
+        nav_station: "1. Fuentecén Station & Sentinel",
+        nav_correlator: "2. Sub-Pixel Correlator (HR↔S2)",
+        nav_uc1: "3. Vineyards & Ripening",
+        nav_uc2: "4. Duero Highway (A-11)",
+        nav_uc3: "5. Global Deforestation",
+        nav_roadmap: "6. Roadmap & Status",
+        nav_camino: "Annex: Camino de Santiago",
+        rm_title: "ST3LLA 2.0 Strategic Roadmap (Completed Milestones & Remaining Work)",
+        rm_intro: "Transparent technical roadmap of ST3LLA as the Copernicus Earth Observation engine integrated with TRISAT (space segment/telemetry) and WINE³ai (viticultural & enological intelligence).",
+        rm_k1: "100% Operational",
+        rm_k2: "Expanding (75%)",
+        rm_k3: "Upcoming Milestones",
+        rm_k4: "Active Use Cases",
+        rm_phases_title: "Detailed Phase Breakdown: Completed vs. Remaining Work",
+        st_title: "Fuentecén Base Station (Burgos, Ribera del Duero)",
+        st_intro: "Located at 822 m elevation in the limestone heart of D.O. Ribera del Duero (41.6281° N, -3.8692° W), Fuentecén serves as ST3LLA's Primary Ground Truth Calibration Site where Copernicus constellations are fused with 0.25 m PNOA aerial orthoimagery.",
+        kpi_lat: "Lat / -3.87°W",
+        kpi_tile: "MGRS Tile S2",
+        kpi_cloud: "Anchor Cloud Cover",
+        kpi_ratio: "HR/S2 Sub-pixels",
+        btn_center_fcn: "Center Fuentecén Station",
+        btn_toggle_overlay: "Toggle Satellite Map Overlay",
+        vis_title: "Live Fuentecén Download: Sentinel-2 L2A Spectral Layers vs PNOA",
+        enc_title: "Interactive Sentinel Constellation & Copernicus Products Encyclopedia",
+        corr_title: "Live Split-Curtain Comparator: Anchor Day HR (0.25 m) ↔ Sentinel-2 (10 m)",
+        corr_desc: "Drag the slider across Fuentecén to inspect how a 10×10 m Sentinel-2 pixel integrates reflected energy from vine rows and calcareous soil. Switch the right layer between native Sentinel-2 and the trained Sub-Pixel Unmixing Map.",
+        math_title: "Temporal Transfer Algorithm & Spectral Signatures (10 S2 Bands)",
+        insp_title: "Calibrated Pixel Inspector in Fuentecén (Sub-Pixel Decomposition)",
+        uc1_title: "Use Case 1: Fuentecén & D.O. Ribera del Duero Vineyards (2018–2025)",
+        uc1_kpi1: "Fuentecén Vineyards",
+        uc1_kpi2: "Old Bush Vines",
+        uc1_kpi3: "8-Yr Mean Yield",
+        uc1_kpi4: "Mean Baumé Degree",
+        uc1_series_title: "Multi-Year Evolution: Grape Yield (kg/ha), Baumé Degree & Phenolic Maturity",
+        uc1_pheno_title: "Annual Phenological Curve (Apr–Oct) & Ultra-HR (0.25 m) Vineyard Detail",
+        uc2_title: "Use Case 2: Satellite Construction Monitoring — Duero Highway (A-11)",
+        btn_center_a11: "Fly to A-11 Highway Corridor on Map",
+        uc2_timeline_title: "Spatio-Temporal Progression of the A-11 Corridor (2017–2025)",
+        uc2_seg_title: "Spectral Status Across Monitored A-11 Highway Segments",
+        uc3_title: "Use Case 3: Comparative Deforestation Impact (Continental vs. Compact Scale)",
+        uc3_chart_title: "Primary Forest Ecosystem Integrity Index (2000=100%) & Fragmentation",
+        cam_title: "Secondary Heritage Module: European Camino de Santiago Network (24,493 km)",
+        cam_desc: "The historic Camino de Santiago trail catalog remains available in ST3LLA as a secondary cultural layer. Toggle the trail network on the map or download any GPX stage.",
+        btn_show_caminos: "Show / Hide Camino Network on Map",
+        btn_fit_caminos: "Fit European Camino Network",
+        ai_box_title: "Local Scientific AI Analyst (LM Studio · Zero Cloud Tokens)",
+        btn_ask_ai: "Analyze Active Module with LM Studio"
+      }
+    };
+
+    const LAYER_EXPLANATIONS = {
+      pnoa_hr: {
+        title_es: "Ortofoto Aérea PNOA Máxima Actualidad (0.25 m/px)",
+        title_en: "PNOA High-Resolution Aerial Orthophoto (0.25 m/px)",
+        desc_es: "Referencia geométrica del Día Ancla (t₀). Permite distinguir cada hilera de viña en vaso y espaldera en Fuentecén, el suelo calizo inter-línea y la anchura exacta de calzada de la N-122 y A-11.",
+        desc_en: "Geometric reference for Anchor Day (t₀). Resolves individual bush and trellised vine rows in Fuentecén, inter-row calcareous soil, and exact road widths along the N-122 and A-11.",
+        formula: "Resolución: 0.25 m · 1 píxel Sentinel-2 (10m) = 1.600 sub-píxeles PNOA (40×40)"
+      },
+      s2_rgb: {
+        title_es: "Sentinel-2 L2A Color Verdadero (B04 Rojo, B03 Verde, B02 Azul — 10 m)",
+        title_en: "Sentinel-2 L2A True Color (B04 Red, B03 Green, B02 Blue — 10 m)",
+        desc_es: "Reflectancia de superficie corregida atmosféricamente (Bottom-Of-Atmosphere, Sen2Cor). Muestra el paisaje tal como lo ve el ojo humano desde 786 km de órbita heliosíncrona cada 5 días.",
+        desc_en: "Atmospherically corrected Bottom-Of-Atmosphere (BOA) surface reflectance. Shows Fuentecén as seen in visible wavelengths from a 786 km sun-synchronous orbit every 5 days.",
+        formula: "RGB = Stretch( [R_B04(665nm), R_B03(560nm), R_B02(490nm)] )"
+      },
+      s2_nir: {
+        title_es: "Falso Color Infrarrojo Cercano (B08 NIR, B04 Rojo, B03 Verde — 10 m)",
+        title_en: "False Color Near-Infrared Composite (B08 NIR, B04 Red, B03 Green — 10 m)",
+        desc_es: "El parénquima esponjoso de las hojas sanas de vid refleja intensamente el Infrarrojo Cercano (B08, 842 nm). Los tonos rojos vivos revelan las parcelas de viñedo con mayor vigor fotosintético y vegetación de ribera.",
+        desc_en: "Healthy vine leaf mesophyll strongly reflects Near-Infrared (B08, 842 nm). Bright red hues highlight vineyard parcels with peak photosynthetic biomass and riparian corridors.",
+        formula: "CIR = [R_B08(842nm) → Red, R_B04(665nm) → Green, R_B03(560nm) → Blue]"
+      },
+      s2_swir: {
+        title_es: "Composición SWIR Agrícola y Litológica (B12, B8A, B04 — 20 m / 10 m)",
+        title_en: "SWIR Agricultural & Lithological Composite (B12, B8A, B04 — 20 m / 10 m)",
+        desc_es: "Combina el Infrarrojo de Onda Corta (B12 a 2190 nm) y el NIR Estrecho (B8A a 865 nm). Separa nítidamente las arcillas y calizas de los páramos de Fuentecén, la humedad edáfica y las trazas de asfalto.",
+        desc_en: "Combines Short-Wave Infrared (B12 at 2190 nm) and Narrow NIR (B8A at 865 nm). Cleanly separates calcareous plateaus around Fuentecén, soil moisture gradients, and asphalt infrastructure.",
+        formula: "SWIR_Comp = [R_B12(2190nm), R_B8A(865nm), R_B04(665nm)]"
+      },
+      s2_ndvi: {
+        title_es: "Índice NDVI / MSAVI2 de Vigor Vegetativo (10 m)",
+        title_en: "NDVI / MSAVI2 Vegetative Vigor Index (10 m)",
+        desc_es: "Cuantifica la biomasa foliar activa. En viñedos de secano de Fuentecén, ST3LLA combina NDVI con MSAVI2 para cancelar el brillo del suelo calizo entre cepas.",
+        desc_en: "Quantifies active foliar biomass. In Fuentecén's dry-farmed vineyards, ST3LLA pairs NDVI with MSAVI2 to cancel background calcareous soil brightness between rows.",
+        formula: "MSAVI2 = 0.5 · [ 2·B08 + 1 - sqrt((2·B08 + 1)² - 8·(B08 - B04)) ]"
+      },
+      s2_ndre: {
+        title_es: "Índice Red-Edge de Clorofila y Maduración Fenólica (NDRE — B8A vs B05)",
+        title_en: "Red-Edge Chlorophyll & Phenolic Ripening Index (NDRE — B8A vs B05)",
+        desc_es: "Clave durante el envero y la vendimia (agosto-octubre): la banda B05 (705 nm) penetra más profundamente en el dosel foliar que el rojo clásico y mide la maduración real del racimo sin saturarse.",
+        desc_en: "Critical during veraison and harvest (Aug–Oct): Band B05 (705 nm) penetrates deeper into the vine canopy than standard red light, measuring late-season chlorophyll and phenolic ripening.",
+        formula: "NDRE = (R_B8A(865nm) - R_B05(705nm)) / (R_B8A(865nm) + R_B05(705nm))"
+      },
+      s2_ndwi: {
+        title_es: "Índice Hidríco SWIR de Estrés de la Baya (NDWI — B8A vs B11)",
+        title_en: "SWIR Berry Water Stress Index (NDWI — B8A vs B11)",
+        desc_es: "La banda SWIR1 (B11, 1610 nm) es absorbida por el agua celular. Un déficit hídrico moderado en septiembre concentra azúcares (°Baumé) y polifenoles en la uva Tempranillo de Fuentecén.",
+        desc_en: "SWIR1 (B11, 1610 nm) is strongly absorbed by cellular water. Controlled hydric deficit in September concentrates sugars (°Baumé) and anthocyanins in Fuentecén's Tempranillo grapes.",
+        formula: "NDWI = (R_B8A(865nm) - R_B11(1610nm)) / (R_B8A(865nm) + R_B11(1610nm))"
+      },
+      subpixel: {
+        title_es: "Mapa ST3LLA de Correlación y Desmezcla Sub-Píxel (HR 0.25 m ↔ S2 10 m)",
+        title_en: "ST3LLA Sub-Pixel Spectral Unmixing Map (HR 0.25 m ↔ S2 10 m)",
+        desc_es: "Resultado del modelo Ridge entrenado entre PNOA y las 10 bandas de Sentinel-2: Verde Esmeralda = Fracción pura de dosel de viñedo; Oro/Ocre = Terruño calizo; Carmesí = Infraestructura y casco urbano.",
+        desc_en: "Output of the Ridge Unmixing Operator trained between PNOA and all 10 Sentinel-2 bands: Emerald = Pure vineyard canopy fraction; Gold/Ochre = Limestone terroir soil; Crimson = Built-up/roads.",
+        formula: "Unmix(x,y,t) = [f_viña(Verde), f_suelo_calizo(Oro), f_asfalto_urbano(Carmesí)]"
+      }
+    };
+
+    const SENTINEL_ENCYCLOPEDIA = {
+      S2: {
+        badge: "Óptico Multiespectral · 13 Bandas (10m / 20m / 60m) · Revisita 5 días",
+        badge_en: "Multispectral Optical · 13 Bands (10m / 20m / 60m) · 5-day Revisit",
+        body_es: `
+          <div class="st-desc"><strong>¿Por qué Sentinel-2 (A/B/C) es el motor central de ST3LLA?</strong> Es la única misión abierta con <strong>3 bandas en el Borde Rojo (Red-Edge: B05, B06, B07)</strong> y <strong>2 bandas SWIR (B11, B12)</strong> a 10–20 m de resolución cada 5 días.</div>
+          <table class="st-table">
+            <thead><tr><th>Producto</th><th>Nivel Físico</th><th>Uso en ST3LLA (Fuentecén / A-11 / Bosques)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>L1C</strong></td><td>Reflectancia TOA (Top-Of-Atmosphere)</td><td>Georreferenciado en teselas MGRS (ej. 30TVM), incluye dispersión de Rayleigh y aerosoles.</td></tr>
+              <tr><td><strong>L2A</strong> ★</td><td>Reflectancia BOA (Bottom-Of-Atmosphere)</td><td><strong>Producto usado por ST3LLA:</strong> corregido atmosféricamente + capa <code>SCL</code> (clasificación de nubes, sombras, vegetación y suelo desnudo).</td></tr>
+            </tbody>
+          </table>
+        `,
+        body_en: `
+          <div class="st-desc"><strong>Why is Sentinel-2 (A/B/C) ST3LLA's core engine?</strong> It is the only open mission combining <strong>3 Red-Edge chlorophyll bands (B05, B06, B07)</strong> and <strong>2 SWIR moisture/mineral bands (B11, B12)</strong> at 10–20 m resolution every 5 days.</div>
+          <table class="st-table">
+            <thead><tr><th>Product</th><th>Physical Level</th><th>Application in ST3LLA (Fuentecén / A-11 / Forests)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>L1C</strong></td><td>TOA Reflectance (Top-Of-Atmosphere)</td><td>Orthorectified in 100×100 km MGRS tiles (30TVM), includes atmospheric scattering.</td></tr>
+              <tr><td><strong>L2A</strong> ★</td><td>BOA Reflectance (Bottom-Of-Atmosphere)</td><td><strong>Core ST3LLA Input:</strong> surface reflectance + <code>SCL</code> Scene Classification Layer (cloud/shadow/vegetation mask).</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      S1: {
+        badge: "Radar de Apertura Sintética Banda C (5.405 GHz) · Todo Tiempo Día/Noche",
+        badge_en: "C-Band Synthetic Aperture Radar (5.405 GHz) · All-Weather Day/Night",
+        body_es: `
+          <div class="st-desc"><strong>¿Qué aporta Sentinel-1 frente a Sentinel-2?</strong> Al ser un radar activo que emite pulsos de microondas en polarización dual (<code>VV</code> y <code>VH</code>), atraviesa nubes densas, humo de incendios y opera de noche.</div>
+          <table class="st-table">
+            <thead><tr><th>Producto</th><th>Contenido de Señal</th><th>Aplicación en Fuentecén, A-11 y Deforestación</th></tr></thead>
+            <tbody>
+              <tr><td><strong>GRD</strong> ★</td><td>Amplitud retrodispersada (σ⁰ / γ⁰)</td><td>Mide rugosidad: detecta espalderas metálicas en viñedos, explanaciones de tierra en la A-11 y claros de tala en selvas nubosas (Brasil/Vietnam).</td></tr>
+              <tr><td><strong>SLC</strong></td><td>Amplitud + Fase compleja</td><td>Interferometría diferencial (InSAR): mide subsidencias milimétricas en viaductos y taludes de la A-11.</td></tr>
+            </tbody>
+          </table>
+        `,
+        body_en: `
+          <div class="st-desc"><strong>How does Sentinel-1 complement Sentinel-2?</strong> As an active dual-polarization (<code>VV</code> / <code>VH</code>) C-band radar, it penetrates thick cloud cover and smoke day or night.</div>
+          <table class="st-table">
+            <thead><tr><th>Product</th><th>Signal Content</th><th>Application in Fuentecén, A-11 & Deforestation</th></tr></thead>
+            <tbody>
+              <tr><td><strong>GRD</strong> ★</td><td>Detected Backscatter Amplitude (σ⁰)</td><td>Surface roughness: detects metal vineyard trellises, A-11 earthwork grading, and rainforest clear-cuts under persistent tropical clouds.</td></tr>
+              <tr><td><strong>SLC</strong></td><td>Complex Phase + Amplitude</td><td>InSAR interferometry: millimeter-scale ground subsidence monitoring along A-11 embankments and viaducts.</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      S3: {
+        badge: "Radiometría Térmica (SLSTR) y Color Terrestre (OLCI) · Revisita Diaria",
+        badge_en: "Thermal Radiometry (SLSTR) & Terrestrial Chlorophyll (OLCI) · Daily Revisit",
+        body_es: `
+          <div class="st-desc"><strong>Termómetro Regional de la Ribera del Duero y Amazonia:</strong> Con resolución de 300 m (OLCI) y 1 km (SLSTR térmico), ofrece observación diaria de la temperatura superficial.</div>
+          <table class="st-table">
+            <thead><tr><th>Producto</th><th>Variable Física</th><th>Uso en ST3LLA</th></tr></thead>
+            <tbody>
+              <tr><td><strong>SL_2_LST</strong></td><td>Land Surface Temperature (K / °C)</td><td>Alerta de heladas primaverales tardías en Fuentecén, integral térmica de maduración y pérdida de enfriamiento evapotranspirativo en zonas deforestadas.</td></tr>
+              <tr><td><strong>OL_2_LFR</strong></td><td>OTCI (Terrestrial Chlorophyll)</td><td>Seguimiento fenológico regional de toda la cuenca del Duero.</td></tr>
+            </tbody>
+          </table>
+        `,
+        body_en: `
+          <div class="st-desc"><strong>Regional Thermal & Phenological Monitor:</strong> At 300 m (OLCI) and 1 km (SLSTR thermal) resolution, Sentinel-3 provides daily thermal and canopy tracking.</div>
+          <table class="st-table">
+            <thead><tr><th>Product</th><th>Physical Variable</th><th>Application in ST3LLA</th></tr></thead>
+            <tbody>
+              <tr><td><strong>SL_2_LST</strong></td><td>Land Surface Temperature (K / °C)</td><td>Late spring frost alerts in Fuentecén, growing degree-days (GDD), and canopy warming in deforested tropical basins.</td></tr>
+              <tr><td><strong>OL_2_LFR</strong></td><td>OTCI (Terrestrial Chlorophyll)</td><td>Basin-wide phenological tracking across the Duero valley.</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      S5P: {
+        badge: "Espectrómetro Atmosférico TROPOMI · Gases Traza y Aerosoles",
+        badge_en: "TROPOMI Atmospheric Spectrometer · Trace Gases & Aerosols",
+        body_es: `
+          <div class="st-desc"><strong>Química Atmosférica y Huella Ambiental:</strong> Mide columnas troposféricas de gases contaminantes y humo en UV-VIS-NIR-SWIR.</div>
+          <table class="st-table">
+            <thead><tr><th>Producto</th><th>Gas / Variable</th><th>Uso en ST3LLA</th></tr></thead>
+            <tbody>
+              <tr><td><strong>L2__NO2___</strong></td><td>Dióxido de Nitrógeno (NO₂)</td><td>Monitorización de emisiones del tráfico pesado en el corredor N-122 / Autovía A-11.</td></tr>
+              <tr><td><strong>L2__CO____ / AER_AI</strong></td><td>Monóxido de Carbono y Aerosoles</td><td>Cuantificación de quemas de biomasa asociadas a deforestación en Brasil, Honduras y Sudeste Asiático.</td></tr>
+            </tbody>
+          </table>
+        `,
+        body_en: `
+          <div class="st-desc"><strong>Atmospheric Chemistry & Footprint:</strong> Maps tropospheric trace gas columns and smoke plumes across UV-VIS-NIR-SWIR wavelengths.</div>
+          <table class="st-table">
+            <thead><tr><th>Product</th><th>Gas / Variable</th><th>Application in ST3LLA</th></tr></thead>
+            <tbody>
+              <tr><td><strong>L2__NO2___</strong></td><td>Nitrogen Dioxide (NO₂)</td><td>Heavy-traffic emission tracking along the N-122 / A-11 Duero highway corridor.</td></tr>
+              <tr><td><strong>L2__CO____ / AER_AI</strong></td><td>Carbon Monoxide & Aerosol Index</td><td>Biomass burning plume quantification linked to deforestation fronts in Brazil, Honduras, and SE Asia.</td></tr>
+            </tbody>
+          </table>
+        `
+      }
+    };
+
+    /* =========================================================================
+       2. INITIALIZE LEAFLET MAP & OVERLAYS (FUENTECÉN BASE STATION BY DEFAULT)
+       ========================================================================= */
+    const map = L.map('map', {
+      center: [41.6281, -3.8692],
+      zoom: 14,
+      zoomControl: true
+    });
+
+    const baseMaps = {
+      "Ortofoto PNOA (IGN 0.25m)": L.tileLayer('https://www.ign.es/wmts/pnoa-ma?layer=OI.OrthoimageCoverage&style=default&tilematrixset=GoogleMapsCompatible&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image/jpeg&TileMatrix={z}&TileCol={x}&TileRow={y}', {
+        attribution: '&copy; PNOA / IGN España',
+        maxZoom: 19
+      }),
+      "Satélite Global (Esri HR)": L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        attribution: '&copy; Esri World Imagery',
+        maxZoom: 18
+      }),
+      "Topográfico IGN (MTN)": L.tileLayer('https://www.ign.es/wmts/mapa-raster?layer=MTN&style=default&tilematrixset=GoogleMapsCompatible&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image/jpeg&TileMatrix={z}&TileCol={x}&TileRow={y}', {
+        attribution: '&copy; IGN España',
+        maxZoom: 19
+      }),
+      "OpenStreetMap": L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap',
+        maxZoom: 19
+      })
+    };
+
+    baseMaps["Ortofoto PNOA (IGN 0.25m)"].addTo(map);
+    L.control.layers(baseMaps, null, { position: 'topright' }).addTo(map);
+
+    const COP_DATA = window.ST3LLA_COPERNICUS_DATA || {};
+    const fuentecenBounds = L.latLngBounds([41.6130, -3.8920], [41.6430, -3.8480]);
+    const a11Bounds = L.latLngBounds([41.6250, -3.8250], [41.6550, -3.7650]);
+
+    // Active Sentinel-2 Image Overlay on Map over Fuentecén
+    let s2MapOverlay = L.imageOverlay('data/copernicus/tiles/fuentecen_subpixel_correlation.png', fuentecenBounds, {
+      opacity: 0.72,
+      interactive: false
+    }).addTo(map);
+    let overlayVisible = true;
+
+    // Bounding Box Frame for Fuentecén Calibration Window
+    const fuentecenBoxLayer = L.rectangle(fuentecenBounds, {
+      color: '#B9995D',
+      weight: 2,
+      fill: false,
+      dashArray: '6, 4'
+    }).addTo(map);
+
+    // Calibration Parcel Markers in Fuentecén
+    const parcelMarkersGroup = L.layerGroup().addTo(map);
+    const a11CorridorGroup = L.layerGroup().addTo(map);
+    const deforestationMarkersGroup = L.layerGroup();
+
+    function renderMapCalibrationMarkers() {
+      parcelMarkersGroup.clearLayers();
+      const parcels = (COP_DATA.correlation && COP_DATA.correlation.calibration_parcels) || [];
+      parcels.forEach((p, idx) => {
+        const marker = L.circleMarker([p.lat, p.lon], {
+          radius: 8,
+          fillColor: p.id === 'FCN-P05' || p.id === 'FCN-P06' ? '#E53E3E' : '#38A169',
+          color: '#FFFFFF',
+          weight: 2,
+          fillOpacity: 0.92
+        });
+        const name = currentLang === 'es' ? p.name_es : p.name_en;
+        marker.bindPopup(`
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;min-width:220px;color:#0F172A;">
+            <div style="font-size:0.7rem;font-weight:800;color:#B9995D;">${p.id} · ${p.variety} (${p.planting_year})</div>
+            <div style="font-size:0.88rem;font-weight:800;margin:2px 0 6px 0;">${name}</div>
+            <div style="font-size:0.75rem;background:#F1F5F9;padding:6px;border-radius:5px;font-family:'JetBrains Mono',monospace;">
+              <div><strong>MSAVI2:</strong> ${p.indices.MSAVI2} | <strong>NDRE:</strong> ${p.indices.NDRE}</div>
+              <div><strong>NDWI:</strong> ${p.indices.NDWI} | <strong>NDVI:</strong> ${p.indices.NDVI}</div>
+              <div style="margin-top:4px;color:#2F855A;"><strong>Sub-Píxel Viña:</strong> ${p.subpixel_unmixing.vine_canopy_pct}%</div>
+              <div style="color:#B7791F;"><strong>Suelo Calizo:</strong> ${p.subpixel_unmixing.limestone_soil_pct}%</div>
+            </div>
+          </div>
+        `);
+        marker.on('click', () => {
+          const sel = document.getElementById('parcel-inspector-select');
+          if (sel) {
+            sel.value = idx;
+            renderParcelInspector(idx);
+          }
+        });
+        marker.addTo(parcelMarkersGroup);
+      });
+
+      // A-11 Highway Corridor Polyline & Overlay
+      a11CorridorGroup.clearLayers();
+      L.rectangle(a11Bounds, { color: '#738AAD', weight: 2, fillOpacity: 0.08, dashArray: '5, 5' })
+        .bindPopup('<strong>Ventana Sentinel-2 Corredor Autovía A-11</strong><br>Monitorización multitemporal NDBI / BSI (2017–2025)')
+        .addTo(a11CorridorGroup);
+
+      const a11Line = [
+        [41.648, -3.720],
+        [41.642, -3.768],
+        [41.637, -3.818],
+        [41.633, -3.868],
+        [41.628, -3.930],
+        [41.615, -4.050]
+      ];
+      L.polyline(a11Line, { color: '#E53E3E', weight: 4, dashArray: '8, 6' })
+        .bindPopup('<strong>Eje Corredor Autovía del Duero (A-11 / N-122)</strong>')
+        .addTo(a11CorridorGroup);
+    }
+
+    /* =========================================================================
+       3. RENDER CHARTS & SCIENTIFIC TABLES
+       ========================================================================= */
+    function renderSentinelEncyclopedia(missionKey) {
+      activeSentinelMission = missionKey;
+      document.querySelectorAll('#sentinel-mission-tabs .sent-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mission === missionKey);
+      });
+      const info = SENTINEL_ENCYCLOPEDIA[missionKey];
+      const container = document.getElementById('sentinel-mission-content');
+      const badge = currentLang === 'es' ? info.badge : info.badge_en;
+      const body = currentLang === 'es' ? info.body_es : info.body_en;
+      container.innerHTML = `
+        <div><span class="st-pill blue">${badge}</span></div>
+        ${body}
+      `;
+    }
+
+    function updateLayerExplanation(layerKey, imgSrc) {
+      activeStationLayer = layerKey;
+      const info = LAYER_EXPLANATIONS[layerKey];
+      if (!info) return;
+      document.getElementById('station-preview-img').src = imgSrc;
+      document.getElementById('layer-explain-title').textContent = currentLang === 'es' ? info.title_es : info.title_en;
+      document.getElementById('layer-explain-desc').textContent = currentLang === 'es' ? info.desc_es : info.desc_en;
+      document.getElementById('layer-explain-formula').textContent = info.formula;
+
+      if (s2MapOverlay) {
+        map.removeLayer(s2MapOverlay);
+      }
+      s2MapOverlay = L.imageOverlay(imgSrc, fuentecenBounds, { opacity: layerKey === 'pnoa_hr' ? 0.92 : 0.78 }).addTo(map);
+      overlayVisible = true;
+    }
+
+    function renderSpectralSignatureSVG() {
+      const corr = COP_DATA.correlation;
+      if (!corr) return;
+      const bands = ["B02", "B03", "B04", "B05", "B06", "B07", "B08", "B8A", "B11", "B12"];
+      const vine = corr.endmember_signatures.vineyard_canopy;
+      const soil = corr.endmember_signatures.calcareous_terroir_soil;
+      const built = corr.endmember_signatures.asphalt_infrastructure;
+
+      const w = 490, h = 165, padL = 36, padR = 16, padT = 18, padB = 28;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const maxY = 0.50;
+
+      const toPoints = (arr) => arr.map((v, i) => {
+        const x = padL + (i / (arr.length - 1)) * plotW;
+        const y = padT + plotH - (Math.min(v, maxY) / maxY) * plotH;
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+
+      const xLabels = bands.map((b, i) => {
+        const x = padL + (i / (bands.length - 1)) * plotW;
+        return `<text x="${x}" y="${h - 8}" fill="#94A3B8" font-size="9" text-anchor="middle" font-family="JetBrains Mono">${b}</text>`;
+      }).join('');
+
+      const legVine = currentLang === 'es' ? 'Dosel Viñedo (Fuentecén)' : 'Vineyard Canopy';
+      const legSoil = currentLang === 'es' ? 'Suelo Calizo Inter-hilera' : 'Limestone Terroir Soil';
+      const legBuilt = currentLang === 'es' ? 'Asfalto / Calzada A-11' : 'Asphalt / Built-up';
+
+      document.getElementById('spectral-signature-chart').innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;">
+          <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+plotH}" stroke="#334155" />
+          <line x1="${padL}" y1="${padT+plotH}" x2="${padL+plotW}" y2="${padT+plotH}" stroke="#334155" />
+          <polyline fill="none" stroke="#38A169" stroke-width="2.5" points="${toPoints(vine)}" />
+          <polyline fill="none" stroke="#D69E2E" stroke-width="2.2" stroke-dasharray="4,3" points="${toPoints(soil)}" />
+          <polyline fill="none" stroke="#E53E3E" stroke-width="2" points="${toPoints(built)}" />
+          ${xLabels}
+          <circle cx="${padL+15}" cy="10" r="4" fill="#38A169"/><text x="${padL+23}" y="13" fill="#E2E8F0" font-size="9.5">${legVine}</text>
+          <circle cx="${padL+175}" cy="10" r="4" fill="#D69E2E"/><text x="${padL+183}" y="13" fill="#E2E8F0" font-size="9.5">${legSoil}</text>
+          <circle cx="${padL+330}" cy="10" r="4" fill="#E53E3E"/><text x="${padL+338}" y="13" fill="#E2E8F0" font-size="9.5">${legBuilt}</text>
+        </svg>
+      `;
+    }
+
+    function populateParcelInspector() {
+      const parcels = (COP_DATA.correlation && COP_DATA.correlation.calibration_parcels) || [];
+      const sel = document.getElementById('parcel-inspector-select');
+      sel.innerHTML = '';
+      parcels.forEach((p, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = `[${p.id}] ${currentLang === 'es' ? p.name_es : p.name_en} (${p.variety})`;
+        sel.appendChild(opt);
+      });
+      sel.onchange = (e) => renderParcelInspector(parseInt(e.target.value, 10));
+      if (parcels.length) renderParcelInspector(0);
+    }
+
+    function renderParcelInspector(idx) {
+      const parcels = (COP_DATA.correlation && COP_DATA.correlation.calibration_parcels) || [];
+      const p = parcels[idx];
+      if (!p) return;
+      const u = p.subpixel_unmixing;
+      const lblVine = currentLang === 'es' ? 'Dosel Viña' : 'Vine Canopy';
+      const lblSoil = currentLang === 'es' ? 'Suelo Calizo' : 'Limestone Soil';
+      const lblBuilt = currentLang === 'es' ? 'Asfalto/Piedra' : 'Built/Asphalt';
+
+      document.getElementById('parcel-inspector-details').innerHTML = `
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;font-family:'JetBrains Mono',monospace;">
+          <span style="color:#68D391;">■ ${lblVine}: <strong>${u.vine_canopy_pct}%</strong></span>
+          <span style="color:#F6E05E;">■ ${lblSoil}: <strong>${u.limestone_soil_pct}%</strong></span>
+          <span style="color:#FC8181;">■ ${lblBuilt}: <strong>${u.built_asphalt_pct}%</strong></span>
+        </div>
+        <div class="unmix-bar-wrap">
+          <div class="unmix-seg-vine" style="width:${u.vine_canopy_pct}%"></div>
+          <div class="unmix-seg-soil" style="width:${u.limestone_soil_pct}%"></div>
+          <div class="unmix-seg-built" style="width:${u.built_asphalt_pct}%"></div>
+        </div>
+        <div class="kpi-grid" style="margin-top:4px;">
+          <div class="kpi-box"><span class="kpi-val">${p.indices.MSAVI2}</span><span class="kpi-lbl">MSAVI2 Vigor</span></div>
+          <div class="kpi-box"><span class="kpi-val">${p.indices.NDRE}</span><span class="kpi-lbl">NDRE Clorofila</span></div>
+          <div class="kpi-box"><span class="kpi-val">${p.indices.NDWI}</span><span class="kpi-lbl">NDWI Hídrico</span></div>
+          <div class="kpi-box"><span class="kpi-val">${p.indices.BSI}</span><span class="kpi-lbl">BSI Suelo</span></div>
+        </div>
+      `;
+    }
+
+    function renderUseCase1Vineyards() {
+      const uc1 = COP_DATA.usecase1;
+      if (!uc1) return;
+      document.getElementById('uc1-method-text').textContent = currentLang === 'es' ? uc1.methodology_es : uc1.methodology_en;
+      document.getElementById('uc1-avg-yield').textContent = `${uc1.fuentecen_summary.avg_yield_8yr_kg_ha.toLocaleString()} kg/ha`;
+      document.getElementById('uc1-avg-baume').textContent = `${uc1.fuentecen_summary.avg_baume_8yr} °Bé`;
+
+      const vintages = uc1.multi_year_vintages;
+      // Render SVG Bar + Line Chart for Yield (kg/ha) & Baumé Ripening (2018-2025)
+      const w = 490, h = 155, padL = 38, padR = 36, padT = 18, padB = 26;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+
+      const bars = vintages.map((v, i) => {
+        const bw = 28;
+        const x = padL + 12 + i * (plotW / vintages.length);
+        const bh = ((v.estimated_yield_kg_ha - 2500) / 4500) * plotH;
+        const y = padT + plotH - bh;
+        return `
+          <rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="3" fill="rgba(128, 154, 127, 0.55)" stroke="#809A7F" />
+          <text x="${x + bw/2}" y="${h - 7}" fill="#94A3B8" font-size="9.5" text-anchor="middle" font-family="JetBrains Mono">${v.year}</text>
+          <text x="${x + bw/2}" y="${y - 4}" fill="#CBD5E1" font-size="8.5" text-anchor="middle" font-family="JetBrains Mono">${v.estimated_yield_kg_ha}</text>
+        `;
+      }).join('');
+
+      const baumePts = vintages.map((v, i) => {
+        const x = padL + 26 + i * (plotW / vintages.length);
+        const y = padT + plotH - ((v.ripening_baume_deg - 12.0) / 3.0) * plotH;
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+
+      document.getElementById('uc1-vintage-chart').innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;">
+          ${bars}
+          <polyline fill="none" stroke="#B9995D" stroke-width="2.5" points="${baumePts}" />
+          <text x="${padL}" y="12" fill="#809A7F" font-size="9.5" font-weight="700">■ ${currentLang === 'es' ? 'Producción Estimada (kg/ha)' : 'Estimated Yield (kg/ha)'}</text>
+          <text x="${w - padR - 165}" y="12" fill="#B9995D" font-size="9.5" font-weight="700">● ${currentLang === 'es' ? 'Grado Maduración (°Baumé)' : 'Ripening Degree (°Baumé)'}</text>
+        </svg>
+      `;
+
+      // Table
+      const thYr = currentLang === 'es' ? 'Añada' : 'Vintage';
+      const thYield = currentLang === 'es' ? 'Prod. (kg/ha)' : 'Yield (kg/ha)';
+      const thBaume = currentLang === 'es' ? 'Madurez (°Bé / °Brix)' : 'Ripening (°Bé / °Bx)';
+      const thPhen = currentLang === 'es' ? 'IPT Fenólico' : 'Phenolic Score';
+      const thQual = currentLang === 'es' ? 'Calificación Satelital' : 'Satellite Vintage Rating';
+
+      document.getElementById('uc1-vintage-table').innerHTML = `
+        <thead>
+          <tr><th>${thYr}</th><th>MSAVI2</th><th>NDRE</th><th>${thYield}</th><th>${thBaume}</th><th>${thPhen}</th><th>${thQual}</th></tr>
+        </thead>
+        <tbody>
+          ${vintages.map(v => `
+            <tr>
+              <td><strong>${v.year}</strong></td>
+              <td>${v.mean_msavi2.toFixed(3)}</td>
+              <td>${v.mean_ndre.toFixed(3)}</td>
+              <td>${v.estimated_yield_kg_ha.toLocaleString()}</td>
+              <td style="color:var(--secondary);font-weight:700;">${v.ripening_baume_deg}°Bé (${v.ripening_brix_deg}°Bx)</td>
+              <td>${v.phenolic_maturity_score}/100</td>
+              <td style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.71rem;">${currentLang === 'es' ? v.vintage_rating_es : v.vintage_rating_en}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+
+      // Seasonal Phenology Curve
+      const pheno = uc1.seasonal_phenology_curve;
+      const pw = 320, ph = 135;
+      const pPts = pheno.map((m, i) => {
+        const x = 22 + (i / (pheno.length - 1)) * (pw - 44);
+        const y = ph - 24 - (m.msavi2 / 0.45) * (ph - 42);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+      const brixPts = pheno.map((m, i) => {
+        const x = 22 + (i / (pheno.length - 1)) * (pw - 44);
+        const y = ph - 24 - (m.brix / 28.0) * (ph - 42);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+
+      document.getElementById('uc1-phenology-chart').innerHTML = `
+        <svg viewBox="0 0 ${pw} ${ph}" style="width:100%;height:auto;">
+          <polyline fill="none" stroke="#38A169" stroke-width="2.4" points="${pPts}" />
+          <polyline fill="none" stroke="#B9995D" stroke-width="2.2" stroke-dasharray="4,2" points="${brixPts}" />
+          ${pheno.map((m, i) => {
+            const x = 22 + (i / (pheno.length - 1)) * (pw - 44);
+            const lbl = (currentLang === 'es' ? m.month_es : m.month_en).slice(0, 3);
+            return `<text x="${x}" y="${ph - 6}" fill="#94A3B8" font-size="8.5" text-anchor="middle" font-family="JetBrains Mono">${lbl}</text>`;
+          }).join('')}
+          <text x="12" y="12" fill="#38A169" font-size="8.5" font-weight="700">● Vigor Foliar (MSAVI2)</text>
+          <text x="165" y="12" fill="#B9995D" font-size="8.5" font-weight="700">● Azúcares Uva (°Brix)</text>
+        </svg>
+      `;
+    }
+
+    function renderUseCase2A11() {
+      const uc2 = COP_DATA.usecase2;
+      if (!uc2) return;
+      document.getElementById('uc2-method-text').textContent = currentLang === 'es' ? uc2.methodology_es : uc2.methodology_en;
+
+      const series = uc2.temporal_evolution;
+      const w = 310, h = 115;
+      const pavedPts = series.map((s, i) => {
+        const x = 24 + (i / (series.length - 1)) * (w - 48);
+        const y = h - 22 - (s.corridor_paved_km / 48.0) * (h - 38);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+
+      document.getElementById('uc2-a11-chart').innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;">
+          <polyline fill="none" stroke="#E53E3E" stroke-width="2.5" points="${pavedPts}" />
+          ${series.map((s, i) => {
+            const x = 24 + (i / (series.length - 1)) * (w - 48);
+            const y = h - 22 - (s.corridor_paved_km / 48.0) * (h - 38);
+            return `
+              <circle cx="${x}" cy="${y}" r="3.5" fill="#B9995D" />
+              <text x="${x}" y="${y - 6}" fill="#F8FAFC" font-size="8.5" text-anchor="middle" font-family="JetBrains Mono">${s.corridor_paved_km}km</text>
+              <text x="${x}" y="${h - 6}" fill="#94A3B8" font-size="8.5" text-anchor="middle" font-family="JetBrains Mono">${s.year}</text>
+            `;
+          }).join('')}
+        </svg>
+      `;
+
+      document.getElementById('uc2-a11-table').innerHTML = `
+        <thead>
+          <tr>
+            <th>${currentLang === 'es' ? 'Año' : 'Year'}</th>
+            <th>NDBI (Asfalto)</th>
+            <th>BSI (Desmonte)</th>
+            <th>${currentLang === 'es' ? 'Calzada Consolidada' : 'Paved Corridor'}</th>
+            <th>${currentLang === 'es' ? 'Fase Detectada por Sentinel-2' : 'Sentinel-2 Detected Phase'}</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${series.map(s => `
+            <tr>
+              <td><strong>${s.year}</strong></td>
+              <td>${s.mean_ndbi}</td>
+              <td>${s.mean_bsi}</td>
+              <td style="color:var(--secondary);font-weight:700;">${s.corridor_paved_km} km (${s.high_builtup_fraction_pct}%)</td>
+              <td style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.71rem;">${currentLang === 'es' ? s.phase_es : s.phase_en}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+
+      document.getElementById('uc2-segments-list').innerHTML = uc2.monitored_segments.map(seg => `
+        <div style="background:var(--bg-panel);border:1px solid var(--border);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:5px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:0.8rem;font-weight:800;color:var(--text-main);">${currentLang === 'es' ? seg.name_es : seg.name_en}</span>
+            <span class="st-pill">${seg.length_km} km · ${seg.completion_pct}%</span>
+          </div>
+          <div style="font-size:0.74rem;color:var(--secondary);font-weight:700;">${currentLang === 'es' ? seg.status_2025_es : seg.status_2025_en}</div>
+          <div style="font-size:0.69rem;font-family:'JetBrains Mono',monospace;color:var(--text-muted);">${seg.spectral_signature}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderUseCase3Deforestation() {
+      const uc3 = COP_DATA.usecase3;
+      if (!uc3) return;
+      document.getElementById('uc3-insight-text').textContent = currentLang === 'es' ? uc3.key_insight_es : uc3.key_insight_en;
+
+      const flags = { BRA: "🇧🇷", HND: "🇭🇳", VNM: "🇻🇳" };
+      const coords = { BRA: [-9.85, -63.05], HND: [15.20, -85.35], VNM: [12.65, 108.00] };
+
+      document.getElementById('uc3-country-cards').innerHTML = uc3.countries.map(c => `
+        <div class="defor-card" onclick="flyToDeforestationCountry('${c.code}', ${coords[c.code][0]}, ${coords[c.code][1]})">
+          <div style="font-size:0.78rem;font-weight:800;display:flex;align-items:center;justify-content:space-between;">
+            <span>${flags[c.code]} ${c.code}</span>
+            <span style="font-size:0.68rem;color:#FC8181;font-family:'JetBrains Mono',monospace;">-${c.relative_annual_loss_pct}%/yr</span>
+          </div>
+          <img class="defor-thumb" src="${c.sentinel_benchmark.tile_image}" alt="${c.code} Sentinel-2 SWIR" />
+          <div style="font-size:0.73rem;font-weight:700;line-height:1.25;">${currentLang === 'es' ? c.name_es : c.name_en}</div>
+          <div style="font-size:0.67rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace;">
+            ${currentLang === 'es' ? 'Bosque Primario:' : 'Primary Share:'} <strong style="color:var(--secondary)">${c.primary_forest_share_of_remaining_pct}%</strong><br>
+            Edge-to-Core: <strong>${c.edge_to_core_ratio}</strong>
+          </div>
+        </div>
+      `).join('');
+
+      // Trajectory Chart (2000-2025)
+      const traj = uc3.primary_forest_integrity_trajectory;
+      const w = 490, h = 150, padL = 36, padR = 20, padT = 18, padB = 24;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+
+      const toLine = (arr) => arr.map((v, i) => {
+        const x = padL + (i / (arr.length - 1)) * plotW;
+        const y = padT + plotH - ((v - 40) / 65) * plotH;
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+
+      document.getElementById('uc3-trajectory-chart').innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;">
+          <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+plotH}" stroke="#334155" />
+          <line x1="${padL}" y1="${padT+plotH}" x2="${padL+plotW}" y2="${padT+plotH}" stroke="#334155" />
+          <polyline fill="none" stroke="#38A169" stroke-width="2.5" points="${toLine(traj.BRA)}" />
+          <polyline fill="none" stroke="#D69E2E" stroke-width="2.5" points="${toLine(traj.HND)}" />
+          <polyline fill="none" stroke="#E53E3E" stroke-width="2.5" stroke-dasharray="5,3" points="${toLine(traj.VNM)}" />
+          ${traj.years.map((yr, i) => {
+            const x = padL + (i / (traj.years.length - 1)) * plotW;
+            return `<text x="${x}" y="${h - 6}" fill="#94A3B8" font-size="9" text-anchor="middle" font-family="JetBrains Mono">${yr}</text>`;
+          }).join('')}
+          <text x="${padL+10}" y="12" fill="#38A169" font-size="9.5" font-weight="700">● 🇧🇷 Brasil (85.9%)</text>
+          <text x="${padL+165}" y="12" fill="#D69E2E" font-size="9.5" font-weight="700">● 🇭🇳 Honduras (61.5%)</text>
+          <text x="${padL+335}" y="12" fill="#E53E3E" font-size="9.5" font-weight="700">● 🇻🇳 Vietnam Primario (49.6%)</text>
+        </svg>
+      `;
+
+      document.getElementById('uc3-comparison-table').innerHTML = `
+        <thead>
+          <tr>
+            <th>${currentLang === 'es' ? 'País / Ventana S2' : 'Country / S2 ROI'}</th>
+            <th>${currentLang === 'es' ? 'Cubierta 2000→2025' : 'Cover 2000→2025'}</th>
+            <th>${currentLang === 'es' ? '% Primario Real' : 'True Primary %'}</th>
+            <th>${currentLang === 'es' ? 'Pérdida Anual' : 'Annual Loss'}</th>
+            <th>${currentLang === 'es' ? 'Patrón Espectral HR↔S2' : 'HR↔S2 Spectral Pattern'}</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${uc3.countries.map(c => `
+            <tr>
+              <td><strong>${flags[c.code]} ${c.code}</strong></td>
+              <td>${c.forest_cover_2000_pct}% → ${c.forest_cover_2025_pct}%</td>
+              <td style="color:var(--secondary);font-weight:700;">${c.primary_forest_share_of_remaining_pct}%</td>
+              <td>${c.annual_loss_kha_yr} kha (${c.relative_annual_loss_pct}%/yr)</td>
+              <td style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.7rem;">${currentLang === 'es' ? c.fragmentation_pattern_es : c.fragmentation_pattern_en}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+    }
+
+    window.flyToDeforestationCountry = function(code, lat, lon) {
+      map.flyTo([lat, lon], 11, { duration: 1.2 });
+      document.getElementById('hud-title').textContent = `🌳 Sentinel-2 Benchmark: ${code}`;
+      document.getElementById('hud-body').textContent = `Ventana de calibración tropical (${lat.toFixed(2)}°, ${lon.toFixed(2)}°). Composición Falso Color SWIR (B12/B08/B04).`;
+    };
+
+    /* =========================================================================
+       4. INTERACTIVE SPLIT-CURTAIN SLIDER LOGIC
+       ========================================================================= */
+    const curtainBox = document.getElementById('curtain-box');
+    const curtainLeftImg = document.getElementById('curtain-left-img');
+    const curtainSlider = document.getElementById('curtain-slider');
+    let isDraggingCurtain = false;
+
+    function updateCurtainPosition(clientX) {
+      const rect = curtainBox.getBoundingClientRect();
+      if (rect.width <= 0) return;
+      const pct = Math.max(4, Math.min(96, ((clientX - rect.left) / rect.width) * 100));
+      curtainSlider.style.left = pct + '%';
+      curtainLeftImg.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+    }
+
+    curtainBox.addEventListener('mousedown', (e) => {
+      isDraggingCurtain = true;
+      updateCurtainPosition(e.clientX);
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (isDraggingCurtain) updateCurtainPosition(e.clientX);
+    });
+    window.addEventListener('mouseup', () => { isDraggingCurtain = false; });
+
+    window.setCurtainRight = function(imgSrc, labelText, btnEl) {
+      document.getElementById('curtain-right-img').src = imgSrc;
+      document.getElementById('curtain-right-label').textContent = labelText;
+      btnEl.parentElement.querySelectorAll('.layer-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+    };
+
+    /* =========================================================================
+       5. SECONDARY MODULE: CAMINO DE SANTIAGO (ON-DEMAND LAYER)
+       ========================================================================= */
+    const caminoMasterGroup = L.layerGroup();
+    let caminoLoaded = false;
+    let caminoVisibleOnMap = false;
+    const caminoRouteMeta = {};
+
+    function initCaminoSecondaryModule() {
+      if (caminoLoaded || !window.ROUTES_GEOJSON) return;
+      caminoLoaded = true;
+      window.ROUTES_GEOJSON.features.forEach(feat => {
+        const p = feat.properties;
+        const code = p.route_code;
+        if (!caminoRouteMeta[code]) {
+          caminoRouteMeta[code] = {
+            code,
+            name: p.route_name,
+            color: p.color || '#B9995D',
+            totalKm: 0,
+            stages: [],
+            group: L.featureGroup().addTo(caminoMasterGroup)
+          };
+        }
+        caminoRouteMeta[code].totalKm += (p.distance_km || 0);
+        const layer = L.geoJSON(feat, {
+          style: { color: p.color || '#B9995D', weight: 3, opacity: 0.82 }
+        });
+        layer.bindPopup(`<strong>${p.route_name}</strong><br>${p.stage_name} (${p.distance_km} km)<br><a href="${p.file}" download>Descargar GPX</a>`);
+        layer.addTo(caminoRouteMeta[code].group);
+        caminoRouteMeta[code].stages.push(p);
+      });
+      renderCaminoList('');
+    }
+
+    function renderCaminoList(query) {
+      const listEl = document.getElementById('camino-routes-list');
+      if (!listEl) return;
+      const q = (query || '').toLowerCase().trim();
+      const codes = Object.keys(caminoRouteMeta).sort();
+      listEl.innerHTML = codes.filter(c => {
+        const m = caminoRouteMeta[c];
+        return !q || c.toLowerCase().includes(q) || m.name.toLowerCase().includes(q);
+      }).map(c => {
+        const m = caminoRouteMeta[c];
+        return `
+          <div style="background:var(--bg-panel);border:1px solid var(--border);border-left:5px solid ${m.color};border-radius:7px;padding:8px 11px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;" onclick="focusSingleCamino('${c}')">
+            <div>
+              <div style="font-size:0.8rem;font-weight:700;">[${c}] ${m.name}</div>
+              <div style="font-size:0.69rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace;">${m.stages.length} tracks · ${Math.round(m.totalKm)} km</div>
+            </div>
+            <span class="st-pill">${currentLang === 'es' ? 'Ver en Mapa' : 'Zoom Map'}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.focusSingleCamino = function(code) {
+      initCaminoSecondaryModule();
+      if (!caminoVisibleOnMap) {
+        caminoMasterGroup.addTo(map);
+        caminoVisibleOnMap = true;
+      }
+      const m = caminoRouteMeta[code];
+      if (m && m.group.getBounds().isValid()) {
+        map.fitBounds(m.group.getBounds(), { padding: [40, 40] });
+      }
+    };
+
+    document.getElementById('btn-toggle-all-caminos').addEventListener('click', () => {
+      initCaminoSecondaryModule();
+      if (caminoVisibleOnMap) {
+        map.removeLayer(caminoMasterGroup);
+        caminoVisibleOnMap = false;
+      } else {
+        caminoMasterGroup.addTo(map);
+        caminoVisibleOnMap = true;
+      }
+    });
+
+    document.getElementById('btn-fit-caminos').addEventListener('click', () => {
+      initCaminoSecondaryModule();
+      if (!caminoVisibleOnMap) {
+        caminoMasterGroup.addTo(map);
+        caminoVisibleOnMap = true;
+      }
+      map.flyTo([43.5, -1.5], 5, { duration: 1.0 });
+    });
+
+    document.getElementById('camino-search-input').addEventListener('input', (e) => {
+      initCaminoSecondaryModule();
+      renderCaminoList(e.target.value);
+    });
+
+    /* =========================================================================
+       6. LOCAL LM STUDIO CONNECTOR (COEXISTS WITH WINEp3dia ON PORT 1234)
+       ========================================================================= */
+    const LMS_BASE = 'http://localhost:1234/v1';
+    let lmsOnline = false;
+    let lmsModels = [];
+
+    const PRECOMPUTED_AI_INSIGHTS = {
+      'mod-station': {
+        es: "📡 [Informe Estación Base Fuentecén · S2A_30TVM_20240909_0_L2A]:\nLa escena ancla presenta un 0.00% de cobertura nubosa con reflectancia de superficie BOA óptima. La combinación de las bandas Red-Edge (B05=705nm, B06=740nm) y SWIR (B11=1610nm) sobre Fuentecén discrimina sin ambigüedad los suelos calizos de los páramos frente a la masa foliar activa del viñedo.",
+        en: "📡 [Fuentecén Base Station Report · S2A_30TVM_20240909_0_L2A]:\nThe anchor scene exhibits 0.00% cloud cover with clean BOA surface reflectance. Combining Red-Edge (B05=705nm, B06=740nm) and SWIR (B11=1610nm) bands over Fuentecén cleanly separates high-albedo calcareous plateau soils from active vineyard canopies."
+      },
+      'mod-correlator': {
+        es: "🔬 [Diagnóstico Correlador Sub-Píxel HR ↔ Sentinel-2]:\nCada píxel de 10×10 m de Sentinel-2 contiene 1.600 sub-píxeles PNOA de 0.25 m. El operador Ridge de desmezcla espectral alcanza R² = 0.892 apoyándose en B02, B03, B11 (SWIR1) y el índice BSI. Esto permite proyectar cambios cada 5 días sobre la geometría de alta resolución sin requerir nuevos vuelos fotogramétricos.",
+        en: "🔬 [Sub-Pixel HR ↔ Sentinel-2 Correlator Diagnostic]:\nEach 10×10 m Sentinel-2 pixel encapsulates 1,600 PNOA sub-pixels (0.25 m). The Ridge spectral unmixing operator achieves R² = 0.892 driven by B02, B03, B11 (SWIR1), and BSI—enabling 5-day sub-pixel change tracking without needing new aerial flights."
+      },
+      'mod-vineyards': {
+        es: "🍇 [Inteligencia Vitivinícola Fuentecén · Integración WINE³ai]:\nEl análisis multianual (2018–2025) sobre 642.8 ha de viñedo en Fuentecén muestra que las añadas con déficit hídrico moderado en septiembre (NDWI entre -0.10 y -0.14) y alta retención clorofílica Red-Edge (NDRE > 0.19, como 2021, 2024 y 2025) alcanzan la máxima madurez fenólica (IPT > 86/100) y ~13.8 °Baumé sin pérdida de acidez natural.",
+        en: "🍇 [Fuentecén Viticultural Intelligence · WINE³ai Integration]:\nMulti-year analysis (2018–2025) across 642.8 ha of Fuentecén vineyards shows that vintages with controlled September water deficit (NDWI -0.10 to -0.14) and strong Red-Edge chlorophyll retention (NDRE > 0.19, e.g., 2021, 2024, 2025) achieve peak phenolic maturity (IPT > 86/100) and ~13.8 °Baumé."
+      },
+      'mod-a11': {
+        es: "🛣️ [Seguimiento de Obra Lineal · Autovía del Duero A-11]:\nLa correlación PNOA ↔ Sentinel-2 permite separar las fases constructivas: entre 2019 y 2021 el Índice de Suelo Desnudo (BSI = 0.153) marca el pico de desmontes y explanación en el corredor Castrillo–Quintanilla, seguido en 2023–2025 por un incremento sostenido de NDBI (+21.6% de fracción pavimentada) conforme avanza la capa bituminosa.",
+        en: "🛣️ [Linear Infrastructure Tracking · A-11 Duero Highway]:\nPNOA ↔ Sentinel-2 correlation separates construction phases: between 2019 and 2021 the Bare Soil Index (BSI = 0.153) captures peak earthworks along the Castrillo–Quintanilla corridor, followed in 2023–2025 by rising NDBI (+21.6% paved fraction) as bituminous asphalt is laid."
+      },
+      'mod-deforestation': {
+        es: "🌳 [Evaluación Comparada de Deforestación · BRA vs HND vs VNM]:\n1) Brasil pierde 1.48 Mha/año en frentes ortogonales ('espina de pescado'), pero conserva el 91.5% de bosque primario en su remanente.\n2) Honduras sufre una tasa relativa 4 veces más rápida (1.21%/año) con alta fragmentación (Edge-to-Core 0.74).\n3) Vietnam ilustra la 'ilusión del NDVI': el 46.8% de cobertura arbórea está dominado por plantaciones comerciales (solo 8.4% es bosque primario intacto), distinguibles gracias a la textura HR + banda Red-Edge de Sentinel-2.",
+        en: "🌳 [Comparative Deforestation Assessment · BRA vs HND vs VNM]:\n1) Brazil loses 1.48 Mha/yr in 'fishbone' road fronts but retains 91.5% primary forest share.\n2) Honduras experiences a 4x faster relative loss rate (1.21%/yr) with severe fragmentation (Edge-to-Core 0.74).\n3) Vietnam reveals the 'NDVI illusion': its 46.8% tree cover is dominated by commercial plantations (only 8.4% intact primary forest), separated via ST3LLA's HR texture + Sentinel-2 Red-Edge unmixing."
+      },
+      'mod-roadmap': {
+        es: "🗺️ [Hoja de Ruta Estratégica ST3LLA 2.0]:\nLas Fases 1 y 2 (Estación Base Fuentecén, descarga STAC Sentinel-2 L2A + PNOA 0.25m y motor Ridge de desmezcla sub-píxel) están 100% completadas. Los próximos hitos prioritarios son: 1) Cruzar automáticamente la geometría oficial de recintos SIGPAC de toda la D.O. Ribera del Duero; 2) Incorporar coherencia interferométrica InSAR de Sentinel-1 SLC en los taludes de la A-11; y 3) Automatizar alertas semanales con LM Studio.",
+        en: "🗺️ [ST3LLA 2.0 Strategic Roadmap]:\nPhases 1 and 2 (Fuentecén Base Station, STAC Sentinel-2 L2A + PNOA 0.25m ingestion, and Ridge sub-pixel unmixing engine) are 100% complete. Next priority milestones: 1) Automated vector intersection with official SIGPAC vineyard cadastral parcels across D.O. Ribera del Duero; 2) Sentinel-1 SLC InSAR coherence along A-11 highway slopes; and 3) Automated weekly bulletins via local LM Studio."
+      },
+      'mod-camino': {
+        es: "🥾 [Anexo Patrimonial · Red Jacobea 24.493 km]:\nCapa histórica de 223 trazados GPX integrada como contexto territorial y cultural complementario al motor de observación satelital Copernicus de ST3LLA.",
+        en: "🥾 [Heritage Annex · Camino de Santiago 24,493 km]:\n223 historic GPX trails integrated as a secondary cultural layer complementing ST3LLA's primary Copernicus Earth Observation engine."
+      }
+    };
+
+    function showPrecomputedInsight() {
+      const box = document.getElementById('ai-response-text');
+      const item = PRECOMPUTED_AI_INSIGHTS[activeModule] || PRECOMPUTED_AI_INSIGHTS['mod-station'];
+      box.textContent = currentLang === 'es' ? item.es : item.en;
+    }
+
+    async function checkLMStudioStatus() {
+      const dot = document.getElementById('lms-dot');
+      const lbl = document.getElementById('lms-label');
+      const sel = document.getElementById('lms-model-select');
+      try {
+        const resp = await fetch(`${LMS_BASE}/models`, { method: 'GET' });
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const data = await resp.json();
+        lmsModels = (data.data || []).map(m => m.id).filter(id => !id.toLowerCase().includes('embed'));
+        lmsOnline = true;
+        dot.classList.add('online');
+        lbl.textContent = `LM Studio: Online (${lmsModels[0] || 'Ready'})`;
+        sel.innerHTML = lmsModels.map(id => `<option value="${id}">${id}</option>`).join('');
+      } catch (err) {
+        lmsOnline = false;
+        dot.classList.remove('online');
+        lbl.textContent = currentLang === 'es' ? 'LM Studio: Modo Local Estático' : 'LM Studio: Static Local Mode';
+      }
+    }
+
+    document.getElementById('btn-ask-lmstudio').addEventListener('click', async () => {
+      const box = document.getElementById('ai-response-text');
+      if (!lmsOnline) {
+        await checkLMStudioStatus();
+      }
+      if (!lmsOnline) {
+        showPrecomputedInsight();
+        return;
+      }
+
+      const modelId = document.getElementById('lms-model-select').value || lmsModels[0] || 'qwen/qwen3.5-9b';
+      box.textContent = currentLang === 'es'
+        ? `⏳ Consultando a ${modelId} en LM Studio local (coexistiendo con WINEp3dia)...`
+        : `⏳ Querying ${modelId} on local LM Studio (coexisting with WINEp3dia)...`;
+
+      // Build compact numerical vector (< 1.2 KB) for the active module
+      let compactVector = {};
+      if (activeModule === 'mod-vineyards') {
+        compactVector = { module: "Fuentecen_Vineyards", summary: COP_DATA.usecase1.fuentecen_summary, recent_vintages: COP_DATA.usecase1.multi_year_vintages.slice(-3) };
+      } else if (activeModule === 'mod-a11') {
+        compactVector = { module: "A11_Duero_Highway", evolution: COP_DATA.usecase2.temporal_evolution };
+      } else if (activeModule === 'mod-deforestation') {
+        compactVector = { module: "Global_Deforestation_BRA_HND_VNM", countries: COP_DATA.usecase3.countries.map(c => ({ code: c.code, cover_2025: c.forest_cover_2025_pct, primary_share: c.primary_forest_share_of_remaining_pct, rel_loss: c.relative_annual_loss_pct, edge_core: c.edge_to_core_ratio })) };
+      } else {
+        compactVector = { module: "Fuentecen_SubPixel_Correlator", metrics: COP_DATA.correlation.algorithm.metrics, top_bands: COP_DATA.correlation.feature_importance.slice(0, 5) };
+      }
+
+      const sysPrompt = currentLang === 'es'
+        ? "Eres el analista científico de ST3LLA (teledetección Copernicus integrada con TRISAT y WINE³ai). Interpreta en 4 frases concisas y con rigor físico-agronómico este vector numérico de Sentinel-2."
+        : "You are ST3LLA's Copernicus Earth Observation scientist (integrated with TRISAT and WINE³ai). Interpret this Sentinel-2 numerical vector in 4 concise, scientifically rigorous sentences.";
+
+      try {
+        const r = await fetch(`${LMS_BASE}/chat/completions`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: modelId,
+            messages: [
+              { role: 'system', content: sysPrompt },
+              { role: 'user', content: JSON.stringify(compactVector) }
+            ],
+            max_tokens: 240,
+            temperature: 0.25
+          })
+        });
+        const j = await r.json();
+        const reply = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+        box.textContent = `🧠 [${modelId} @ localhost:1234]:\n` + (reply || '').trim();
+      } catch (e) {
+        showPrecomputedInsight();
+      }
+    });
+
+    /* =========================================================================
+       7. NAVIGATION, LANGUAGE SWITCHING & UI EVENTS
+       ========================================================================= */
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('st3lla_lang', lang);
+      document.getElementById('btn-lang-es').classList.toggle('active', lang === 'es');
+      document.getElementById('btn-lang-en').classList.toggle('active', lang === 'en');
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[lang][key]) el.textContent = I18N[lang][key];
+      });
+
+      renderSentinelEncyclopedia(activeSentinelMission);
+      const activeBtn = document.querySelector(`#station-layer-btns .layer-btn[data-layer="${activeStationLayer}"]`);
+      if (activeBtn) updateLayerExplanation(activeStationLayer, activeBtn.dataset.img);
+      renderSpectralSignatureSVG();
+      populateParcelInspector();
+      renderUseCase1Vineyards();
+      renderUseCase2A11();
+      renderUseCase3Deforestation();
+      renderRoadmapModule();
+      renderMapCalibrationMarkers();
+      showPrecomputedInsight();
+    }
+
+    function renderRoadmapModule() {
+      const container = document.getElementById('roadmap-phases-container');
+      if (!container) return;
+      const phases = [
+        {
+          status: "DONE",
+          badge_es: "✅ COMPLETADO (100%)",
+          badge_en: "✅ COMPLETED (100%)",
+          color: "#38A169",
+          title_es: "Fase 1: Redefinición Core ST3LLA, Estación Base Fuentecén & Enciclopedia Copernicus",
+          title_en: "Phase 1: ST3LLA Core Redefinition, Fuentecén Base Station & Copernicus Encyclopedia",
+          items_es: [
+            "✅ Reubicación del Camino de Santiago (24.493 km) como Anexo Patrimonial secundario.",
+            "✅ Interfaz 100% bilingüe Español/Inglés (ES | EN) integrada con la estética TRISAT · ST3LLA · WINE³ai.",
+            "✅ Descarga real de cubos Sentinel-2 L2A (11 bandas, 30TVM) y ortofotografía PNOA de 0.25 m sobre Fuentecén.",
+            "✅ Enciclopedia didáctica interactiva de misiones y productos Sentinel-1 (GRD/SLC), Sentinel-2 (L1C/L2A), Sentinel-3 (LST/OTCI) y Sentinel-5P (TROPOMI)."
+          ],
+          items_en: [
+            "✅ Re-architected Camino de Santiago (24,493 km) into a secondary Heritage Annex.",
+            "✅ Full bilingual Spanish/English (ES | EN) interface unified with the TRISAT · ST3LLA · WINE³ai suite.",
+            "✅ Real Sentinel-2 L2A 11-band cube ingestion (MGRS 30TVM) & 0.25 m PNOA orthoimagery over Fuentecén.",
+            "✅ Interactive encyclopedia detailing Sentinel-1 (GRD/SLC), Sentinel-2 (L1C/L2A), Sentinel-3 (LST/OTCI), and Sentinel-5P."
+          ]
+        },
+        {
+          status: "DONE",
+          badge_es: "✅ COMPLETADO (100%)",
+          badge_en: "✅ COMPLETED (100%)",
+          color: "#38A169",
+          title_es: "Fase 2: Motor Matemático de Correlación Sub-Píxel (HR 0.25 m ↔ Sentinel-2 10 m)",
+          title_en: "Phase 2: Sub-Pixel Spectral Correlation Engine (HR 0.25 m ↔ Sentinel-2 10 m)",
+          items_es: [
+            "✅ Alineación de rejilla 1:1600 (40×40 sub-píxeles PNOA de 0.25 m por cada píxel Sentinel-2 de 10 m).",
+            "✅ Entrenamiento del modelo Ridge Spectral Unmixing sobre 10 bandas reflectivas + 6 índices físicos (NDVI, MSAVI2, NDRE, NDWI, NDBI, BSI).",
+            "✅ Comparador de Cortina Deslizante en vivo e Inspector de Píxeles Calibrados en pagos de Fuentecén.",
+            "✅ Conector híbrido en vivo con LM Studio local (localhost:1234) coexistiendo con WINEp3dia sin gasto de tokens cloud."
+          ],
+          items_en: [
+            "✅ 1:1600 grid alignment (40×40 PNOA 0.25 m sub-pixels per 10 m Sentinel-2 pixel).",
+            "✅ Trained Ridge Spectral Unmixing operator across 10 reflectance bands + 6 indices (NDVI, MSAVI2, NDRE, NDWI, NDBI, BSI).",
+            "✅ Live Split-Curtain Comparator and Calibrated Pixel Inspector across Fuentecén vineyard parcels.",
+            "✅ Live local LM Studio bridge (localhost:1234) coexisting with WINEp3dia with zero cloud token consumption."
+          ]
+        },
+        {
+          status: "IN_PROGRESS",
+          badge_es: "🔄 EN EXPANSIÓN (75% Completado · Qué falta por hacer)",
+          badge_en: "🔄 EXPANDING (75% Complete · Remaining Tasks)",
+          color: "#B9995D",
+          title_es: "Fase 3: Escalamiento de los 3 Casos de Uso (Viñedos D.O. Ribera, Autovía A-11 y Deforestación)",
+          title_en: "Phase 3: Scaling the 3 Core Use Cases (Ribera Vineyards, A-11 Highway & Deforestation)",
+          items_es: [
+            "✅ [Hecho] Series multianuales 2018–2025 de Fuentecén (producción kg/ha, °Baumé, IPT fenólico y curva fenológica Abr–Oct).",
+            "✅ [Hecho] Seguimiento espectral 2017–2025 del corredor de la Autovía del Duero (A-11) y comparativa Brasil vs. Honduras vs. Vietnam.",
+            "⏳ [Pendiente 3.1] Cruzar vectorialmente los recintos oficiales SIGPAC de viñedo en todos los municipios colindantes (Roa, Pedrosa de Duero, La Horra, Gumiel, Peñafiel).",
+            "⏳ [Pendiente 3.2] Calibrar las predicciones satelitales de °Baumé y rendimiento con datos reales de pesaje y analítica de bodega en vendimia (Ground-Truth Enológico con WINE³ai).",
+            "⏳ [Pendiente 3.3] Extender la malla de seguimiento de la A-11 a todo el eje Soria – Aranda – Valladolid – Zamora."
+          ],
+          items_en: [
+            "✅ [Done] 2018–2025 Fuentecén multi-year series (kg/ha yield, °Baumé ripening, phenolic score, Apr–Oct phenology curve).",
+            "✅ [Done] 2017–2025 A-11 Duero Highway spectral tracking and Brazil vs. Honduras vs. Vietnam deforestation benchmark.",
+            "⏳ [Remaining 3.1] Vector intersection with official SIGPAC cadastral vineyard polygons across neighboring Ribera municipalities (Roa, La Horra, Pedrosa, Peñafiel).",
+            "⏳ [Remaining 3.2] Calibrate satellite °Baumé and yield models against real winery harvest weigh-ins and lab assays (WINE³ai Ground-Truth).",
+            "⏳ [Remaining 3.3] Extend A-11 linear corridor monitoring across the full Soria – Aranda – Valladolid – Zamora axis."
+          ]
+        },
+        {
+          status: "PLANNED",
+          badge_es: "🚀 PRÓXIMA FASE (Pendiente de Implementar)",
+          badge_en: "🚀 NEXT PHASE (Upcoming Implementation)",
+          color: "#738AAD",
+          title_es: "Fase 4: Fusión Radar Todo-Tiempo (Sentinel-1 SAR) + Térmico (Sentinel-3 LST)",
+          title_en: "Phase 4: All-Weather Radar Fusion (Sentinel-1 SAR) + Thermal Stress (Sentinel-3 LST)",
+          items_es: [
+            "⏳ [Pendiente 4.1] Integrar retrodispersión polarimétrica VV/VH de Sentinel-1 GRD para estimar estructura de espaldera y humedad del suelo en días 100% nublados.",
+            "⏳ [Pendiente 4.2] Interferometría InSAR (Sentinel-1 SLC) para medir asentamientos milimétricos en viaductos y taludes de la A-11.",
+            "⏳ [Pendiente 4.3] Fusión de temperatura superficial diaria (Sentinel-3 SLSTR LST) para alertas tempranas de heladas primaverales en Fuentecén y golpes de calor."
+          ],
+          items_en: [
+            "⏳ [Remaining 4.1] Integrate Sentinel-1 GRD dual-pol (VV/VH) backscatter for trellis structure and soil moisture under 100% cloud cover.",
+            "⏳ [Remaining 4.2] Sentinel-1 SLC InSAR interferometry to measure millimeter-scale settlement on A-11 viaducts and embankments.",
+            "⏳ [Remaining 4.3] Daily Land Surface Temperature (Sentinel-3 SLSTR LST) fusion for spring frost early warning in Fuentecén."
+          ]
+        },
+        {
+          status: "PLANNED",
+          badge_es: "🧠 FUTURO ECOSISTEMA (TRISAT × ST3LLA × WINE³ai)",
+          badge_en: "🧠 ECOSYSTEM CONVERGENCE (TRISAT × ST3LLA × WINE³ai)",
+          color: "#809A7F",
+          title_es: "Fase 5: Automatización Continua & Boletines Enológicos con LM Studio / WINEp3dia",
+          title_en: "Phase 5: Continuous Automation & Enological Bulletins via LM Studio / WINEp3dia",
+          items_es: [
+            "⏳ [Pendiente 5.1] Cronjob semanal automatizado que descargue cada nueva pasada de Sentinel-2 sobre Fuentecén cada 5 días.",
+            "⏳ [Pendiente 5.2] Generación automática de informes agronómicos bilingües mediante tu servidor local LM Studio e inyección directa en la base de conocimiento de WINEp3dia y WINE³ai.",
+            "⏳ [Pendiente 5.3] Cruce con efemérides orbitales y pases en tiempo real desde el módulo espacial TRISAT."
+          ],
+          items_en: [
+            "⏳ [Remaining 5.1] Automated 5-day cron pipeline ingesting every new Sentinel-2 overpass above Fuentecén.",
+            "⏳ [Remaining 5.2] Automated bilingual agronomic reports generated by local LM Studio and indexed directly into WINEp3dia & WINE³ai.",
+            "⏳ [Remaining 5.3] Real-time orbital pass prediction and telemetry link with TRISAT."
+          ]
+        }
+      ];
+
+      container.innerHTML = phases.map(p => {
+        const badge = currentLang === 'es' ? p.badge_es : p.badge_en;
+        const title = currentLang === 'es' ? p.title_es : p.title_en;
+        const items = currentLang === 'es' ? p.items_es : p.items_en;
+        return `
+          <div style="background:var(--bg-panel);border:1px solid var(--border);border-left:4px solid ${p.color};border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:7px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div style="font-size:0.83rem;font-weight:800;color:var(--text-main);">${title}</div>
+              <span style="font-size:0.67rem;font-family:'JetBrains Mono',monospace;padding:2px 7px;border-radius:4px;background:rgba(255,255,255,0.05);color:${p.color};border:1px solid ${p.color};font-weight:700;">${badge}</span>
+            </div>
+            <ul style="margin-left:16px;display:flex;flex-direction:column;gap:4px;font-size:0.76rem;color:var(--text-muted);line-height:1.45;">
+              ${items.map(it => `<li>${it}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('btn-lang-es').addEventListener('click', () => applyLanguage('es'));
+    document.getElementById('btn-lang-en').addEventListener('click', () => applyLanguage('en'));
+
+    // Module switching
+    document.querySelectorAll('#module-nav .mod-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('#module-nav .mod-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        activeModule = tab.dataset.mod;
+        document.querySelectorAll('.module-pane').forEach(p => {
+          p.classList.toggle('active', p.id === activeModule);
+        });
+        showPrecomputedInsight();
+
+        if (activeModule === 'mod-station' || activeModule === 'mod-correlator' || activeModule === 'mod-vineyards') {
+          map.flyTo([41.6281, -3.8692], 14, { duration: 0.9 });
+          document.getElementById('hud-title').textContent = '🛰️ Estación Base Fuentecén (30TVM)';
+          document.getElementById('hud-body').textContent = currentLang === 'es'
+            ? 'Polígono de calibración Fuentecén (41.628°N, -3.869°W). Haz clic en las parcelas para ver su firma Sentinel-2.'
+            : 'Fuentecén calibration site (41.628°N, -3.869°W). Click markers to inspect Sentinel-2 sub-pixel signatures.';
+        } else if (activeModule === 'mod-a11') {
+          map.flyTo([41.6400, -3.7950], 13, { duration: 0.9 });
+          document.getElementById('hud-title').textContent = '🛣️ Corredor Autovía del Duero (A-11)';
+          document.getElementById('hud-body').textContent = currentLang === 'es'
+            ? 'Seguimiento de explanación (BSI) y pavimentación asfáltica (NDBI) en el eje Aranda – Castrillo – Quintanilla.'
+            : 'Earthwork grading (BSI) and asphalt paving (NDBI) monitoring along the Aranda – Castrillo – Quintanilla axis.';
+        } else if (activeModule === 'mod-camino') {
+          initCaminoSecondaryModule();
+        }
+      });
+    });
+
+    // Sentinel Mission Tabs
+    document.querySelectorAll('#sentinel-mission-tabs .sent-tab').forEach(btn => {
+      btn.addEventListener('click', () => renderSentinelEncyclopedia(btn.dataset.mission));
+    });
+
+    // Station Spectral Layer Buttons
+    document.querySelectorAll('#station-layer-btns .layer-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#station-layer-btns .layer-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        updateLayerExplanation(btn.dataset.layer, btn.dataset.img);
+      });
+    });
+
+    document.getElementById('btn-fly-fuentecen').addEventListener('click', () => {
+      map.flyTo([41.6281, -3.8692], 14, { duration: 0.8 });
+    });
+
+    document.getElementById('btn-fly-a11').addEventListener('click', () => {
+      map.flyTo([41.6400, -3.7950], 13, { duration: 0.8 });
+    });
+
+    document.getElementById('btn-toggle-s2-overlay').addEventListener('click', () => {
+      if (!s2MapOverlay) return;
+      if (overlayVisible) {
+        map.removeLayer(s2MapOverlay);
+        overlayVisible = false;
+      } else {
+        s2MapOverlay.addTo(map);
+        overlayVisible = true;
+      }
+    });
+
+    // Sidebar Resizer & Collapse Toggle
+    const sidebar = document.getElementById('sidebar');
+    const sidebarResizer = document.getElementById('sidebar-resizer');
+    const sidebarToggle = document.getElementById('sidebar-toggle');
+    const toggleArrow = document.getElementById('toggle-arrow');
+    let isResizing = false;
+
+    sidebarResizer.addEventListener('mousedown', () => {
+      isResizing = true;
+      sidebarResizer.classList.add('resizing');
+      document.body.style.cursor = 'col-resize';
+      document.body.style.userSelect = 'none';
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!isResizing) return;
+      const w = Math.min(Math.max(e.clientX, 380), window.innerWidth - 160);
+      sidebar.style.setProperty('--sidebar-width', w + 'px');
+      document.documentElement.style.setProperty('--sidebar-width', w + 'px');
+      map.invalidateSize();
+    });
+    window.addEventListener('mouseup', () => {
+      if (isResizing) {
+        isResizing = false;
+        sidebarResizer.classList.remove('resizing');
+        document.body.style.cursor = '';
+        document.body.style.userSelect = '';
+        map.invalidateSize();
+      }
+    });
+
+    sidebarToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('collapsed');
+      const isCol = sidebar.classList.contains('collapsed');
+      toggleArrow.className = isCol ? 'fa-solid fa-bars' : 'fa-solid fa-chevron-left';
+      setTimeout(() => map.invalidateSize(), 300);
+    });
+
+    // Theme Toggle
+    const themeBtn = document.getElementById('btn-theme-toggle');
+    const savedTheme = localStorage.getItem('jreyes13_theme') || 'dark';
+    if (savedTheme === 'light') {
+      document.documentElement.setAttribute('data-theme', 'light');
+      themeBtn.textContent = '☀️';
+    }
+    themeBtn.addEventListener('click', () => {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      if (isLight) {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('jreyes13_theme', 'dark');
+        themeBtn.textContent = '🌙';
+      } else {
+        document.documentElement.setAttribute('data-theme', 'light');
+        localStorage.setItem('jreyes13_theme', 'light');
+        themeBtn.textContent = '☀️';
+      }
+    });
+
+    // Boot Application
+    applyLanguage(currentLang);
+    checkLMStudioStatus();
+
+    // Auto-select module if passed via URL hash or ?mod= query parameter (e.g. app.html?mod=mod-a11)
+    (function() {
+      const params = new URLSearchParams(window.location.search);
+      const targetMod = params.get('mod') || (window.location.hash ? window.location.hash.replace('#', '') : null);
+      if (targetMod) {
+        const tabBtn = document.querySelector(`#module-nav .mod-tab[data-mod="${targetMod}"]`);
+        if (tabBtn) {
+          setTimeout(() => tabBtn.click(), 120);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
