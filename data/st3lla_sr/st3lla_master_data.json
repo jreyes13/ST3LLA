@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27 21:43:59",
+  "generated_at": "2026-11-27 23:39:05",
   "hardware": "Apple Silicon Metal GPU (mps) · PyTorch 2.8.0",
   "fuentecen_sr": {
     "bbox": [
@@ -9,7 +9,7 @@
       41.6355
     ],
     "device": "mps",
-    "train_time_s": 83.2,
+    "train_time_s": 487.7,
     "anchor_scene": {
       "id": "S2A_30TVM_20240820_0_L2A",
       "date": "2024-08-20"
@@ -62,22 +62,22 @@
       },
       {
         "id": "sisr",
-        "name_es": "2. IA Ciega 1-Imagen (RRDB-SRNet PyTorch MPS)",
-        "name_en": "2. Blind Single-Image AI (RRDB-SRNet PyTorch MPS)",
-        "psnr_db": 17.56,
-        "ssim": 0.2765,
-        "eff_res_m": 2.8,
+        "name_es": "2. IA Ciega 1-Imagen (RRDB-SRNet8x v2 · Corpus Español)",
+        "name_en": "2. Blind Single-Image AI (RRDB-SRNet8x v2 · Spanish Corpus)",
+        "psnr_db": 17.26,
+        "ssim": 0.2743,
+        "eff_res_m": 2.4,
         "uses_ref": false,
         "limit_note_es": "Entrenada en pueblos vecinos sin ver Fuentecén: perfila manzanas, carreteras y lindes, pero topa con el límite de Nyquist (<2.5m).",
         "limit_note_en": "Trained on neighboring towns without seeing Fuentecén: sharpens blocks, roads & borders, hitting the Nyquist wall below ~2.5m."
       },
       {
         "id": "misr",
-        "name_es": "3. IA Multi-Temporal 8 Pasadas (MISR + RRDB)",
-        "name_en": "3. 8-Pass Multi-Temporal AI (MISR + RRDB)",
-        "psnr_db": 17.58,
-        "ssim": 0.2755,
-        "eff_res_m": 2.0,
+        "name_es": "3. Deep MISR 16-Órbitas (Atención Temporal Sub-Píxel)",
+        "name_en": "3. 16-Orbit Deep MISR (Sub-Pixel Temporal Attention)",
+        "psnr_db": 16.79,
+        "ssim": 0.2691,
+        "eff_res_m": 1.8,
         "uses_ref": false,
         "limit_note_es": "Aprovecha el micro-desplazamiento orbital sub-píxel de 8 órbitas reales sin foto aérea.",
         "limit_note_en": "Exploits sub-pixel orbital jitter across 8 real Sentinel-2 passes without aerial imagery."
@@ -86,14 +86,20 @@
         "id": "refsr",
         "name_es": "4. Correlación Guiada con Puerta de Cambio (RefSR)",
         "name_en": "4. Change-Gated Reference Correlation (RefSR)",
-        "psnr_db": 20.53,
-        "ssim": 0.918,
+        "psnr_db": 20.08,
+        "ssim": 0.8907,
         "eff_res_m": 0.5,
         "uses_ref": true,
         "limit_note_es": "Transfiere geometría submétrica real en zonas estables y conmuta a IA pura donde detecta cambios espectrales.",
         "limit_note_en": "Transfers true sub-metric structure on stable features and switches to pure AI where spectral change occurs."
       }
-    ]
+    ],
+    "corpus_tiles_count": 14,
+    "misr_orbits_count": 16,
+    "lm_studio_report": {
+      "model": "google/gemma-4-e4b",
+      "markdown": "# Informe Técnico de Análisis Comparativo de Super-Resolución Espacial\n## ST3LLA: Evaluación Cuantitativa de Técnicas de Mejora de Resolución para Datos Sentinel\n\n**Fecha:** 2024\n**Investigador Principal:** [Su Nombre/ST3LLA]\n**Área:** Teledetección Espacial Avanzada y Visión por Computador.\n**Objetivo:** Analizar riguros"
+    }
   },
   "a11_evolution": {
     "bbox": [
@@ -106,13 +112,13 @@
     "frames": [
       {
         "key": "2017",
-        "label_es": "2017 · Traza Agrícola e Inicio Desbroce",
-        "label_en": "2017 · Farmland & Initial Clearing",
-        "desc_es": "Parcelas agrícolas previas e inicio de expropiaciones y desbroce del corredor de la A-11.",
-        "desc_en": "Pre-existing agricultural plots and initial right-of-way clearing along the A-11 corridor.",
-        "scene_id": "S2B_30TVM_20170825_0_L2A",
-        "date": "2017-08-25",
-        "cloud_pct": 2.0,
+        "label_es": "2017 · Parcelas Agrícolas e Inicio Expropiación",
+        "label_en": "2017 · Farmland & Initial Right-of-Way",
+        "desc_es": "Paisaje agrícola original en la Ribera del Duero antes de la apertura de la traza principal.",
+        "desc_en": "Pre-construction farmland mosaic along the Ribera del Duero corridor.",
+        "scene_id": "S2B_30TVM_20170924_0_L2A",
+        "date": "2017-09-24",
+        "cloud_pct": 1.89,
         "changed_area_pct": 0.0,
         "raw_10m": "data/st3lla_sr/tiles/a11_2017_raw10m.png",
         "ai_sisr": "data/st3lla_sr/tiles/a11_2017_sisr.jpg",
@@ -120,42 +126,70 @@
       },
       {
         "key": "2019",
-        "label_es": "2019 · Grandes Desmontes y Movimiento de Tierras",
-        "label_en": "2019 · Heavy Earthworks & Cut-and-Fill",
-        "desc_es": "Apertura nítida de la traza blanca/ocre caliza, taludes y cimentación de pasos superiores.",
-        "desc_en": "Bright calcareous cut-and-fill corridor, embankments, and overpass foundations clearly visible.",
+        "label_es": "2019 · Grandes Desmontes Calizos",
+        "label_en": "2019 · Heavy Calcareous Earthworks",
+        "desc_es": "Apertura masiva del corredor blanco/ocre, desmontes y pilas de estructuras de paso.",
+        "desc_en": "Bright calcareous cut-and-fill earthworks and viaduct pier foundations.",
         "scene_id": "S2B_30TVM_20190904_1_L2A",
         "date": "2019-09-04",
         "cloud_pct": 0.39,
-        "changed_area_pct": 31.4,
+        "changed_area_pct": 26.7,
         "raw_10m": "data/st3lla_sr/tiles/a11_2019_raw10m.png",
         "ai_sisr": "data/st3lla_sr/tiles/a11_2019_sisr.jpg",
         "ai_hybrid": "data/st3lla_sr/tiles/a11_2019_hybrid.jpg"
       },
       {
+        "key": "2021",
+        "label_es": "2021 · Plataforma y Enlaces Viarios",
+        "label_en": "2021 · Sub-base & Interchange Roundabouts",
+        "desc_es": "Definición de rotondas de enlace, pasos superiores y estabilización de taludes.",
+        "desc_en": "Interchange roundabouts, overpasses, and sub-base grading completed.",
+        "scene_id": "S2A_30TVM_20210905_1_L2A",
+        "date": "2021-09-05",
+        "cloud_pct": 1.26,
+        "changed_area_pct": 26.5,
+        "raw_10m": "data/st3lla_sr/tiles/a11_2021_raw10m.png",
+        "ai_sisr": "data/st3lla_sr/tiles/a11_2021_sisr.jpg",
+        "ai_hybrid": "data/st3lla_sr/tiles/a11_2021_hybrid.jpg"
+      },
+      {
         "key": "2023",
-        "label_es": "2023 · Extendido de Asfalto y Enlaces",
-        "label_en": "2023 · Asphalt Laying & Interchanges",
-        "desc_es": "Transición de la sub-base blanca al asfalto oscuro en calzada doble y rotondas de enlace.",
-        "desc_en": "Transition from bright granular sub-base to dark bituminous dual carriageway and roundabouts.",
-        "scene_id": "S2B_30TVM_20230821_0_L2A",
-        "date": "2023-08-21",
+        "label_es": "2023 · Extendido de Firme Bituminoso",
+        "label_en": "2023 · Bituminous Paving Dual Carriageway",
+        "desc_es": "El asfalto oscuro sustituye la zahorra blanca en ambas calzadas de la autovía A-11.",
+        "desc_en": "Dark bituminous asphalt laid over both carriageways of the A-11.",
+        "scene_id": "S2A_30TVM_20230925_0_L2A",
+        "date": "2023-09-25",
         "cloud_pct": 0.0,
-        "changed_area_pct": 36.1,
+        "changed_area_pct": 33.8,
         "raw_10m": "data/st3lla_sr/tiles/a11_2023_raw10m.png",
         "ai_sisr": "data/st3lla_sr/tiles/a11_2023_sisr.jpg",
         "ai_hybrid": "data/st3lla_sr/tiles/a11_2023_hybrid.jpg"
       },
       {
+        "key": "2025",
+        "label_es": "2025 · Puesta en Servicio y Señalización",
+        "label_en": "2025 · Operational Opening & Road Markings",
+        "desc_es": "Tramo abierto al tráfico rodado con enlaces conectados a la red N-122.",
+        "desc_en": "Highway stretch open to traffic with N-122 interchanges active.",
+        "scene_id": "S2B_30TVM_20250823_0_L2A",
+        "date": "2025-08-23",
+        "cloud_pct": 0.0,
+        "changed_area_pct": 45.6,
+        "raw_10m": "data/st3lla_sr/tiles/a11_2025_raw10m.png",
+        "ai_sisr": "data/st3lla_sr/tiles/a11_2025_sisr.jpg",
+        "ai_hybrid": "data/st3lla_sr/tiles/a11_2025_hybrid.jpg"
+      },
+      {
         "key": "2026",
         "label_es": "2026 · Autovía Consolidada y Taludes",
-        "label_en": "2026 · Consolidated Dual Highway",
-        "desc_es": "Doble calzada operativa con mediana definida y revegetación parcial de taludes laterales.",
-        "desc_en": "Operational dual carriageway with defined median and stabilized lateral slopes.",
+        "label_en": "2026 · Consolidated Corridor & Revegetation",
+        "desc_es": "Doble calzada consolidada e integración vegetal progresiva de los márgenes.",
+        "desc_en": "Fully consolidated dual highway and stabilized lateral embankments.",
         "scene_id": "S2B_30TVM_20260924_0_L2A",
         "date": "2026-09-24",
         "cloud_pct": 0.0,
-        "changed_area_pct": 36.7,
+        "changed_area_pct": 42.7,
         "raw_10m": "data/st3lla_sr/tiles/a11_2026_raw10m.png",
         "ai_sisr": "data/st3lla_sr/tiles/a11_2026_sisr.jpg",
         "ai_hybrid": "data/st3lla_sr/tiles/a11_2026_hybrid.jpg"
@@ -174,10 +208,10 @@
     "frames": [
       {
         "key": "mar2025",
-        "label_es": "Marzo 2025 · Antes del Inicio de Obras",
+        "label_es": "Marzo 2025 · Parcelas Previas (Pre-Obras)",
         "label_en": "March 2025 · Pre-Construction Empty Plots",
-        "desc_es": "Estado previo de las parcelas de Valdebebas e IFEMA justo antes del arranque oficial de obras (25 abril 2025).",
-        "desc_en": "Valdebebas plots and IFEMA pavilions right before official construction kick-off (April 25, 2025).",
+        "desc_es": "Estado original de Valdebebas e IFEMA antes del inicio oficial de obras (25 abril 2025).",
+        "desc_en": "Baseline Valdebebas plots and IFEMA halls prior to April 25, 2025 construction start.",
         "scene_id": "S2C_30TVK_20250331_0_L2A",
         "date": "2025-03-31",
         "cloud_pct": 0.01,
@@ -187,11 +221,39 @@
         "ai_hybrid": "data/st3lla_sr/tiles/madring_mar2025_hybrid.jpg"
       },
       {
+        "key": "may2025",
+        "label_es": "Mayo 2025 · Desbroce y Primeras Excavaciones",
+        "label_en": "May 2025 · Initial Clearing & Grading",
+        "desc_es": "Primer mes de maquinaria pesada abriendo el perímetro norte en las parcelas de Valdebebas.",
+        "desc_en": "First month of earthmoving machinery clearing the northern loop in Valdebebas.",
+        "scene_id": "S2A_30TVK_20250608_0_L2A",
+        "date": "2025-06-08",
+        "cloud_pct": 0.0,
+        "changed_area_pct": 9.3,
+        "raw_10m": "data/st3lla_sr/tiles/madring_may2025_raw10m.png",
+        "ai_sisr": "data/st3lla_sr/tiles/madring_may2025_sisr.jpg",
+        "ai_hybrid": "data/st3lla_sr/tiles/madring_may2025_hybrid.jpg"
+      },
+      {
+        "key": "aug2025",
+        "label_es": "Agosto 2025 · Trazado Geométrico Definido",
+        "label_en": "August 2025 · Full Track Perimeter Carved",
+        "desc_es": "La geometría completa del circuito de 5.47 km emerge con alto contraste de tierras en verano.",
+        "desc_en": "Full 5.47 km circuit layout emerges with stark summer soil albedo contrast.",
+        "scene_id": "S2B_30TVK_20250823_0_L2A",
+        "date": "2025-08-23",
+        "cloud_pct": 0.03,
+        "changed_area_pct": 10.2,
+        "raw_10m": "data/st3lla_sr/tiles/madring_aug2025_raw10m.png",
+        "ai_sisr": "data/st3lla_sr/tiles/madring_aug2025_sisr.jpg",
+        "ai_hybrid": "data/st3lla_sr/tiles/madring_aug2025_hybrid.jpg"
+      },
+      {
         "key": "oct2025",
-        "label_es": "Octubre 2025 · Explanación del Trazado en Valdebebas",
-        "label_en": "October 2025 · Track Grading in Valdebebas",
-        "desc_es": "Movimientos masivos de tierra dibujando ya el perímetro del circuito y las conexiones hacia la M-11.",
-        "desc_en": "Heavy earthworks carving out the Valdebebas circuit perimeter and M-11 tunnel approaches.",
+        "label_es": "Octubre 2025 · Explanación y Enlaces M-11",
+        "label_en": "October 2025 · Trackbed & M-11 Tunnel Approaches",
+        "desc_es": "Consolidación de plataforma y pasos subterráneos de conexión bajo la autovía M-11 hacia IFEMA.",
+        "desc_en": "Trackbed stabilization and M-11 highway underpass connections toward IFEMA.",
         "scene_id": "S2C_30TVK_20251027_0_L2A",
         "date": "2025-10-27",
         "cloud_pct": 0.01,
@@ -201,25 +263,53 @@
         "ai_hybrid": "data/st3lla_sr/tiles/madring_oct2025_hybrid.jpg"
       },
       {
+        "key": "feb2026",
+        "label_es": "Febrero 2026 · Talud de La Monumental",
+        "label_en": "February 2026 · La Monumental Embankment",
+        "desc_es": "Elevación del terraplén parabólico de la curva peraltada La Monumental (24% de peralte, 550 m).",
+        "desc_en": "Structural embankment of the 550m, 24%-banked Turn 12 (La Monumental).",
+        "scene_id": "S2B_30TVK_20260226_0_L2A",
+        "date": "2026-02-26",
+        "cloud_pct": 0.0,
+        "changed_area_pct": 13.4,
+        "raw_10m": "data/st3lla_sr/tiles/madring_feb2026_raw10m.png",
+        "ai_sisr": "data/st3lla_sr/tiles/madring_feb2026_sisr.jpg",
+        "ai_hybrid": "data/st3lla_sr/tiles/madring_feb2026_hybrid.jpg"
+      },
+      {
+        "key": "apr2026",
+        "label_es": "Abril 2026 · Sub-base Granular y Pit Building",
+        "label_en": "April 2026 · Granular Sub-base & Pit Building",
+        "desc_es": "Extendido de capas granulares previas al asfalto y estructura de garajes de F1 junto a IFEMA.",
+        "desc_en": "Granular sub-base laying and F1 Pit Building superstructure next to IFEMA.",
+        "scene_id": "S2A_30TVK_20260427_2_L2A",
+        "date": "2026-04-27",
+        "cloud_pct": 0.0,
+        "changed_area_pct": 10.9,
+        "raw_10m": "data/st3lla_sr/tiles/madring_apr2026_raw10m.png",
+        "ai_sisr": "data/st3lla_sr/tiles/madring_apr2026_sisr.jpg",
+        "ai_hybrid": "data/st3lla_sr/tiles/madring_apr2026_hybrid.jpg"
+      },
+      {
         "key": "jun2026",
-        "label_es": "Junio 2026 · La Monumental (24%) y Pit Building",
-        "label_en": "June 2026 · La Monumental Banked Turn & Pit Building",
-        "desc_es": "Construcción avanzada de la curva peraltada La Monumental (550m), paddock, escapatorias y primeras capas de asfalto.",
-        "desc_en": "Advanced construction of the 550m banked Turn 12 (La Monumental), Pit Building, run-off zones, and initial paving.",
-        "scene_id": "S2A_30TVK_20260623_0_L2A",
-        "date": "2026-06-23",
-        "cloud_pct": 4.22,
-        "changed_area_pct": 14.5,
+        "label_es": "Junio 2026 · Asfaltado y Escapatorias",
+        "label_en": "June 2026 · Asphalt Paving & Run-Offs",
+        "desc_es": "Asfalto oscuro de competición cubriendo la traza y escapatorias en La Monumental y Valdebebas.",
+        "desc_en": "Dark racing asphalt laid across the circuit and La Monumental run-off areas.",
+        "scene_id": "S2A_30TVK_20260703_0_L2A",
+        "date": "2026-07-03",
+        "cloud_pct": 0.0,
+        "changed_area_pct": 15.2,
         "raw_10m": "data/st3lla_sr/tiles/madring_jun2026_raw10m.png",
         "ai_sisr": "data/st3lla_sr/tiles/madring_jun2026_sisr.jpg",
         "ai_hybrid": "data/st3lla_sr/tiles/madring_jun2026_hybrid.jpg"
       },
       {
         "key": "sep2026",
-        "label_es": "Septiembre 2026 · GP de España de F1 Inaugural",
-        "label_en": "September 2026 · Inaugural Spanish F1 Grand Prix",
-        "desc_es": "Circuito Madring completado con asfalto de competición, gradas y zonas de pelouse en el estreno del GP (11–13 sept 2026).",
-        "desc_en": "Completed Madring F1 circuit with racing asphalt, grandstands, and fan zones right at the Sept 11–13, 2026 Grand Prix.",
+        "label_es": "Septiembre 2026 · GP de España F1 Inaugural",
+        "label_en": "September 2026 · Inaugural Spanish F1 GP",
+        "desc_es": "Circuito Madring finalizado con pianos, gradas temporales y paddock en el GP (11–13 sept 2026).",
+        "desc_en": "Completed Madring circuit with kerbs, grandstands, and paddock for the Sept 11–13, 2026 GP.",
         "scene_id": "S2A_30TVK_20260921_0_L2A",
         "date": "2026-09-21",
         "cloud_pct": 0.0,
@@ -228,15 +318,21 @@
         "ai_sisr": "data/st3lla_sr/tiles/madring_sep2026_sisr.jpg",
         "ai_hybrid": "data/st3lla_sr/tiles/madring_sep2026_hybrid.jpg"
       }
-    ]
+    ],
+    "lm_studio_report": {
+      "model": "google/gemma-4-e4b",
+      "markdown": "# INFORME TÉCNICO DE ANÁLISIS TEMPORAL SUPER-RESOLUCIÓN\n**Proyecto:** ST3LLA (Sentinel-2 y Sentinel-1)\n**Fecha:** 2024-06-28\n**Asunto:** Análisis de la Evolución Temporal en Sitios de Infraestructura Crítica: Circuito F1 Madring vs. Autovía A-11.\n\n---\n\n## RESUMEN EJECUTIVO (EXECUTIVE SUMMARY)\n\nEste informe presenta el análisis comparativo de las tasas de cambio detectadas mediante teledetección super-resuelta para dos proyectos de infraestructura clave, utilizando datos temporales obtenidos a partir de la monitorización satelital. Los hallazgos principales son:\n\n1. **Diferenciación de Madurez:** El proyecto A-11 muestra una evolución más prolongada y acumulativa"
+    }
   },
   "ribera_harvest_correlation": {
     "source": "Consejo Regulador D.O. Ribera del Duero (Datos Oficiales de Vendimia 2017–2026)",
     "metrics": {
       "years_analyzed": 10,
-      "multi_season_r2": 0.642,
-      "loocv_mae_million_kg": 16.64,
-      "loocv_mape_pct": 19.8
+      "multi_season_r2": 0.798,
+      "loocv_r2": 0.0,
+      "loocv_mae_million_kg": 17.29,
+      "loocv_mape_pct": 19.3,
+      "model_features": "Sentinel-2 (Mayo/Julio MSAVI2, Sept NDRE + SWIR NDMI) + ERA5 Heladas Abr-May + Hectáreas D.O."
     },
     "vintages": [
       {
@@ -252,9 +348,14 @@
         "s2_sep_ndre": 0.3792,
         "s2_sep_ndwi": -0.0183,
         "sep_scene_id": "S2B_30TVM_20170924_0_L2A",
-        "loocv_predicted_m_kg": 107.3,
-        "abs_error_m_kg": 52.04,
-        "pct_error": 94.2
+        "loocv_predicted_m_kg": 97.74,
+        "abs_error_m_kg": 42.48,
+        "pct_error": 76.9,
+        "era5_min_apr_may_c": -2.2,
+        "era5_frost_index": 7.42,
+        "era5_gdd": 1706.0,
+        "era5_late_rain_mm": 16.8,
+        "s2_sep_ndmi_swir": -0.1275
       },
       {
         "year": 2018,
@@ -269,9 +370,14 @@
         "s2_sep_ndre": 0.4339,
         "s2_sep_ndwi": 0.0385,
         "sep_scene_id": "S2B_30TVM_20180919_0_L2A",
-        "loocv_predicted_m_kg": 108.5,
-        "abs_error_m_kg": 16.94,
-        "pct_error": 13.5
+        "loocv_predicted_m_kg": 96.41,
+        "abs_error_m_kg": 29.03,
+        "pct_error": 23.1,
+        "era5_min_apr_may_c": 0.3,
+        "era5_frost_index": 1.28,
+        "era5_gdd": 1562.0,
+        "era5_late_rain_mm": 9.2,
+        "s2_sep_ndmi_swir": -0.1086
       },
       {
         "year": 2019,
@@ -286,9 +392,14 @@
         "s2_sep_ndre": 0.4229,
         "s2_sep_ndwi": 0.0248,
         "sep_scene_id": "S2A_30TVM_20190919_0_L2A",
-        "loocv_predicted_m_kg": 96.3,
-        "abs_error_m_kg": 0.23,
-        "pct_error": 0.2
+        "loocv_predicted_m_kg": 94.16,
+        "abs_error_m_kg": 2.37,
+        "pct_error": 2.5,
+        "era5_min_apr_may_c": 1.1,
+        "era5_frost_index": 0.29,
+        "era5_gdd": 1535.0,
+        "era5_late_rain_mm": 22.5,
+        "s2_sep_ndmi_swir": -0.086
       },
       {
         "year": 2020,
@@ -303,9 +414,14 @@
         "s2_sep_ndre": 0.3809,
         "s2_sep_ndwi": 0.0127,
         "sep_scene_id": "S2A_30TVM_20200913_1_L2A",
-        "loocv_predicted_m_kg": 106.9,
-        "abs_error_m_kg": 16.29,
-        "pct_error": 13.2
+        "loocv_predicted_m_kg": 109.64,
+        "abs_error_m_kg": 13.55,
+        "pct_error": 11.0,
+        "era5_min_apr_may_c": 3.8,
+        "era5_frost_index": 0.0,
+        "era5_gdd": 1566.0,
+        "era5_late_rain_mm": 45.3,
+        "s2_sep_ndmi_swir": -0.1105
       },
       {
         "year": 2021,
@@ -320,9 +436,14 @@
         "s2_sep_ndre": 0.3642,
         "s2_sep_ndwi": -0.0027,
         "sep_scene_id": "S2A_30TVM_20210905_1_L2A",
-        "loocv_predicted_m_kg": 109.12,
-        "abs_error_m_kg": 0.79,
-        "pct_error": 0.7
+        "loocv_predicted_m_kg": 83.36,
+        "abs_error_m_kg": 26.55,
+        "pct_error": 24.2,
+        "era5_min_apr_may_c": -2.1,
+        "era5_frost_index": 5.64,
+        "era5_gdd": 1461.0,
+        "era5_late_rain_mm": 33.2,
+        "s2_sep_ndmi_swir": -0.1322
       },
       {
         "year": 2022,
@@ -337,9 +458,14 @@
         "s2_sep_ndre": 0.2919,
         "s2_sep_ndwi": -0.0286,
         "sep_scene_id": "S2B_30TVM_20220905_0_L2A",
-        "loocv_predicted_m_kg": 102.95,
-        "abs_error_m_kg": 2.08,
-        "pct_error": 2.0
+        "loocv_predicted_m_kg": 111.68,
+        "abs_error_m_kg": 6.65,
+        "pct_error": 6.3,
+        "era5_min_apr_may_c": 1.3,
+        "era5_frost_index": 0.11,
+        "era5_gdd": 1805.0,
+        "era5_late_rain_mm": 12.4,
+        "s2_sep_ndmi_swir": -0.1113
       },
       {
         "year": 2023,
@@ -354,9 +480,14 @@
         "s2_sep_ndre": 0.4533,
         "s2_sep_ndwi": 0.0602,
         "sep_scene_id": "S2A_30TVM_20230925_0_L2A",
-        "loocv_predicted_m_kg": 107.59,
-        "abs_error_m_kg": 10.03,
-        "pct_error": 8.5
+        "loocv_predicted_m_kg": 111.81,
+        "abs_error_m_kg": 5.81,
+        "pct_error": 4.9,
+        "era5_min_apr_may_c": 2.2,
+        "era5_frost_index": 0.0,
+        "era5_gdd": 1651.0,
+        "era5_late_rain_mm": 28.1,
+        "s2_sep_ndmi_swir": 0.0096
       },
       {
         "year": 2024,
@@ -371,9 +502,14 @@
         "s2_sep_ndre": 0.44,
         "s2_sep_ndwi": 0.0247,
         "sep_scene_id": "S2B_30TVM_20240917_1_L2A",
-        "loocv_predicted_m_kg": 139.83,
-        "abs_error_m_kg": 44.33,
-        "pct_error": 46.4
+        "loocv_predicted_m_kg": 126.4,
+        "abs_error_m_kg": 30.9,
+        "pct_error": 32.4,
+        "era5_min_apr_may_c": -0.9,
+        "era5_frost_index": 5.08,
+        "era5_gdd": 1540.0,
+        "era5_late_rain_mm": 18.6,
+        "s2_sep_ndmi_swir": -0.0947
       },
       {
         "year": 2025,
@@ -388,9 +524,14 @@
         "s2_sep_ndre": 0.3587,
         "s2_sep_ndwi": 0.0287,
         "sep_scene_id": "S2A_30TVM_20250916_0_L2A",
-        "loocv_predicted_m_kg": 124.27,
-        "abs_error_m_kg": 5.29,
-        "pct_error": 4.1
+        "loocv_predicted_m_kg": 140.51,
+        "abs_error_m_kg": 10.95,
+        "pct_error": 8.5,
+        "era5_min_apr_may_c": 2.2,
+        "era5_frost_index": 0.0,
+        "era5_gdd": 1592.0,
+        "era5_late_rain_mm": 5.6,
+        "s2_sep_ndmi_swir": -0.0769
       },
       {
         "year": 2026,
@@ -405,11 +546,20 @@
         "s2_sep_ndre": 0.3437,
         "s2_sep_ndwi": -0.0052,
         "sep_scene_id": "S2B_30TVM_20260924_0_L2A",
-        "loocv_predicted_m_kg": 105.72,
-        "abs_error_m_kg": 18.38,
-        "pct_error": 14.8
+        "loocv_predicted_m_kg": 119.45,
+        "abs_error_m_kg": 4.65,
+        "pct_error": 3.7,
+        "era5_min_apr_may_c": 2.2,
+        "era5_frost_index": 0.0,
+        "era5_gdd": 1891.0,
+        "era5_late_rain_mm": 14.2,
+        "s2_sep_ndmi_swir": -0.081
       }
-    ]
+    ],
+    "lm_studio_report": {
+      "model": "fallback (google/gemma-4-e4b)",
+      "markdown": "# Informe Etapa 3 — Correlación Agro-Climática de Vendimias D.O. Ribera del Duero (2017–2026)\n\n- **R² Multi-estacional + Heladas ERA5:** `0.798` (LOOCV R² = `0.0`).\n- **Error Medio Absoluto Ciego (LOOCV MAE):** `±17.29 M kg` (`MAPE = 19.3%`).\n- La integración de las temperaturas mínimas nocturnas de abril-mayo (ERA5) junto al canal SWIR de Sentinel-2 corrige la sobreestimación óptica en años de helada severa como 2017 y 2024.\n"
+    }
   },
   "coffee_deforestation_annex": [
     {
@@ -431,11 +581,15 @@
       "challenge_en": "Large geometric clearings; clear dry-season optical signature across continental scale.",
       "world_share_pct": 38.5,
       "rel_forest_loss_pct_yr": 0.3,
-      "scene_id": "S2B_20LMQ_20240822_0_L2A",
-      "date": "2024-08-22",
+      "scene_id": "S2B_20LMQ_20240901_0_L2A",
+      "date": "2024-09-01",
       "raw_10m": "data/st3lla_sr/tiles/brazil_coffee_raw10m.png",
       "sr_truecolor": "data/st3lla_sr/tiles/brazil_coffee_sr_tc.jpg",
-      "existing_sar": "data/copernicus/tiles/deforestation_brazil_sar.png"
+      "existing_sar": "data/copernicus/tiles/deforestation_brazil_sar.png",
+      "s1_sar_tile": "data/st3lla_sr/tiles/brazil_coffee_s1_sar.jpg",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251224T094930_20251224T094955_062455_07D322_rtc",
+      "radar_rvi_mean": 0.864,
+      "radar_vh_vv_db": -6.09
     },
     {
       "code": "VNM",
@@ -460,7 +614,11 @@
       "date": "2024-04-16",
       "raw_10m": "data/st3lla_sr/tiles/vietnam_coffee_raw10m.png",
       "sr_truecolor": "data/st3lla_sr/tiles/vietnam_coffee_sr_tc.jpg",
-      "existing_sar": "data/copernicus/tiles/deforestation_vietnam_sar.png"
+      "existing_sar": "data/copernicus/tiles/deforestation_vietnam_sar.png",
+      "s1_sar_tile": "data/st3lla_sr/tiles/vietnam_coffee_s1_sar.jpg",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251227T110350_20251227T110415_062500_07D4F0_rtc",
+      "radar_rvi_mean": 0.84,
+      "radar_vh_vv_db": -6.31
     },
     {
       "code": "HND",
@@ -485,7 +643,11 @@
       "date": "2024-03-23",
       "raw_10m": "data/st3lla_sr/tiles/honduras_coffee_raw10m.png",
       "sr_truecolor": "data/st3lla_sr/tiles/honduras_coffee_sr_tc.jpg",
-      "existing_sar": "data/copernicus/tiles/deforestation_honduras_sar.png"
+      "existing_sar": "data/copernicus/tiles/deforestation_honduras_sar.png",
+      "s1_sar_tile": "data/st3lla_sr/tiles/honduras_coffee_s1_sar.jpg",
+      "s1_scene_id": "S1A_IW_GRDH_1SDV_20251229T112928_20251229T112957_062529_07D608_rtc",
+      "radar_rvi_mean": 0.895,
+      "radar_vh_vv_db": -5.81
     }
   ]
 }
