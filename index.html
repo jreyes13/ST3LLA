@@ -3,1026 +3,579 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ST3LLA — Copernicus Earth Observation & Sub-Pixel AI Super-Resolution | Suite jreyes13</title>
-  <meta name="description" content="ST3LLA: Motor de Observación de la Tierra y Super-Resolución Temporal por Correlación Sub-Píxel (HR ↔ Copernicus Sentinel-2) con Estación Base en Fuentecén (Ribera del Duero). Parte de la tríada TRISAT · ST3LLA · WINE³ai gobernada por Sebastianus.">
-  <link rel="icon" type="image/svg+xml" href="assets/ST3LLA_logo.svg?v=20261125_v4">
+  <title>ST3LLA — Super-Resolución IA sobre Imágenes Copernicus Sentinel-2</title>
+  <meta name="description" content="ST3LLA: Proyecto independiente de Super-Resolución Fotográfica True-Color con Inteligencia Artificial sobre satélites Copernicus Sentinel-2. Estación base en Fuentecén, evolución de la A-11 y circuito Madring, cosechas oficiales de uva en Ribera del Duero y anexo de deforestación cafetalera.">
+  <link rel="icon" type="image/svg+xml" href="assets/ST3LLA_logo.svg?v=20261127_v5">
 
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            stella: {
-              slate: '#738AAD',
-              dark: '#4F6485',
-              gold: '#B9995D',
-              sage: '#809A7F',
-              bg: '#090D16',
-              card: '#111827'
-            }
-          }
-        }
-      }
-    }
-  </script>
-
-  <!-- Google Fonts: Cinzel + Plus Jakarta Sans + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #080b12; color: #e2e8f0; }
-    .font-serif-stella { font-family: 'Cinzel', serif; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #070a11; color: #e2e8f0; }
     .font-mono { font-family: 'JetBrains Mono', monospace; }
-    .stella-glow { text-shadow: 0 0 28px rgba(115, 138, 173, 0.45); }
-    .card-triad {
-      background: linear-gradient(180deg, rgba(19, 26, 39, 0.92) 0%, rgba(12, 17, 27, 0.96) 100%);
-      border: 1px solid rgba(115, 138, 173, 0.22);
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    .st-card {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.92) 0%, rgba(11, 15, 25, 0.96) 100%);
+      border: 1px solid rgba(115, 138, 173, 0.24);
+      transition: all 0.22s ease;
     }
-    .card-triad:hover {
-      border-color: rgba(185, 153, 93, 0.65);
-      box-shadow: 0 12px 32px -10px rgba(185, 153, 93, 0.22);
-      transform: translateY(-3px);
+    .st-card:hover {
+      border-color: rgba(185, 153, 93, 0.6);
+      box-shadow: 0 14px 34px -12px rgba(185, 153, 93, 0.2);
     }
 
-    /* Interactive Split-Curtain Preview on Landing Page */
-    .hero-curtain {
+    /* Interactive Split-Curtain ("Cortinilla") */
+    .curtain-stage {
       position: relative;
       width: 100%;
-      height: 340px;
-      border-radius: 16px;
+      aspect-ratio: 16 / 10;
+      max-height: 520px;
+      border-radius: 18px;
       overflow: hidden;
-      border: 1px solid rgba(185, 153, 93, 0.4);
+      border: 1px solid rgba(185, 153, 93, 0.45);
       user-select: none;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      background: #05070c;
+      cursor: ew-resize;
     }
-    .hero-curtain img {
+    .curtain-stage img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      pointer-events: none;
     }
-    .hero-curtain-left {
+    .curtain-left-clip {
       clip-path: inset(0 50% 0 0);
     }
-    .hero-curtain-bar {
+    .curtain-divider {
       position: absolute;
       top: 0;
       bottom: 0;
       left: 50%;
       width: 3px;
       background: #B9995D;
-      cursor: ew-resize;
       z-index: 20;
+      box-shadow: 0 0 14px rgba(0, 0, 0, 0.9);
     }
-    .hero-curtain-knob {
+    .curtain-handle {
       position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 36px;
-      height: 36px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background: #B9995D;
-      color: #080b12;
+      color: #070a11;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.6);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
+    }
+    .preset-btn {
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .preset-btn:hover { border-color: #738AAD; color: #fff; }
+    .preset-btn.active {
+      background: rgba(185, 153, 93, 0.2);
+      border-color: #B9995D;
+      color: #B9995D;
     }
 
-    /* Light Mode Overrides */
     [data-theme="light"] body { background-color: #f8fafc !important; color: #0f172a !important; }
     [data-theme="light"] header { background-color: rgba(255, 255, 255, 0.94) !important; border-bottom-color: #e2e8f0 !important; }
     [data-theme="light"] footer { background-color: #ffffff !important; border-top-color: #e2e8f0 !important; color: #475569 !important; }
     [data-theme="light"] .text-white { color: #0f172a !important; }
-    [data-theme="light"] .text-slate-200, [data-theme="light"] .text-slate-300 { color: #334155 !important; }
+    [data-theme="light"] .text-slate-300 { color: #334155 !important; }
     [data-theme="light"] .text-slate-400 { color: #475569 !important; }
-    [data-theme="light"] .card-triad {
-      background: #ffffff !important;
-      border-color: #cbd5e1 !important;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
-    }
-    [data-theme="light"] .bg-dark-sec { background: #f1f5f9 !important; }
+    [data-theme="light"] .st-card { background: #ffffff !important; border-color: #cbd5e1 !important; box-shadow: 0 6px 24px rgba(0,0,0,0.05) !important; }
+    [data-theme="light"] .preset-btn { background: #f1f5f9 !important; border-color: #cbd5e1 !important; color: #334155 !important; }
+    [data-theme="light"] .preset-btn.active { background: #fef3c7 !important; border-color: #b45309 !important; color: #92400e !important; }
   </style>
 
   <script>
     (function() {
-      const savedTheme = localStorage.getItem('theme') || localStorage.getItem('jreyes13_theme') || localStorage.getItem('wine3ai_theme') || 'dark';
-      if (savedTheme === 'light') {
+      const saved = localStorage.getItem('theme') || localStorage.getItem('jreyes13_theme') || 'dark';
+      if (saved === 'light') {
         document.documentElement.classList.remove('dark');
         document.documentElement.setAttribute('data-theme', 'light');
-      } else {
-        document.documentElement.classList.add('dark');
       }
     })();
   </script>
 </head>
-<body class="selection:bg-[#B9995D] selection:text-slate-950 min-h-screen flex flex-col justify-between">
+<body class="min-h-screen flex flex-col justify-between selection:bg-[#B9995D] selection:text-slate-950">
 
-  <!-- ================= TOP STICKY NAVIGATION ================= -->
-  <header class="border-b border-white/10 bg-[#080b12]/90 backdrop-blur-md sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-6 h-18 py-3.5 flex items-center justify-between">
+  <!-- ================= HEADER ================= -->
+  <header class="border-b border-white/10 bg-[#070a11]/90 backdrop-blur-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-3.5 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3.5">
-        <a href="https://jreyes13.net" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-slate-300 hover:text-[#B9995D] transition flex items-center gap-1.5" title="Volver al paraguas jreyes13.net">
+        <a href="https://jreyes13.net" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-slate-300 hover:text-[#B9995D] transition flex items-center gap-1.5">
           <i class="fa-solid fa-arrow-left text-[10px]"></i> jreyes13.net
         </a>
-        <a href="." class="flex items-center gap-3 group">
-          <img src="assets/ST3LLA_logo.svg?v=20261125_v4" alt="ST3LLA Official Triquetra" class="w-10 h-10 group-hover:scale-105 transition-transform drop-shadow-[0_4px_12px_rgba(185,153,93,0.35)]">
+        <a href="." class="flex items-center gap-3">
+          <img src="assets/ST3LLA_logo.svg?v=20261127_v5" alt="ST3LLA" class="w-10 h-10 drop-shadow-[0_4px_12px_rgba(185,153,93,0.35)]">
           <div>
             <div class="text-xl font-black tracking-wider font-mono flex items-baseline">
               <span class="text-[#B9995D]">ST3</span><span class="text-[#738AAD]">LLA</span>
-              <span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-[#738AAD]/20 text-[#93c5fd] border border-[#738AAD]/40 font-mono uppercase">EO·AI</span>
             </div>
-            <div class="text-[10px] tracking-wider uppercase text-slate-400 font-mono" data-i18n="nav_sub">Copernicus · Sub-Pixel AI · Fuentecén</div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-mono" data-i18n="nav_sub">Copernicus Sentinel-2 · AI True-Color Super-Resolution</div>
           </div>
         </a>
       </div>
 
-      <!-- Center Anchor Links -->
       <nav class="hidden lg:flex items-center gap-6 text-xs font-mono uppercase tracking-wider">
-        <a href="#why-st3lla" class="text-slate-300 hover:text-[#B9995D] transition-colors" data-i18n="menu_why">1. El Algoritmo (3 Pasos)</a>
-        <a href="#constellation" class="text-slate-300 hover:text-[#738AAD] transition-colors" data-i18n="menu_const">2. Tríada Sentinel</a>
-        <a href="#use-cases" class="text-slate-300 hover:text-[#809A7F] transition-colors" data-i18n="menu_cases">3. Los 3 Casos de Uso</a>
-        <a href="#ecosystem" class="text-slate-300 hover:text-amber-300 transition-colors" data-i18n="menu_eco">Tríada &amp; Sebastianus</a>
-        <a href="#roadmap" class="text-slate-300 hover:text-cyan-300 transition-colors">Roadmap</a>
-        <a href="#camino-annex" class="text-slate-400 hover:text-white transition-colors" data-i18n="menu_camino">Anexo: Camino</a>
+        <a href="#fuentecen-core" class="text-slate-300 hover:text-[#B9995D] transition" data-i18n="nav_1">1. Fuentecén &amp; Límite IA</a>
+        <a href="#infrastructure" class="text-slate-300 hover:text-[#738AAD] transition" data-i18n="nav_2">2. A-11 &amp; Madring F1</a>
+        <a href="#harvests" class="text-slate-300 hover:text-[#809A7F] transition" data-i18n="nav_3">3. Vendimias Reales</a>
+        <a href="#coffee-annex" class="text-slate-300 hover:text-amber-300 transition" data-i18n="nav_4">Anexo: Café</a>
+        <a href="#roadmap" class="text-slate-300 hover:text-cyan-300 transition">Roadmap</a>
       </nav>
 
-      <!-- Right Controls: Launch Web App + ES/EN + Theme -->
       <div class="flex items-center gap-2.5">
-        <a href="app.html" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#B9995D] to-[#9A7B42] text-slate-950 font-extrabold text-xs font-mono shadow-lg shadow-[#B9995D]/20 hover:brightness-110 transition flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-slate-950 animate-ping"></span>
-          <span data-i18n="btn_launch_nav">Lanzar Web App</span>
+        <a href="app.html" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#B9995D] to-[#9A7B42] text-slate-950 font-extrabold text-xs font-mono shadow-lg hover:brightness-110 transition flex items-center gap-2">
+          <i class="fa-solid fa-sliders"></i>
+          <span data-i18n="btn_open_studio">Abrir Estudio Cortinillas</span>
         </a>
-
         <div class="flex items-center bg-white/5 border border-white/10 rounded-lg p-0.5 text-xs font-mono">
           <button id="btn-lang-es" class="px-2 py-1 rounded bg-[#B9995D] text-slate-950 font-bold">ES</button>
-          <button id="btn-lang-en" class="px-2 py-1 text-slate-400 hover:text-white transition-colors">EN</button>
+          <button id="btn-lang-en" class="px-2 py-1 text-slate-400 hover:text-white transition">EN</button>
         </div>
-
-        <button type="button" id="btn-theme-toggle" class="w-9 h-9 flex items-center justify-center rounded-lg bg-white/5 border border-white/10 text-slate-200 hover:bg-white/10 transition-colors text-base" title="Cambiar tema">🌙</button>
+        <button type="button" id="btn-theme-toggle" class="w-9 h-9 flex items-center justify-center rounded-lg bg-white/5 border border-white/10 text-slate-200 hover:bg-white/10 transition text-base">🌙</button>
       </div>
     </div>
   </header>
 
   <main class="flex-1">
 
-    <!-- ===================================================================
-         HERO SECTION (SYMMETRY matched with TRISAT & WINE³ai)
-         =================================================================== -->
-    <section class="relative overflow-hidden py-16 sm:py-22 border-b border-white/10 bg-gradient-to-b from-[#0e1525] via-[#090d16] to-[#080b12]">
-      <div class="max-w-6xl mx-auto px-6 text-center relative z-10">
-
-        <!-- Official ST3LLA Triquetra Emblem -->
-        <div class="flex flex-col items-center justify-center mb-6">
-          <div class="relative group cursor-pointer">
-            <div class="absolute -inset-3 bg-gradient-to-r from-[#B9995D] via-[#738AAD] to-[#809A7F] rounded-full blur-2xl opacity-40 group-hover:opacity-75 transition duration-500"></div>
-            <img src="assets/ST3LLA_logo.svg?v=20261125_v4" alt="ST3LLA — Official Triquetra Emblem" class="relative w-28 h-28 sm:w-36 sm:h-36 mx-auto drop-shadow-[0_15px_30px_rgba(115,138,173,0.45)] transition-all duration-300 group-hover:scale-105">
+    <!-- ================= HERO + GIANT INTERACTIVE CORTINILLA ================= -->
+    <section class="py-14 sm:py-20 border-b border-white/10 bg-gradient-to-b from-[#0d1424] via-[#090d16] to-[#070a11]">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center max-w-4xl mx-auto mb-10">
+          <img src="assets/ST3LLA_logo.svg?v=20261127_v5" alt="ST3LLA Logo" class="w-24 h-24 mx-auto mb-5 drop-shadow-[0_12px_28px_rgba(115,138,173,0.45)]">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#738AAD]/15 border border-[#738AAD]/40 text-blue-200 text-xs font-mono mb-5">
+            <i class="fa-solid fa-microchip"></i>
+            <span data-i18n="hero_badge">Deep Learning en GPU Apple Silicon (PyTorch MPS) · Copernicus Sentinel-2 True-Color</span>
           </div>
-
-          <!-- Suite Attribution Pill with Sebastianus Overlord -->
-          <div class="mt-4 inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-[#111827]/90 border border-[#B9995D]/35 text-[11px] font-mono text-slate-300 shadow-sm">
-            <span class="w-2 h-2 rounded-full bg-[#B9995D] animate-pulse"></span>
-            <span data-i18n="hero_suite_pill">Paraguas jreyes13.net (Regla del 3): <strong class="text-[#BA9857]">TRISAT</strong> · <strong class="text-[#B9995D]">ST3LLA</strong> · <strong class="text-[#B08D4B]">WINE³ai</strong> — Orquestados por <strong class="text-purple-300">SebastIAn / Sebastianus</strong></span>
-          </div>
-        </div>
-
-        <!-- Technical Badge -->
-        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#738AAD]/20 border border-[#738AAD]/50 text-blue-200 text-xs font-mono mb-6">
-          <i class="fa-solid fa-satellite"></i>
-          <span data-i18n="hero_tech_badge">Estación Base Fuentecén (41.628°N, -3.869°W) · Super-Resolución Temporal Copernicus + IA</span>
-        </div>
-
-        <h1 class="text-4xl sm:text-7xl font-black tracking-tight text-white mb-6 font-mono flex items-baseline justify-center gap-2">
-          <span class="text-[#B9995D]">ST3</span><span class="text-[#738AAD]">LLA</span>
-        </h1>
-
-        <p class="text-xl sm:text-2xl text-blue-200/90 font-serif-stella max-w-4xl mx-auto mb-6 stella-glow leading-relaxed" data-i18n="hero_tagline">
-          Inteligencia de Observación de la Tierra: Cómo enseñamos a los satélites Copernicus Sentinel a ver con resolución submétrica cada 5 días mediante correlación con imágenes reales.
-        </p>
-
-        <p class="text-slate-400 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed mb-10" data-i18n="hero_pitch">
-          Mientras una fotografía aérea o de Google Maps ofrece un detalle espacial extraordinario pero se actualiza cada varios años, <strong>Sentinel-2</strong> fotografía Fuentecén y el planeta entero <strong>cada 5 días en 12 bandas espectrales</strong> (pero con píxeles de 10 m). <strong>ST3LLA</strong> resuelve esta brecha: sincroniza ambos mundos en un <em>Día Ancla (t₀)</em> y aprende a descomponer cada píxel satelital para seguir la evolución de viñedos, autovías y bosques en tiempo casi real.
-        </p>
-
-        <!-- Primary Action Launchers (3 Symmetric Launchers) -->
-        <div class="flex flex-wrap items-center justify-center gap-4 mb-6">
-          <a href="app.html" class="px-7 py-4 rounded-xl bg-gradient-to-r from-[#B9995D] to-[#9A7B42] text-slate-950 font-extrabold shadow-xl shadow-[#B9995D]/25 hover:brightness-110 transition-all font-mono text-xs sm:text-sm flex items-center gap-2.5">
-            <i class="fa-solid fa-satellite-dish"></i>
-            <span data-i18n="cta_main_app">🚀 Lanzar Laboratorio Web Copernicus (App Interactiva)</span>
-          </a>
-          <a href="#why-st3lla" class="px-6 py-4 rounded-xl bg-[#738AAD]/15 hover:bg-[#738AAD]/25 text-blue-200 border border-[#738AAD]/40 transition-all font-mono text-xs sm:text-sm flex items-center gap-2">
-            <i class="fa-solid fa-microscope"></i>
-            <span data-i18n="cta_how_works">Entender el Algoritmo (3 Niveles) ↓</span>
-          </a>
-          <a href="#use-cases" class="px-6 py-4 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 border border-white/15 transition-all font-mono text-xs sm:text-sm flex items-center gap-2">
-            <i class="fa-solid fa-layer-group"></i>
-            <span data-i18n="cta_3_cases">Explorar los 3 Casos de Uso ↓</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         SECTION 1: WHY ST3LLA DESERVES ITS OWN CHAPTER — THE 3-STEP AI ENGINE
-         =================================================================== -->
-    <section id="why-st3lla" class="py-20 border-b border-white/10 max-w-7xl mx-auto px-6">
-      <div class="text-center max-w-3xl mx-auto mb-14">
-        <div class="text-xs font-mono uppercase tracking-widest text-[#B9995D] mb-2 font-bold" data-i18n="sec1_eyebrow">Capítulo Propio en la Suite · El Corazón Científico</div>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-white font-serif-stella" data-i18n="sec1_title">¿Por qué ST3LLA? La Correlación Temporal en 3 Pasos</h2>
-        <p class="text-slate-400 text-sm sm:text-base mt-3 leading-relaxed" data-i18n="sec1_sub">
-          Cómo usamos la Inteligencia Artificial para "mejorar" la resolución efectiva de las imágenes sucesivas de Copernicus partiendo de una imagen real de alta resolución en Fuentecén.
-        </p>
-      </div>
-
-      <!-- 3-Step Scientific Pipeline Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-7 mb-14">
-        <!-- Step 1 -->
-        <div class="card-triad rounded-2xl p-7 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-5">
-              <span class="px-3 py-1 rounded-lg bg-[#B9995D]/15 border border-[#B9995D]/40 text-[#B9995D] font-mono text-xs font-bold" data-i18n="step1_badge">NIVEL 01 · DÍA ANCLA (t₀)</span>
-              <span class="text-2xl">📸</span>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-3 font-serif-stella" data-i18n="step1_title">1. Fijar la Verdad Terreno de Alta Resolución</h3>
-            <p class="text-slate-300 text-sm leading-relaxed mb-4" data-i18n="step1_desc">
-              Identificamos la fecha exacta en que existe una imagen real de muy alta resolución (0.25 m/px de ortofoto PNOA IGN, Google Maps, Maxar o Planet) sobre nuestra Estación Base en <strong>Fuentecén</strong>. En esa imagen vemos cada cepa de viñedo, cada camino calizo y cada metro de asfalto, y acto seguido descargamos la captura de <strong>Copernicus Sentinel-2</strong> tomada ese mismo día (o en la ventana más próxima sin nubes).
-            </p>
-          </div>
-          <div class="pt-4 border-t border-white/10 font-mono text-[11px] text-[#B9995D]" data-i18n="step1_foot">
-            1 píxel Sentinel-2 (10×10 m) = 1.600 sub-píxeles reales (0.25 m)
-          </div>
-        </div>
-
-        <!-- Step 2 -->
-        <div class="card-triad rounded-2xl p-7 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-5">
-              <span class="px-3 py-1 rounded-lg bg-[#738AAD]/20 border border-[#738AAD]/50 text-blue-300 font-mono text-xs font-bold" data-i18n="step2_badge">NIVEL 02 · CORRELACIÓN IA</span>
-              <span class="text-2xl">🧠</span>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-3 font-serif-stella" data-i18n="step2_title">2. Entrenar la Desmezcla Espectral Sub-Píxel</h3>
-            <p class="text-slate-300 text-sm leading-relaxed mb-4" data-i18n="step2_desc">
-              Aunque el píxel de Sentinel-2 mide 10 metros, contiene <strong>12 bandas espectrales invisibles al ojo humano</strong> (Borde Rojo B05–B07 para clorofila, Infrarrojo Cercano B08 para vigor celular y SWIR B11–B12 para humedad y asfalto). Nuestro algoritmo correlaciona los 1.600 sub-píxeles de la foto real con la huella multiespectral de Sentinel-2 de ese día, aprendiendo qué firma exacta equivale a viña, suelo calizo o carretera.
-            </p>
-          </div>
-          <div class="pt-4 border-t border-white/10 font-mono text-[11px] text-blue-300" data-i18n="step2_foot">
-            Operador Ridge Unmixing: R² = 0.892 · 10 Bandas + 6 Índices Físicos
-          </div>
-        </div>
-
-        <!-- Step 3 -->
-        <div class="card-triad rounded-2xl p-7 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-5">
-              <span class="px-3 py-1 rounded-lg bg-[#809A7F]/20 border border-[#809A7F]/50 text-emerald-300 font-mono text-xs font-bold" data-i18n="step3_badge">NIVEL 03 · EVOLUCIÓN (t₁…tₙ)</span>
-              <span class="text-2xl">🛰️</span>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-3 font-serif-stella" data-i18n="step3_title">3. Super-Resolución en Imágenes Sucesivas</h3>
-            <p class="text-slate-300 text-sm leading-relaxed mb-4" data-i18n="step3_desc">
-              Una vez calculada la matriz de correlación del Día Ancla, <strong>ya no necesitamos esperar años a que Google Maps actualice su foto</strong>. Con cada nueva pasada gratuita de Sentinel-2 cada 5 días, aplicamos la correlación aprendida para "mejorar" y desglosar sub-píxel a sub-píxel cómo madura la uva en Fuentecén, cuántos metros avanza el asfalto de la autovía A-11 o cómo evoluciona un bosque.
-            </p>
-          </div>
-          <div class="pt-4 border-t border-white/10 font-mono text-[11px] text-emerald-300" data-i18n="step3_foot">
-            Actualización continua cada 5 días · Cero coste de vuelos aéreos
-          </div>
-        </div>
-      </div>
-
-      <!-- Interactive Visual Proof right on the Landing Page (Fuentecén Split Curtain + Explanation) -->
-      <div class="card-triad rounded-3xl p-6 sm:p-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-7">
-            <div class="hero-curtain" id="landing-curtain">
-              <img src="data/copernicus/tiles/fuentecen_subpixel_correlation.png" alt="Sentinel-2 Sub-Pixel Correlated Map">
-              <img src="data/copernicus/tiles/fuentecen_pnoa_hr.jpg" alt="Fuentecén High Resolution Orthoimage" class="hero-curtain-left" id="landing-curtain-left">
-              <div class="hero-curtain-bar" id="landing-curtain-bar">
-                <div class="hero-curtain-knob"><i class="fa-solid fa-arrows-left-right text-xs"></i></div>
-              </div>
-              <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded bg-slate-950/85 border border-white/15 text-[11px] font-mono text-white pointer-events-none" data-i18n="curtain_lbl_l">
-                ◀ Imagen Real Alta Resolución (Fuentecén 0.25m)
-              </div>
-              <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded bg-slate-950/85 border border-[#B9995D]/50 text-[11px] font-mono text-[#B9995D] pointer-events-none" data-i18n="curtain_lbl_r">
-                Correlación Sub-Píxel Sentinel-2 (10m) ▶
-              </div>
-            </div>
-          </div>
-          <div class="lg:col-span-5 space-y-4">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#B9995D]/15 border border-[#B9995D]/30 text-[#B9995D] text-xs font-mono font-bold" data-i18n="demo_badge">
-              DEMOSTRACIÓN EN VIVO · ESTACIÓN BASE FUENTECÉN
-            </div>
-            <h3 class="text-2xl font-bold text-white font-serif-stella" data-i18n="demo_title">
-              Pruébalo aquí: Desliza entre la Foto Real y el Modelo Correlacionado de Sentinel-2
-            </h3>
-            <p class="text-slate-300 text-sm leading-relaxed" data-i18n="demo_text">
-              A la izquierda ves la ortofoto real de alta resolución sobre <strong>Fuentecén (Burgos)</strong>. A la derecha ves cómo el algoritmo de ST3LLA traduce los píxeles de 10 metros de <strong>Sentinel-2A (`S2A_30TVM_20240909_0_L2A`)</strong> separando en <strong>verde esmeralda</strong> la fracción exacta de viñedo activo, en <strong>oro/ocre</strong> el suelo calizo de la Ribera del Duero y en <strong>carmesí</strong> las bodegas, edificios y carreteras.
-            </p>
-            <div class="p-3.5 rounded-xl bg-black/50 border border-white/10 font-mono text-xs text-slate-300">
-              f_k(x, y, t) = clip( W_k · X_Sentinel2(x, y, t) + b_k, 0, 1 ) ⊙ Prior_HR(x, y, t₀)
-            </div>
-            <div class="pt-2">
-              <a href="app.html?mod=mod-correlator" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#738AAD]/25 hover:bg-[#738AAD]/40 text-white border border-[#738AAD]/50 font-mono text-xs font-bold transition">
-                <i class="fa-solid fa-up-right-from-square"></i>
-                <span data-i18n="demo_btn">Abrir Inspector Completo de Píxeles en la Web App →</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         SECTION 2: THE COPERNICUS SENTINEL TRIAD (3 CONSTELLATION PILLARS)
-         =================================================================== -->
-    <section id="constellation" class="py-20 border-b border-white/10 bg-dark-sec bg-[#0a0f1a]/60">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="text-center max-w-3xl mx-auto mb-14">
-          <div class="text-xs font-mono uppercase tracking-widest text-[#738AAD] mb-2 font-bold" data-i18n="sec2_eyebrow">Guía Didáctica Copernicus · 3 Dimensiones de Observación</div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-white font-serif-stella" data-i18n="sec2_title">La Tríada de Satélites Sentinel en ST3LLA</h2>
-          <p class="text-slate-400 text-sm sm:text-base mt-3 leading-relaxed" data-i18n="sec2_sub">
-            Explicamos claramente y con ejemplos reales sobre Fuentecén qué mide cada misión espacial europea y las diferencias entre sus niveles de producto.
+          <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white mb-5 font-mono">
+            <span class="text-[#B9995D]">ST3</span><span class="text-[#738AAD]">LLA</span>
+          </h1>
+          <p class="text-lg sm:text-2xl text-slate-200 font-semibold leading-relaxed mb-4" data-i18n="hero_title">
+            Buscando el límite físico de la Inteligencia Artificial: de píxeles satelitales de 10 metros en Sentinel-2 a fotografía True-Color en Super-Resolución.
+          </p>
+          <p class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-3xl mx-auto" data-i18n="hero_desc">
+            Partiendo de <strong>Fuentecén (Ribera del Duero)</strong> como laboratorio de calibración, ST3LLA entrena redes neuronales profundas (<code>RRDB-SRNet8x</code>) y algoritmos de correlación guiada para transformar imágenes borrosas True-Color de Copernicus (disponibles cada 5 días) en imágenes de alta definición, aplicándolo después a obras rápidas sin Google Maps (<strong>Autovía A-11</strong> y el circuito de F1 <strong>Madring</strong>) y al análisis de las <strong>cosechas reales de uva (2017–2026)</strong>.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
-          <!-- Sentinel Pillar 1: Sentinel-2 Optical Multispectral -->
-          <div class="card-triad rounded-2xl p-7 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-xs font-bold">SENTINEL-2 (MSI) ★ CORE</span>
-                <span class="font-mono text-xs text-slate-400">10m / 20m · 5d</span>
-              </div>
-              <h3 class="text-xl font-bold text-white mb-2 font-serif-stella" data-i18n="s2_card_title">1. Espectro Óptico, Borde Rojo y SWIR (13 Bandas)</h3>
-              <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-4" data-i18n="s2_card_desc">
-                El candidato ideal para la correlación sub-píxel con imágenes de alta resolución. Opera desde el visible hasta el infrarrojo de onda corta (SWIR).
-              </p>
-              <ul class="text-xs font-mono text-slate-300 space-y-2 mb-5">
-                <li data-i18n="s2_b1">● <strong>Producto L1C vs L2A:</strong> L1C es reflectancia en el techo de la atmósfera (TOA); <strong>ST3LLA usa L2A (BOA)</strong> corregido de aerosoles + máscara de nubes <code>SCL</code>.</li>
-                <li data-i18n="s2_b2">● <strong>Bandas Red-Edge (B05, B06, B07):</strong> Miden la clorofila y maduración fenólica de la uva en Fuentecén sin saturarse.</li>
-                <li data-i18n="s2_b3">● <strong>Bandas SWIR (B11, B12):</strong> Detectan el estrés hídrico del grano de uva y separan desmontes de tierra frente al asfalto negro en la A-11.</li>
-              </ul>
-            </div>
-            <a href="app.html?mod=mod-station" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs font-mono font-bold text-center transition" data-i18n="s2_btn">
-              Ver las 8 Capas de Sentinel-2 en Fuentecén →
-            </a>
-          </div>
+        <!-- Preset Selector Bar for the Hero Curtain -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-4" id="hero-presets">
+          <button class="preset-btn active" data-left="data/st3lla_sr/tiles/fcn_s2_raw_may2025.png" data-right="data/st3lla_sr/tiles/fcn_sr_refsr_may2025.jpg" data-llbl="◀ Sentinel-2 True-Color Crudo 10m (Mayo 2025)" data-rlbl="ST3LLA Super-Resolución Correlacionada (Mayo 2025) ▶">
+            1. Fuentecén: S2 10m Crudo ↔ Super-Resolución IA
+          </button>
+          <button class="preset-btn" data-left="data/st3lla_sr/tiles/fcn_s2_raw10m.png" data-right="data/st3lla_sr/tiles/fcn_sr_sisr_blind.jpg" data-llbl="◀ Sentinel-2 10m Original (Bloques)" data-rlbl="IA Ciega 1-Imagen RRDB-SRNet (Límite Físico sin foto previa) ▶">
+            2. El Límite Puro: S2 10m ↔ IA Ciega (Sin Referencia)
+          </button>
+          <button class="preset-btn" data-left="data/st3lla_sr/tiles/madring_mar2025_hybrid.jpg" data-right="data/st3lla_sr/tiles/madring_sep2026_hybrid.jpg" data-llbl="◀ Madring Marzo 2025 (Solar Valdebebas Pre-Obras)" data-rlbl="Madring Sept 2026 (Circuito F1 & La Monumental Construidos) ▶">
+            3. Circuito F1 Madring: Pre-Obras 2025 ↔ GP España 2026
+          </button>
+          <button class="preset-btn" data-left="data/st3lla_sr/tiles/a11_2017_hybrid.jpg" data-right="data/st3lla_sr/tiles/a11_2026_hybrid.jpg" data-llbl="◀ Corredor Ribera 2017 (Parcelas Agrícolas)" data-rlbl="Autovía del Duero A-11 en 2026 (Doble Calzada) ▶">
+            4. Autovía A-11: Campos 2017 ↔ Autovía 2026
+          </button>
+        </div>
 
-          <!-- Sentinel Pillar 2: Sentinel-1 SAR Radar -->
-          <div class="card-triad rounded-2xl p-7 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="px-2.5 py-1 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-mono text-xs font-bold">SENTINEL-1 (C-SAR)</span>
-                <span class="font-mono text-xs text-slate-400">5.405 GHz · 24/7</span>
-              </div>
-              <h3 class="text-xl font-bold text-white mb-2 font-serif-stella" data-i18n="s1_card_title">2. Radar de Apertura Sintética Todo-Tiempo</h3>
-              <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-4" data-i18n="s1_card_desc">
-                Emite sus propios pulsos de microondas en polarización dual (<code>VV</code> y <code>VH</code>), atravesando nubes invernales en Burgos o nubosidad perpetua en el Amazonas.
-              </p>
-              <ul class="text-xs font-mono text-slate-300 space-y-2 mb-5">
-                <li data-i18n="s1_b1">● <strong>Producto GRD (Ground Range Detected):</strong> Retrodispersión de amplitud ($\sigma^0$). Mide la rugosidad física de las espalderas metálicas del viñedo y el movimiento de tierras en la A-11.</li>
-                <li data-i18n="s1_b2">● <strong>Producto SLC (Single Look Complex):</strong> Conserva la fase de la onda para interferometría <strong>InSAR</strong> (hundimientos milimétricos en viaductos y taludes).</li>
-                <li data-i18n="s1_b3">● <strong>Alerta Forestal:</strong> Detecta pérdida de dosel arbóreo en Brasil y Vietnam aunque esté 100% cubierto de nubes.</li>
-              </ul>
-            </div>
-            <a href="app.html?mod=mod-station" class="w-full py-2.5 px-4 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 text-xs font-mono font-bold text-center transition" data-i18n="s1_btn">
-              Explorar Radar GRD vs SLC en la App →
-            </a>
+        <!-- Giant Interactive Split-Curtain -->
+        <div class="curtain-stage" id="hero-curtain">
+          <img id="hero-img-right" src="data/st3lla_sr/tiles/fcn_sr_refsr_may2025.jpg" alt="After / Super-Resolution">
+          <img id="hero-img-left" src="data/st3lla_sr/tiles/fcn_s2_raw_may2025.png" alt="Before / Sentinel-2 10m" class="curtain-left-clip">
+          <div class="curtain-divider" id="hero-divider">
+            <div class="curtain-handle"><i class="fa-solid fa-arrows-left-right text-sm"></i></div>
           </div>
+          <div id="hero-lbl-left" class="absolute bottom-4 left-4 px-3 py-1.5 rounded-lg bg-slate-950/85 border border-white/15 text-xs font-mono text-white z-10 pointer-events-none">
+            ◀ Sentinel-2 True-Color Crudo 10m (Mayo 2025)
+          </div>
+          <div id="hero-lbl-right" class="absolute bottom-4 right-4 px-3 py-1.5 rounded-lg bg-slate-950/85 border border-[#B9995D]/60 text-xs font-mono text-[#B9995D] font-bold z-10 pointer-events-none">
+            ST3LLA Super-Resolución Correlacionada (Mayo 2025) ▶
+          </div>
+        </div>
 
-          <!-- Sentinel Pillar 3: Sentinel-3 Thermal & Sentinel-5P Atmospheric -->
-          <div class="card-triad rounded-2xl p-7 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="px-2.5 py-1 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 font-mono text-xs font-bold">SENTINEL-3 &amp; 5P</span>
-                <span class="font-mono text-xs text-slate-400">LST · TROPOMI</span>
-              </div>
-              <h3 class="text-xl font-bold text-white mb-2 font-serif-stella" data-i18n="s3_card_title">3. Termodinámica Terrestre y Química Atmosférica</h3>
-              <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-4" data-i18n="s3_card_desc">
-                El contexto macro-climático diario (revisita &lt; 24 h) que envuelve tanto a la Ribera del Duero como a las grandes cuencas tropicales.
-              </p>
-              <ul class="text-xs font-mono text-slate-300 space-y-2 mb-5">
-                <li data-i18n="s3_b1">● <strong>Sentinel-3 SLSTR (`SL_2_LST`):</strong> Temperatura real de la superficie terrestre (heladas tardías en Fuentecén e integral térmica de maduración).</li>
-                <li data-i18n="s3_b2">● <strong>Sentinel-3 OLCI (`OTCI`):</strong> Índice regional de clorofila terrestre a escala de toda la cuenca del Duero.</li>
-                <li data-i18n="s3_b3">● <strong>Sentinel-5P TROPOMI (`NO₂`, `CO`, Aerosoles):</strong> Huella de tráfico pesado en el corredor N-122/A-11 y columnas de humo por incendios de deforestación.</li>
-              </ul>
-            </div>
-            <a href="app.html?mod=mod-station" class="w-full py-2.5 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-xs font-mono font-bold text-center transition" data-i18n="s3_btn">
-              Abrir Enciclopedia Sentinel Completa →
-            </a>
-          </div>
+        <div class="flex flex-wrap items-center justify-center gap-4 mt-8">
+          <a href="app.html" class="px-7 py-4 rounded-xl bg-gradient-to-r from-[#B9995D] to-[#9A7B42] text-slate-950 font-extrabold font-mono text-xs sm:text-sm shadow-xl hover:brightness-110 transition flex items-center gap-2.5">
+            <i class="fa-solid fa-magnifying-glass-plus"></i>
+            <span data-i18n="cta_studio">Entrar al Estudio Completo de Cortinillas + Lupa ×3 + Mapa Interactivo →</span>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- ===================================================================
-         SECTION 3: THE 3 CORE USE CASES OF ST3LLA (SYMMETRY OF 3)
-         =================================================================== -->
-    <section id="use-cases" class="py-20 border-b border-white/10 max-w-7xl mx-auto px-6">
-      <div class="text-center max-w-3xl mx-auto mb-14">
-        <div class="text-xs font-mono uppercase tracking-widest text-[#809A7F] mb-2 font-bold" data-i18n="sec3_eyebrow">Aplicaciones Reales · De Fuentecén a Escala Planetaria</div>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-white font-serif-stella" data-i18n="sec3_title">Los 3 Casos de Uso de la Correlación Sub-Píxel</h2>
-        <p class="text-slate-400 text-sm sm:text-base mt-3 leading-relaxed" data-i18n="sec3_sub">
-          Un mismo motor matemático aplicado a tres escalas: la viticultura de precisión en nuestra tierra, la evolución de las obras públicas en el Duero y la deforestación global comparada.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-
-        <!-- USE CASE 1: FUENTECÉN & RIBERA DEL DUERO VINEYARDS -->
-        <div class="card-triad rounded-3xl overflow-hidden flex flex-col justify-between">
-          <div>
-            <div class="relative h-48 overflow-hidden border-b border-white/10">
-              <img src="data/copernicus/tiles/fuentecen_pnoa_ultrahr_zoom.jpg" alt="Viñedos de Fuentecén 0.25m" class="w-full h-full object-cover">
-              <div class="absolute inset-0 bg-gradient-to-t from-[#0c111b] via-transparent to-transparent"></div>
-              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-950/85 border border-[#B9995D]/50 text-[#B9995D] font-mono text-[11px] font-bold">
-                CASO DE USO 01 · VITICULTURA
-              </span>
-              <span class="absolute bottom-3 right-3 px-2.5 py-0.5 rounded bg-emerald-950/90 text-emerald-300 border border-emerald-500/40 font-mono text-[11px]">
-                642.8 ha · 2018–2025
-              </span>
-            </div>
-            <div class="p-7">
-              <h3 class="text-xl font-bold text-white mb-2.5 font-serif-stella" data-i18n="uc1_card_title">
-                🍇 Viñedos de Fuentecén y D.O. Ribera del Duero
-              </h3>
-              <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-4" data-i18n="uc1_card_desc">
-                En los viñedos tradicionales en vaso y espaldera de Fuentecén, el suelo calizo desnudo entre cepas refleja tanta luz que distorsiona el NDVI convencional. Gracias a la correlación entre la ortofoto de 0.25 m y Sentinel-2, aislamos únicamente la fracción de hoja de vid y medimos durante varios años:
-              </p>
-              <ul class="text-xs font-mono text-slate-300 space-y-1.5 mb-4">
-                <li data-i18n="uc1_li1">● <strong>Producción de Uva (kg/ha):</strong> Integración del índice <code>MSAVI2</code> entre brotación y envero (media 4.685 kg/ha).</li>
-                <li data-i18n="uc1_li2">● <strong>Grado de Maduración (°Baumé / °Brix):</strong> Medido con el déficit hídrico controlado en banda SWIR (<code>NDWI</code>).</li>
-                <li data-i18n="uc1_li3">● <strong>Madurez Fenólica (IPT):</strong> Retención clorofílica tardía en el Borde Rojo (<code>NDRE</code>, bandas B05 y B8A) conectada con <strong>WINE³ai</strong>.</li>
-              </ul>
-            </div>
-          </div>
-          <div class="px-7 pb-7">
-            <a href="app.html?mod=mod-vineyards" class="block w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#B9995D] to-[#9A7B42] text-slate-950 font-mono text-xs font-extrabold text-center shadow-md hover:brightness-110 transition" data-i18n="uc1_btn">
-              Abrir Caso 1: Viñedos &amp; Maduración en la App →
-            </a>
-          </div>
-        </div>
-
-        <!-- USE CASE 2: AUTOVÍA DEL DUERO (A-11) CONSTRUCTION EVOLUTION -->
-        <div class="card-triad rounded-3xl overflow-hidden flex flex-col justify-between">
-          <div>
-            <div class="relative h-48 overflow-hidden border-b border-white/10">
-              <img src="data/copernicus/tiles/a11_corridor_pnoa_hr.jpg" alt="Corredor Autovía del Duero A-11" class="w-full h-full object-cover">
-              <div class="absolute inset-0 bg-gradient-to-t from-[#0c111b] via-transparent to-transparent"></div>
-              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-950/85 border border-[#738AAD]/60 text-blue-300 font-mono text-[11px] font-bold">
-                CASO DE USO 02 · OBRA CIVIL
-              </span>
-              <span class="absolute bottom-3 right-3 px-2.5 py-0.5 rounded bg-blue-950/90 text-blue-200 border border-blue-500/40 font-mono text-[11px]">
-                Eje Duero · 2017–2025
-              </span>
-            </div>
-            <div class="p-7">
-              <h3 class="text-xl font-bold text-white mb-2.5 font-serif-stella" data-i18n="uc2_card_title">
-                🛣️ Evolución de la Construcción de la Autovía del Duero (A-11)
-              </h3>
-              <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-4" data-i18n="uc2_card_desc">
-                Las obras de la esperada <strong>A-11</strong> avanzan a lo largo de los años mientras las fotografías aéreas de alta resolución quedan desactualizadas. Tomando un tramo en fecha conocida como ancla, ST3LLA correlaciona la firma espectral de los materiales para auditar cada nueva imagen de Sentinel-2:
-              </p>
-              <ul class="text-xs font-mono text-slate-300 space-y-1.5 mb-4">
-                <li data-i18n="uc2_li1">● <strong>Fase 1 — Desbroce y Explanación:</strong> Caída abrupta de <code>NDVI</code> y pico en el Índice de Suelo Desnudo (<code>BSI = +0.27</code>).</li>
-                <li data-i18n="uc2_li2">● <strong>Fase 2 — Sub-base de Áridos y Viaductos:</strong> Alta reflectancia mineral en bandas Roja (B04) y SWIR1 (B11).</li>
-                <li data-i18n="uc2_li3">● <strong>Fase 3 — Capa de Rodadura Asfáltica:</strong> Estabilización en el índice construido <code>NDBI</code> (de 16.4 km a 42.8 km monitorizados).</li>
-              </ul>
-            </div>
-          </div>
-          <div class="px-7 pb-7">
-            <a href="app.html?mod=mod-a11" class="block w-full py-3 px-4 rounded-xl bg-[#738AAD]/25 hover:bg-[#738AAD]/40 text-blue-200 border border-[#738AAD]/50 font-mono text-xs font-extrabold text-center transition" data-i18n="uc2_btn">
-              Abrir Caso 2: Evolución Autovía A-11 en la App →
-            </a>
-          </div>
-        </div>
-
-        <!-- USE CASE 3: GLOBAL COMPARATIVE DEFORESTATION (BRAZIL VS HONDURAS VS VIETNAM) -->
-        <div class="card-triad rounded-3xl overflow-hidden flex flex-col justify-between">
-          <div>
-            <div class="relative h-48 overflow-hidden border-b border-white/10 grid grid-cols-3">
-              <img src="data/copernicus/tiles/deforestation_brazil_s2.png" alt="Brazil Deforestation S2" class="w-full h-full object-cover border-r border-black/40">
-              <img src="data/copernicus/tiles/deforestation_honduras_s2.png" alt="Honduras Deforestation S2" class="w-full h-full object-cover border-r border-black/40">
-              <img src="data/copernicus/tiles/deforestation_vietnam_s2.png" alt="Vietnam Deforestation S2" class="w-full h-full object-cover">
-              <div class="absolute inset-0 bg-gradient-to-t from-[#0c111b] via-transparent to-transparent"></div>
-              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-950/85 border border-emerald-500/50 text-emerald-300 font-mono text-[11px] font-bold">
-                CASO DE USO 03 · ESCALA GLOBAL
-              </span>
-              <span class="absolute bottom-3 right-3 px-2.5 py-0.5 rounded bg-rose-950/90 text-rose-200 border border-rose-500/40 font-mono text-[11px]">
-                🇧🇷 BRA vs 🇭🇳 HND vs 🇻🇳 VNM
-              </span>
-            </div>
-            <div class="p-7">
-              <h3 class="text-xl font-bold text-white mb-2.5 font-serif-stella" data-i18n="uc3_card_title">
-                🌳 Impacto de la Deforestación: Gigantes vs. Países Compactos
-              </h3>
-              <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-4" data-i18n="uc3_card_desc">
-                Evaluamos el impacto real de la deforestación comparando un gigante continental frente a dos países más pequeños con deforestación histórica o presión severa:
-              </p>
-              <ul class="text-xs font-mono text-slate-300 space-y-1.5 mb-4">
-                <li data-i18n="uc3_li1">● <strong>🇧🇷 Brasil (Rondônia/Pará):</strong> Pérdida masiva en hectáreas absolutas con patrón en <em>espina de pescado</em>, pero el 91.5% de su bosque restante sigue siendo selva primaria intacta.</li>
-                <li data-i18n="uc3_li2">● <strong>🇭🇳 Honduras (Mosquitia/Olancho):</strong> Tasa de pérdida anual relativa <strong>4 veces peor que Brasil (1.21%/año)</strong> y fragmentación crítica de borde (Edge-to-Core 0.74).</li>
-                <li data-i18n="uc3_li3">● <strong>🇻🇳 Vietnam (Đắk Lắk — La "Ilusión del NDVI"):</strong> Aunque su cubierta arbórea subió al 46.8%, la textura HR + Red-Edge revela que <strong>solo el 8.4% es bosque primario</strong> (el resto son plantaciones de café, caucho y acacia).</li>
-              </ul>
-            </div>
-          </div>
-          <div class="px-7 pb-7">
-            <a href="app.html?mod=mod-deforestation" class="block w-full py-3 px-4 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-mono text-xs font-extrabold text-center transition" data-i18n="uc3_btn">
-              Abrir Caso 3: Deforestación Comparada en la App →
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         SECTION 4: THE 3×3 SYMMETRY UNDER JREYES13.NET & SEBASTIANUS OVERLORD
-         =================================================================== -->
-    <section id="ecosystem" class="py-20 border-b border-white/10 bg-dark-sec bg-[#0b101b]/80">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="text-center max-w-3xl mx-auto mb-12">
-          <div class="text-xs font-mono uppercase tracking-widest text-purple-400 mb-2 font-bold" data-i18n="sec4_eyebrow">Simetría 3×3 · Divide y Vencerás</div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-white font-serif-stella" data-i18n="sec4_title">La Arquitectura Triádica y el Ente Rector: Sebastianus</h2>
-          <p class="text-slate-400 text-sm sm:text-base mt-3 leading-relaxed" data-i18n="sec4_sub">
-            Todo bajo el paraguas de <strong>jreyes13.net</strong> está diseñado en múltiplos de 3: tres proyectos principales, tres niveles de profundidad en cada uno y un ente de Inteligencia Artificial superior que los gobierna y unifica.
-          </p>
-        </div>
-
-        <!-- Top Overlord Card: SEBASTIAN / SEBASTIANE / SEBASTIANUS -->
-        <div class="card-triad rounded-3xl p-7 mb-8 border-purple-500/40 bg-gradient-to-r from-[#171126] via-[#121829] to-[#171126]">
-          <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-            <div class="space-y-2 text-center md:text-left">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/20 border border-purple-500/40 text-purple-300 font-mono text-xs font-bold">
-                <span>👑</span> <span data-i18n="seb_badge">ENTE RECTOR SUPREMO · THE OVERLORD AI</span>
-              </div>
-              <h3 class="text-2xl sm:text-3xl font-extrabold text-white font-serif-stella">
-                Sebast<span class="text-[#B9995D]">IA</span>n · Sebast<span class="text-[#738AAD]">IA</span>ne · Sebast<span class="text-purple-400">IA</span>nus
-              </h3>
-              <p class="text-slate-300 text-xs sm:text-sm max-w-3xl leading-relaxed" data-i18n="seb_desc">
-                Las tres manifestaciones del ente que controla todo el ecosistema (apoyado en local por tu servidor <strong>LM Studio</strong> sin depender de tokens externos): desde la integridad orbital de <strong>TRISAT</strong> hasta el procesado de píxeles Copernicus en <strong>ST3LLA</strong> y el sumiller molecular y académico en <strong>WINE³ai</strong>.
-              </p>
-            </div>
-            <div class="flex flex-col sm:flex-row gap-3 shrink-0">
-              <a href="app.html" class="px-4 py-2.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 text-purple-200 border border-purple-500/40 font-mono text-xs font-bold text-center transition">
-                🧠 LM Studio Bridge (ST3LLA)
-              </a>
-              <a href="https://wine3ai.jreyes13.net/sebastian.html" target="_blank" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 border border-white/15 font-mono text-xs font-bold text-center transition">
-                🍷 Pocket Sommelier SebastIAn ↗
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- The 3 Projects × 3 Levels Matrix -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <!-- Pillar 1: TRISAT -->
-          <div class="card-triad rounded-2xl p-6">
-            <div class="text-xs font-mono text-[#BA9857] font-bold mb-1">01 · SEGMENTO ESPACIAL &amp; PNT</div>
-            <h4 class="text-xl font-black font-mono text-white mb-3"><span class="text-[#BA9857]">TRI</span><span class="text-cyan-400">SAT</span></h4>
-            <ul class="text-xs font-mono text-slate-300 space-y-2">
-              <li data-i18n="tri_l1"><strong>Nivel 1:</strong> Landing Page de Arquitectura Triádica</li>
-              <li data-i18n="tri_l2"><strong>Nivel 2:</strong> Web Terminal &amp; App Nativa (iOS/Android/SDR)</li>
-              <li data-i18n="tri_l3"><strong>Nivel 3:</strong> 3 Bandas (E1/E5/E6) · 3 Servicios (OSNMA, HAS, EWSS) · 3 Modos</li>
-            </ul>
-          </div>
-
-          <!-- Pillar 2: ST3LLA -->
-          <div class="card-triad rounded-2xl p-6 border-[#B9995D]/60">
-            <div class="text-xs font-mono text-[#B9995D] font-bold mb-1">02 · OBSERVACIÓN DE LA TIERRA (EO)</div>
-            <h4 class="text-xl font-black font-mono text-white mb-3"><span class="text-[#B9995D]">ST3</span><span class="text-[#738AAD]">LLA</span></h4>
-            <ul class="text-xs font-mono text-slate-300 space-y-2">
-              <li data-i18n="ste_l1"><strong>Nivel 1:</strong> Landing Page Conceptual &amp; Simetría 3×3</li>
-              <li data-i18n="ste_l2"><strong>Nivel 2:</strong> Laboratorio Web Copernicus &amp; Correlador Sub-Píxel HR↔S2</li>
-              <li data-i18n="ste_l3"><strong>Nivel 3:</strong> 3 Casos de Uso (1. Viñedos Fuentecén · 2. Autovía A-11 · 3. Deforestación) + Anexo Camino</li>
-            </ul>
-          </div>
-
-          <!-- Pillar 3: WINE³ai -->
-          <div class="card-triad rounded-2xl p-6">
-            <div class="text-xs font-mono text-rose-400 font-bold mb-1">03 · TERRUÑO, UVA &amp; ENOLOGÍA</div>
-            <h4 class="text-xl font-black text-white mb-3"><span class="text-[#B08D4B]">WINE³</span> <span class="text-xs bg-[#5E1C37] px-1.5 py-0.5 rounded border border-[#B08D4B]/40">ai</span></h4>
-            <ul class="text-xs font-mono text-slate-300 space-y-2">
-              <li data-i18n="win_l1"><strong>Nivel 1:</strong> Landing Page Enológica (WSET 3 · CMS · ASI)</li>
-              <li data-i18n="win_l2"><strong>Nivel 2:</strong> 3 Pilares (Mapas GIS · Uvas &amp; Aromas · WINEp3dIA)</li>
-              <li data-i18n="win_l3"><strong>Nivel 3 (en WINEp3dIA):</strong> 3 Herramientas (Flashcards · Tests · Fichas de Cata)</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         SECTION 5: STRATEGIC ROADMAP (WHAT IS DONE & WHAT REMAINS)
-         =================================================================== -->
-    <section id="roadmap" class="py-20 border-b border-white/10 max-w-7xl mx-auto px-6">
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <div class="text-xs font-mono uppercase tracking-widest text-[#B9995D] mb-2 font-bold" data-i18n="rm_eyebrow">Hoja de Ruta Abierta · 2026–2027</div>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-white font-serif-stella" data-i18n="rm_sec_title">Roadmap de ST3LLA: Lo Completado y Lo que Queda por Hacer</h2>
-        <p class="text-slate-400 text-sm mt-2" data-i18n="rm_sec_sub">
-          Organizado en 3 grandes bloques de evolución para que el estado del proyecto sea transparente en todo momento.
+    <!-- ================= 1. FUENTECÉN & EL LÍMITE DE LA IA ================= -->
+    <section id="fuentecen-core" class="py-20 border-b border-white/10 max-w-7xl mx-auto px-6">
+      <div class="max-w-3xl mb-12">
+        <div class="text-xs font-mono uppercase tracking-widest text-[#B9995D] font-bold mb-2" data-i18n="s1_tag">Caso Central · Laboratorio de Calibración en Burgos</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-3" data-i18n="s1_title">1. Fuentecén: Cómo correlacionar una foto real con Sentinel-2 (y dónde choca la IA)</h2>
+        <p class="text-slate-400 text-sm sm:text-base leading-relaxed" data-i18n="s1_desc">
+          En una imagen True-Color de Sentinel-2 cada píxel mide <strong>10×10 metros</strong>: una casa entera de Fuentecén es un único cuadrado borroso y las hileras de viña desaparecen. Para transformar ese mosaico grueso en una imagen de super-alta resolución entrenamos 3 niveles progresivos en GPU y medimos sin trampas dónde está el techo físico:
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
-        <!-- Roadmap Block 1: DONE -->
-        <div class="card-triad rounded-2xl p-7 border-l-4 border-l-emerald-500">
-          <div class="text-xs font-mono font-bold text-emerald-400 mb-2" data-i18n="rm_b1_tag">✅ BLOQUE 1 · 100% COMPLETADO</div>
-          <h3 class="text-lg font-bold text-white mb-3 font-serif-stella" data-i18n="rm_b1_title">Estación Base Fuentecén &amp; Motor Sub-Píxel v1</h3>
-          <ul class="text-xs text-slate-300 space-y-2.5 leading-relaxed">
-            <li data-i18n="rm_b1_1">✅ Redefinición completa de ST3LLA con Landing Page triádica + Web App interactiva bilingüe (ES/EN).</li>
-            <li data-i18n="rm_b1_2">✅ Descarga real de cubos Sentinel-2 L2A (11 bandas, tesela 30TVM) y ortofotos PNOA de 0.25 m sobre Fuentecén y la A-11.</li>
-            <li data-i18n="rm_b1_3">✅ Algoritmo Ridge de Desmezcla Espectral (1 píxel S2 = 1.600 sub-píxeles HR) y puente local con <strong>LM Studio</strong>.</li>
-          </ul>
+        <div class="st-card rounded-2xl p-7 flex flex-col justify-between">
+          <div>
+            <span class="px-2.5 py-1 rounded bg-blue-500/15 text-blue-300 border border-blue-500/30 font-mono text-xs font-bold">NIVEL 1 · IA CIEGA (SISR)</span>
+            <h3 class="text-xl font-bold text-white mt-4 mb-2" data-i18n="l1_t">Red Profunda RRDB-SRNet8x sin Foto Previa</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4" data-i18n="l1_d">
+              Entrenada con miles de parches reales <code>Sentinel-2 ↔ PNOA</code> en pueblos vecinos (Roa, Pedrosa, La Horra, Haza) <strong>sin haber visto jamás Fuentecén</strong>. Recibe las 4 bandas de 10 m (Rojo, Verde, Azul + Infrarrojo Cercano) y multiplica ×8 la resolución (64 sub-píxeles por cada píxel original).
+            </p>
+          </div>
+          <div class="pt-4 border-t border-white/10 font-mono text-xs text-blue-300">
+            PSNR: 16.71 dB → 17.61 dB · Límite Nyquist ~2.5 m
+          </div>
         </div>
 
-        <!-- Roadmap Block 2: IN PROGRESS / NEXT -->
-        <div class="card-triad rounded-2xl p-7 border-l-4 border-l-[#B9995D]">
-          <div class="text-xs font-mono font-bold text-[#B9995D] mb-2" data-i18n="rm_b2_tag">🔄 BLOQUE 2 · EN CURSO (QUÉ FALTA EN LOS 3 CASOS)</div>
-          <h3 class="text-lg font-bold text-white mb-3 font-serif-stella" data-i18n="rm_b2_title">Cruce Catastral SIGPAC, Bodega &amp; Eje A-11 Completo</h3>
-          <ul class="text-xs text-slate-300 space-y-2.5 leading-relaxed">
-            <li data-i18n="rm_b2_1">⏳ <strong>Viñedos (Pendiente 1):</strong> Cruzar vectorialmente todos los recintos oficiales SIGPAC de viñedo en Roa, La Horra, Pedrosa, Gumiel y Peñafiel, y calibrar el grado °Baumé con pesajes reales de vendimia en <strong>WINE³ai</strong>.</li>
-            <li data-i18n="rm_b2_2">⏳ <strong>Autovía A-11 (Pendiente 2):</strong> Extender las ventanas de correlación a todo el trazado Soria – Aranda – Valladolid – Zamora con alertas automáticas de avance de asfaltado cada 5 días.</li>
-            <li data-i18n="rm_b2_3">⏳ <strong>Deforestación (Pendiente 3):</strong> Incorporar fusión radar Sentinel-1 GRD para penetrar nubosidad persistente en Amazonia y Sudeste Asiático.</li>
-          </ul>
+        <div class="st-card rounded-2xl p-7 flex flex-col justify-between">
+          <div>
+            <span class="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-xs font-bold">NIVEL 2 · MULTI-ÓRBITA (MISR)</span>
+            <h3 class="text-xl font-bold text-white mt-4 mb-2" data-i18n="l2_t">Fusión Sub-Píxel de 8 Pasadas de Copernicus</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4" data-i18n="l2_d">
+              Como el casco urbano de Fuentecén cambia poco y el satélite Sentinel-2 tiene ligeras vibraciones orbitales (±0.3 píxeles) cada 5 días, alineamos por correlación de fase FFT <strong>8 órbitas reales despejadas</strong> antes de pasar por la red neuronal, rescatando bordes reales de calles y caminos.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-white/10 font-mono text-xs text-emerald-300">
+            8 escenas reales 30TVM fusionadas · Cero alucinación
+          </div>
         </div>
 
-        <!-- Roadmap Block 3: FUTURE CONVERGENCE -->
-        <div class="card-triad rounded-2xl p-7 border-l-4 border-l-purple-400">
-          <div class="text-xs font-mono font-bold text-purple-300 mb-2" data-i18n="rm_b3_tag">🚀 BLOQUE 3 · CONVERGENCIA SEBASTIANUS</div>
-          <h3 class="text-lg font-bold text-white mb-3 font-serif-stella" data-i18n="rm_b3_title">InSAR Milimétrico, Alertas Térmicas &amp; Automatización</h3>
-          <ul class="text-xs text-slate-300 space-y-2.5 leading-relaxed">
-            <li data-i18n="rm_b3_1">⏳ <strong>Interferometría InSAR (Sentinel-1 SLC):</strong> Medición de asentamientos milimétricos en viaductos y taludes de la A-11.</li>
-            <li data-i18n="rm_b3_2">⏳ <strong>Termografía Diaria (Sentinel-3 LST):</strong> Alertas tempranas de heladas primaverales tardías en los viñedos de Fuentecén.</li>
-            <li data-i18n="rm_b3_3">⏳ <strong>Orquestación Total con Sebastianus:</strong> Cronjob automático cada 5 días que publique boletines de vendimia e infraestructura directamente en <strong>WINEp3dIA</strong> y <strong>TRISAT</strong>.</li>
-          </ul>
+        <div class="st-card rounded-2xl p-7 flex flex-col justify-between">
+          <div>
+            <span class="px-2.5 py-1 rounded bg-[#B9995D]/20 text-[#B9995D] border border-[#B9995D]/40 font-mono text-xs font-bold">NIVEL 3 · CORRELACIÓN GUIADA (RefSR)</span>
+            <h3 class="text-xl font-bold text-white mt-4 mb-2" data-i18n="l3_t">Transferencia Estructural con Puerta de Cambio</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4" data-i18n="l3_d">
+              Usa una foto real conocida del Día Ancla ($t_0$) para inyectar detalle submétrico (tejados, bodegas, cepas) en las fechas futuras de Sentinel-2 (ej. <strong>Primavera Mayo 2025</strong> o <strong>Septiembre 2026</strong>), pero <strong>desconecta automáticamente la referencia</strong> allí donde detecta obras o cambios reales.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-white/10 font-mono text-xs text-[#B9995D]">
+            SSIM: 0.250 → 0.878 · Exportable a cualquier fecha S2
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================================================================
-         SECTION 6: SECONDARY HERITAGE ANNEX — CAMINO DE SANTIAGO
-         =================================================================== -->
-    <section id="camino-annex" class="py-14 max-w-6xl mx-auto px-6">
-      <div class="card-triad rounded-3xl p-7 border-dashed border-slate-700 bg-[#0b0f19]/70 flex flex-col md:flex-row items-center justify-between gap-6">
-        <div class="space-y-2">
-          <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-300 font-mono text-[11px]">
-            <span>🥾</span> <span data-i18n="cam_badge">CAPA ADICIONAL PATRIMONIAL · LEGACY LAYER</span>
-          </div>
-          <h3 class="text-xl font-bold text-white font-serif-stella" data-i18n="cam_sec_title">
-            Anexo Cartográfico: Red Europea del Camino de Santiago (24.493 km · 223 Tracks GPX)
-          </h3>
-          <p class="text-slate-400 text-xs sm:text-sm max-w-3xl leading-relaxed" data-i18n="cam_sec_desc">
-            El trabajo cartográfico original sobre los Caminos de Santiago (España, Portugal, Francia, Alemania y República Checa) se conserva íntegro como una capa cultural adicional dentro de ST3LLA, lista para superponerse sobre la cartografía satelital o descargarse en formato GPX.
+    <!-- ================= 2. OBRAS RÁPIDAS: AUTOVÍA A-11 Y CIRCUITO F1 MADRING ================= -->
+    <section id="infrastructure" class="py-20 border-b border-white/10 bg-[#0a0f1a]">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="max-w-3xl mb-12">
+          <div class="text-xs font-mono uppercase tracking-widest text-[#738AAD] font-bold mb-2" data-i18n="s2_tag">Segundo Caso de Uso · Donde Google Maps No Tiene Histórico</div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-3" data-i18n="s2_title">2. Evolución de Grandes Obras: Autovía del Duero (A-11) y Circuito F1 Madring</h2>
+          <p class="text-slate-400 text-sm sm:text-base leading-relaxed" data-i18n="s2_desc">
+            Google Maps y los vuelos fotogramétricos nacionales solo actualizan sus imágenes cada varios años. Con Sentinel-2 pasando cada 5 días y nuestro motor de Super-Resolución True-Color podemos reconstruir el avance real de obras lineales y circuitos construidos en tiempo récord:
           </p>
         </div>
-        <a href="app.html?mod=mod-camino" class="shrink-0 px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-[#B9995D] border border-[#B9995D]/40 font-mono text-xs font-bold transition flex items-center gap-2">
-          <i class="fa-solid fa-route"></i>
-          <span data-i18n="cam_sec_btn">Abrir Visor del Camino de Santiago →</span>
-        </a>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- Madring F1 Card -->
+          <div class="st-card rounded-3xl overflow-hidden flex flex-col justify-between">
+            <div class="grid grid-cols-2 h-56 border-b border-white/10">
+              <div class="relative">
+                <img src="data/st3lla_sr/tiles/madring_mar2025_hybrid.jpg" alt="Madring Marzo 2025" class="w-full h-full object-cover border-r border-black/50">
+                <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-slate-200">Marzo 2025 (Pre-Obras)</span>
+              </div>
+              <div class="relative">
+                <img src="data/st3lla_sr/tiles/madring_sep2026_hybrid.jpg" alt="Madring Septiembre 2026" class="w-full h-full object-cover">
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-[#B9995D] font-bold">Sept 2026 (GP España F1)</span>
+              </div>
+            </div>
+            <div class="p-7">
+              <div class="text-xs font-mono text-[#B9995D] font-bold mb-1">OBRA RÉCORD EN 16 MESES · IFEMA – VALDEBEBAS</div>
+              <h3 class="text-2xl font-bold text-white mb-2" data-i18n="mad_t">🏎️ Circuito de Fórmula 1 «Madring» (2025–2026)</h3>
+              <p class="text-slate-300 text-sm leading-relaxed mb-5" data-i18n="mad_d">
+                Iniciado el 25 de abril de 2025 e inaugurado en el GP de España del 11–13 de septiembre de 2026. Nuestra Puerta de Cambio mantiene la nitidez submétrica de los pabellones de IFEMA y Valdebebas mientras la red neuronal <code>RRDB-SRNet8x</code> reconstruye desde Sentinel-2 el nuevo trazado asfaltado de 12 m de ancho y la curva peraltada <strong>La Monumental</strong> (550 m, 24% de peralte).
+              </p>
+              <a href="app.html?tab=madring" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#B9995D] text-slate-950 font-mono text-xs font-extrabold hover:brightness-110 transition">
+                <i class="fa-solid fa-sliders"></i> <span data-i18n="mad_btn">Abrir Cortinilla de las 4 Fases de Madring →</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Autovía A-11 Card -->
+          <div class="st-card rounded-3xl overflow-hidden flex flex-col justify-between">
+            <div class="grid grid-cols-2 h-56 border-b border-white/10">
+              <div class="relative">
+                <img src="data/st3lla_sr/tiles/a11_2017_hybrid.jpg" alt="A-11 2017" class="w-full h-full object-cover border-r border-black/50">
+                <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-slate-200">2017 (Parcelas Previas)</span>
+              </div>
+              <div class="relative">
+                <img src="data/st3lla_sr/tiles/a11_2026_hybrid.jpg" alt="A-11 2026" class="w-full h-full object-cover">
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-blue-300 font-bold">2026 (Autovía A-11 Abierta)</span>
+              </div>
+            </div>
+            <div class="p-7">
+              <div class="text-xs font-mono text-blue-300 font-bold mb-1">INFRAESTRUCTURA LINEAL · RIBERA DEL DUERO</div>
+              <h3 class="text-2xl font-bold text-white mb-2" data-i18n="a11_t">🛣️ Construcción de la Autovía del Duero (A-11)</h3>
+              <p class="text-slate-300 text-sm leading-relaxed mb-5" data-i18n="a11_d">
+                Seguimiento continuo en Super-Resolución True-Color (2017 → 2019 → 2023 → 2026) viendo cómo los viñedos y tierras de labor dan paso a los grandes desmontes calizos (43.3% de superficie alterada en 2019), rotondas de enlace con la N-122 y extendido final de la doble calzada bituminosa.
+              </p>
+              <a href="app.html?tab=a11" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#738AAD]/30 hover:bg-[#738AAD]/45 text-white border border-[#738AAD]/60 font-mono text-xs font-extrabold transition">
+                <i class="fa-solid fa-road"></i> <span data-i18n="a11_btn">Abrir Cortinilla Temporal de la A-11 →</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. COSECHAS REALES DE UVA (2017-2026) ================= -->
+    <section id="harvests" class="py-20 border-b border-white/10 max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 space-y-4">
+          <div class="text-xs font-mono uppercase tracking-widest text-[#809A7F] font-bold" data-i18n="s3_tag">Tercer Caso de Uso · Datos Oficiales Consejo Regulador (2017–2026)</div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white" data-i18n="s3_title">3. ¿Puede Copernicus predecir los kilos reales de uva cosechados cada año?</h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="s3_desc">
+            Hemos cruzado las <strong>10 campañas oficiales de vendimia de la D.O. Ribera del Duero (2017–2026)</strong> —desde el mínimo histórico de <strong>55,26 millones de kg en 2017</strong> por la helada de San Marcos hasta el récord absoluto de <strong>129,56 M kg en 2025</strong> y los <strong>124,10 M kg de 2026</strong>— con 3 ventanas fenológicas anuales de Sentinel-2 (Mayo post-helada, Julio cuajado y Septiembre pre-vendimia).
+          </p>
+          <div class="grid grid-cols-3 gap-3 pt-2 font-mono">
+            <div class="st-card p-4 rounded-xl">
+              <div class="text-xl font-black text-[#B9995D]">R² = 0.642</div>
+              <div class="text-[11px] text-slate-400">Varianza Explicada (10 años)</div>
+            </div>
+            <div class="st-card p-4 rounded-xl">
+              <div class="text-xl font-black text-emerald-400">129,56 M</div>
+              <div class="text-[11px] text-slate-400">Récord 2025 (Max MSAVI2)</div>
+            </div>
+            <div class="st-card p-4 rounded-xl">
+              <div class="text-xl font-black text-blue-300">±16,6 M kg</div>
+              <div class="text-[11px] text-slate-400">Error Ciego LOOCV</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed" data-i18n="s3_paradox">
+            <strong>Hallazgo clave (La paradoja hoja vs. racimo):</strong> En 2017 y 2025 el satélite clava el desplome y el récord, pero en años como 2024 (95,5 M kg tras heladas locales) la cepa rebrota en junio con mucha hoja verde estéril sin racimo, demostrando por qué correlacionar producción de fruto desde órbita exige separar vigor primaveral de biomasa de verano.
+          </p>
+          <div class="pt-2">
+            <a href="app.html?tab=harvests" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-mono text-xs font-extrabold transition">
+              <i class="fa-solid fa-chart-column"></i> <span data-i18n="s3_btn">Explorar Serie Oficial 2017–2026 y Parcelas SIGPAC →</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 st-card rounded-2xl p-6 overflow-x-auto">
+          <div class="text-xs font-mono font-bold text-slate-300 mb-3">D.O. RIBERA DEL DUERO · COSECHA REAL OFICIAL VS SEÑAL COPERNICUS</div>
+          <table class="w-full text-left font-mono text-xs">
+            <thead>
+              <tr class="border-b border-white/10 text-slate-400 text-[11px]">
+                <th class="py-2">Año</th>
+                <th class="py-2">Kilos Oficiales</th>
+                <th class="py-2">Rend. Real</th>
+                <th class="py-2">S2 Mayo</th>
+                <th class="py-2">S2 Julio</th>
+                <th class="py-2">Evento Clave</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/5 text-slate-200">
+              <tr><td class="py-1.5 font-bold text-rose-400">2017</td><td>55,26 M kg</td><td>2.452 kg/ha</td><td>0.220</td><td>0.229</td><td class="font-sans text-[11px] text-slate-400">Helada San Marcos</td></tr>
+              <tr><td class="py-1.5 font-bold">2018</td><td>125,44 M kg</td><td>5.408 kg/ha</td><td>0.285</td><td>0.268</td><td class="font-sans text-[11px] text-slate-400">Primavera húmeda</td></tr>
+              <tr><td class="py-1.5 font-bold">2019</td><td>96,53 M kg</td><td>4.074 kg/ha</td><td>0.245</td><td>0.212</td><td class="font-sans text-[11px] text-slate-400">Ciclo seco, baya pequeña</td></tr>
+              <tr><td class="py-1.5 font-bold">2020</td><td>123,19 M kg</td><td>5.123 kg/ha</td><td>0.280</td><td>0.244</td><td class="font-sans text-[11px] text-slate-400">Alto cuajado</td></tr>
+              <tr><td class="py-1.5 font-bold">2021</td><td>109,91 M kg</td><td>4.394 kg/ha</td><td>0.276</td><td>0.251</td><td class="font-sans text-[11px] text-slate-400">Equilibrio térmico</td></tr>
+              <tr><td class="py-1.5 font-bold">2022</td><td>105,03 M kg</td><td>4.020 kg/ha</td><td>0.268</td><td>0.217</td><td class="font-sans text-[11px] text-slate-400">Olas de calor extremas</td></tr>
+              <tr><td class="py-1.5 font-bold">2023</td><td>117,62 M kg</td><td>4.416 kg/ha</td><td>0.249</td><td>0.246</td><td class="font-sans text-[11px] text-slate-400">Lluvias fin de agosto</td></tr>
+              <tr><td class="py-1.5 font-bold text-amber-300">2024</td><td>95,50 M kg</td><td>3.529 kg/ha</td><td>0.285</td><td>0.260</td><td class="font-sans text-[11px] text-slate-400">Helada + rebrote foliar</td></tr>
+              <tr><td class="py-1.5 font-bold text-emerald-400">2025</td><td>129,56 M kg</td><td>4.774 kg/ha</td><td>0.297</td><td>0.279</td><td class="font-sans text-[11px] text-slate-400">Récord histórico D.O.</td></tr>
+              <tr><td class="py-1.5 font-bold">2026</td><td>124,10 M kg</td><td>4.561 kg/ha</td><td>0.265</td><td>0.243</td><td class="font-sans text-[11px] text-slate-400">2ª mayor cosecha</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. ANEXO ADICIONAL: CAFÉ & DEFORESTACIÓN + ROADMAP ================= -->
+    <section id="coffee-annex" class="py-16 border-b border-white/10 bg-[#0a0f1a]">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="st-card rounded-3xl p-8 flex flex-col lg:flex-row items-center justify-between gap-8">
+          <div class="space-y-3 max-w-3xl">
+            <span class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 font-mono text-xs font-bold">CASO ADICIONAL («OTRO CANTAR») · FRONTERA DEL CAFÉ</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white" data-i18n="cof_title">☕ Deforestación y Cultivo del Café: Brasil, Vietnam y Honduras</h3>
+            <p class="text-slate-300 text-sm leading-relaxed" data-i18n="cof_desc">
+              Un reto satelital completamente distinto: comparar el impacto de las grandes fincas mecanizadas a pleno sol de <strong>Brasil (#1 mundial)</strong> y el monocultivo intensivo de Robusta en <strong>Đắk Lắk, Vietnam (#2 mundial)</strong> frente al <strong>café Arábica de montaña bajo sombra en Honduras (#5 mundial)</strong>, combinando Super-Resolución True-Color con Radar Sentinel-1 para atravesar la nubosidad tropical.
+            </p>
+          </div>
+          <a href="app.html?tab=coffee" class="shrink-0 px-6 py-3.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-mono text-xs font-extrabold transition">
+            Abrir Anexo Cafetalero en el Estudio →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. ROADMAP DEL PROYECTO ST3LLA ================= -->
+    <section id="roadmap" class="py-20 max-w-7xl mx-auto px-6">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <div class="text-xs font-mono uppercase tracking-widest text-[#B9995D] font-bold mb-2">Hoja de Ruta de Ingeniería · ST3LLA</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white" data-i18n="rm_title">Roadmap del Proyecto ST3LLA</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="st-card rounded-2xl p-6 border-t-4 border-t-emerald-500">
+          <div class="text-xs font-mono text-emerald-400 font-bold mb-2">FASE 1 · OPERATIVA</div>
+          <h4 class="text-base font-bold text-white mb-2">Fuentecén &amp; Motor GPU v1</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">Red profunda <code>RRDB-SRNet8x</code> en PyTorch MPS, fusión de 8 pasadas (MISR), transferencia <code>RefSR</code> a 2025/2026 y estudio de cortinillas.</p>
+        </div>
+        <div class="st-card rounded-2xl p-6 border-t-4 border-t-emerald-500">
+          <div class="text-xs font-mono text-emerald-400 font-bold mb-2">FASE 2 · OPERATIVA</div>
+          <h4 class="text-base font-bold text-white mb-2">A-11 &amp; Circuito Madring</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">Reconstrucción True-Color de las 4 fases de obra récord de Madring (2025–2026) y evolución plurianual de la Autovía del Duero (A-11).</p>
+        </div>
+        <div class="st-card rounded-2xl p-6 border-t-4 border-t-[#B9995D]">
+          <div class="text-xs font-mono text-[#B9995D] font-bold mb-2">FASE 3 · EN REFINAMIENTO</div>
+          <h4 class="text-base font-bold text-white mb-2">Modelos Difusivos &amp; Vendimias</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">Entrenar Transformers espaciales (SwinIR / Diffusion condicional restringida físicamente) y desagregar cosechas de uva por subzonas térmicas (Sentinel-3 LST).</p>
+        </div>
+        <div class="st-card rounded-2xl p-6 border-t-4 border-t-[#738AAD]">
+          <div class="text-xs font-mono text-blue-300 font-bold mb-2">FASE 4 · EXPANSIÓN</div>
+          <h4 class="text-base font-bold text-white mb-2">Café &amp; Serie Continua 5d</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">Clasificación fina de café de sombra vs. bosque primario con serie densa InSAR Sentinel-1 y descarga automática de cualquier coordenada terrestre.</p>
+        </div>
+      </div>
+
+      <!-- Discreet Secondary Legacy Link: Camino de Santiago -->
+      <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-mono">
+        <span>Archivo cartográfico secundario conservado: Visor de rutas GPX del Camino de Santiago (24.493 km).</span>
+        <a href="app.html?tab=camino" class="text-slate-400 hover:text-[#B9995D] transition">Abrir archivo GPX del Camino →</a>
       </div>
     </section>
 
   </main>
 
-  <!-- ================= FOOTER ================= -->
-  <footer class="border-t border-white/10 py-8 bg-[#05070c] text-xs text-slate-500 font-mono">
+  <footer class="border-t border-white/10 py-7 bg-[#05070c] text-xs text-slate-500 font-mono">
     <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <img src="assets/ST3LLA_logo.svg?v=20261125_v4" alt="ST3LLA" class="w-5 h-5">
-        <span class="font-bold text-slate-300"><span class="text-[#B9995D]">ST3</span><span class="text-[#738AAD]">LLA</span> 2.0</span>
+      <div class="flex items-center gap-2.5">
+        <img src="assets/ST3LLA_logo.svg?v=20261127_v5" alt="ST3LLA" class="w-5 h-5">
+        <span class="font-bold text-slate-300">ST3LLA</span>
         <span>•</span>
-        <a href="https://jreyes13.net" class="text-slate-400 hover:text-[#B9995D] transition">jreyes13.net</a>
-        <span>•</span>
-        <a href="https://trisat.jreyes13.net" class="text-slate-400 hover:text-cyan-400 transition">TRISAT</a>
-        <span>•</span>
-        <a href="https://wine3ai.jreyes13.net" class="text-slate-400 hover:text-rose-400 transition">WINE³ai</a>
+        <a href="https://jreyes13.net" class="hover:text-[#B9995D] transition">jreyes13.net</a>
       </div>
-      <div data-i18n="footer_right">
-        Estación Base Fuentecén (Burgos) · Copernicus Earth Observation &amp; Sub-Pixel AI
-      </div>
+      <div>Fuentecén (Burgos) · Copernicus Sentinel-2 AI Super-Resolution</div>
     </div>
   </footer>
 
-  <!-- ================= BILINGUAL & CURTAIN SCRIPTS ================= -->
   <script>
-    const LANDING_I18N = {
-      es: {
-        nav_sub: "Copernicus · Sub-Pixel AI · Fuentecén",
-        menu_why: "1. El Algoritmo (3 Pasos)",
-        menu_const: "2. Tríada Sentinel",
-        menu_cases: "3. Los 3 Casos de Uso",
-        menu_eco: "Tríada & Sebastianus",
-        menu_camino: "Anexo: Camino",
-        btn_launch_nav: "Lanzar Web App",
-        hero_suite_pill: "Paraguas jreyes13.net (Regla del 3): <strong class='text-[#BA9857]'>TRISAT</strong> · <strong class='text-[#B9995D]'>ST3LLA</strong> · <strong class='text-[#B08D4B]'>WINE³ai</strong> — Orquestados por <strong class='text-purple-300'>SebastIAn / Sebastianus</strong>",
-        hero_tech_badge: "Estación Base Fuentecén (41.628°N, -3.869°W) · Super-Resolución Temporal Copernicus + IA",
-        hero_tagline: "Inteligencia de Observación de la Tierra: Cómo enseñamos a los satélites Copernicus Sentinel a ver con resolución submétrica cada 5 días mediante correlación con imágenes reales.",
-        hero_pitch: "Mientras una fotografía aérea o de Google Maps ofrece un detalle espacial extraordinario pero se actualiza cada varios años, <strong>Sentinel-2</strong> fotografía Fuentecén y el planeta entero <strong>cada 5 días en 12 bandas espectrales</strong> (pero con píxeles de 10 m). <strong>ST3LLA</strong> resuelve esta brecha: sincroniza ambos mundos en un <em>Día Ancla (t₀)</em> y aprende a descomponer cada píxel satelital para seguir la evolución de viñedos, autovías y bosques en tiempo casi real.",
-        cta_main_app: "🚀 Lanzar Laboratorio Web Copernicus (App Interactiva)",
-        cta_how_works: "Entender el Algoritmo (3 Niveles) ↓",
-        cta_3_cases: "Explorar los 3 Casos de Uso ↓",
-        sec1_eyebrow: "Capítulo Propio en la Suite · El Corazón Científico",
-        sec1_title: "¿Por qué ST3LLA? La Correlación Temporal en 3 Pasos",
-        sec1_sub: "Cómo usamos la Inteligencia Artificial para \"mejorar\" la resolución efectiva de las imágenes sucesivas de Copernicus partiendo de una imagen real de alta resolución en Fuentecén.",
-        step1_badge: "NIVEL 01 · DÍA ANCLA (t₀)",
-        step1_title: "1. Fijar la Verdad Terreno de Alta Resolución",
-        step1_desc: "Identificamos la fecha exacta en que existe una imagen real de muy alta resolución (0.25 m/px de ortofoto PNOA IGN, Google Maps, Maxar o Planet) sobre nuestra Estación Base en <strong>Fuentecén</strong>. En esa imagen vemos cada cepa de viñedo, cada camino calizo y cada metro de asfalto, y acto seguido descargamos la captura de <strong>Copernicus Sentinel-2</strong> tomada ese mismo día (o en la ventana más próxima sin nubes).",
-        step1_foot: "1 píxel Sentinel-2 (10×10 m) = 1.600 sub-píxeles reales (0.25 m)",
-        step2_badge: "NIVEL 02 · CORRELACIÓN IA",
-        step2_title: "2. Entrenar la Desmezcla Espectral Sub-Píxel",
-        step2_desc: "Aunque el píxel de Sentinel-2 mide 10 metros, contiene <strong>12 bandas espectrales invisibles al ojo humano</strong> (Borde Rojo B05–B07 para clorofila, Infrarrojo Cercano B08 para vigor celular y SWIR B11–B12 para humedad y asfalto). Nuestro algoritmo correlaciona los 1.600 sub-píxeles de la foto real con la huella multiespectral de Sentinel-2 de ese día, aprendiendo qué firma exacta equivale a viña, suelo calizo o carretera.",
-        step2_foot: "Operador Ridge Unmixing: R² = 0.892 · 10 Bandas + 6 Índices Físicos",
-        step3_badge: "NIVEL 03 · EVOLUCIÓN (t₁…tₙ)",
-        step3_title: "3. Super-Resolución en Imágenes Sucesivas",
-        step3_desc: "Una vez calculada la matriz de correlación del Día Ancla, <strong>ya no necesitamos esperar años a que Google Maps actualice su foto</strong>. Con cada nueva pasada gratuita de Sentinel-2 cada 5 días, aplicamos la correlación aprendida para \"mejorar\" y desglosar sub-píxel a sub-píxel cómo madura la uva en Fuentecén, cuántos metros avanza el asfalto de la autovía A-11 o cómo evoluciona un bosque.",
-        step3_foot: "Actualización continua cada 5 días · Cero coste de vuelos aéreos",
-        curtain_lbl_l: "◀ Imagen Real Alta Resolución (Fuentecén 0.25m)",
-        curtain_lbl_r: "Correlación Sub-Píxel Sentinel-2 (10m) ▶",
-        demo_badge: "DEMOSTRACIÓN EN VIVO · ESTACIÓN BASE FUENTECÉN",
-        demo_title: "Pruébalo aquí: Desliza entre la Foto Real y el Modelo Correlacionado de Sentinel-2",
-        demo_text: "A la izquierda ves la ortofoto real de alta resolución sobre <strong>Fuentecén (Burgos)</strong>. A la derecha ves cómo el algoritmo de ST3LLA traduce los píxeles de 10 metros de <strong>Sentinel-2A (S2A_30TVM_20240909_0_L2A)</strong> separando en <strong>verde esmeralda</strong> la fracción exacta de viñedo activo, en <strong>oro/ocre</strong> el suelo calizo de la Ribera del Duero y en <strong>carmesí</strong> las bodegas, edificios y carreteras.",
-        demo_btn: "Abrir Inspector Completo de Píxeles en la Web App →",
-        sec2_eyebrow: "Guía Didáctica Copernicus · 3 Dimensiones de Observación",
-        sec2_title: "La Tríada de Satélites Sentinel en ST3LLA",
-        sec2_sub: "Explicamos claramente y con ejemplos reales sobre Fuentecén qué mide cada misión espacial europea y las diferencias entre sus niveles de producto.",
-        s2_card_title: "1. Espectro Óptico, Borde Rojo y SWIR (13 Bandas)",
-        s2_card_desc: "El candidato ideal para la correlación sub-píxel con imágenes de alta resolución. Opera desde el visible hasta el infrarrojo de onda corta (SWIR).",
-        s2_b1: "● <strong>Producto L1C vs L2A:</strong> L1C es reflectancia en el techo de la atmósfera (TOA); <strong>ST3LLA usa L2A (BOA)</strong> corregido de aerosoles + máscara de nubes <code>SCL</code>.",
-        s2_b2: "● <strong>Bandas Red-Edge (B05, B06, B07):</strong> Miden la clorofila y maduración fenólica de la uva en Fuentecén sin saturarse.",
-        s2_b3: "● <strong>Bandas SWIR (B11, B12):</strong> Detectan el estrés hídrico del grano de uva y separan desmontes de tierra frente al asfalto negro en la A-11.",
-        s2_btn: "Ver las 8 Capas de Sentinel-2 en Fuentecén →",
-        s1_card_title: "2. Radar de Apertura Sintética Todo-Tiempo",
-        s1_card_desc: "Emite sus propios pulsos de microondas en polarización dual (VV y VH), atravesando nubes invernales en Burgos o nubosidad perpetua en el Amazonas.",
-        s1_b1: "● <strong>Producto GRD (Ground Range Detected):</strong> Retrodispersión de amplitud (σ⁰). Mide la rugosidad física de las espalderas metálicas del viñedo y el movimiento de tierras en la A-11.",
-        s1_b2: "● <strong>Producto SLC (Single Look Complex):</strong> Conserva la fase de la onda para interferometría <strong>InSAR</strong> (hundimientos milimétricos en viaductos y taludes).",
-        s1_b3: "● <strong>Alerta Forestal:</strong> Detecta pérdida de dosel arbóreo en Brasil y Vietnam aunque esté 100% cubierto de nubes.",
-        s1_btn: "Explorar Radar GRD vs SLC en la App →",
-        s3_card_title: "3. Termodinámica Terrestre y Química Atmosférica",
-        s3_card_desc: "El contexto macro-climático diario (revisita < 24 h) que envuelve tanto a la Ribera del Duero como a las grandes cuencas tropicales.",
-        s3_b1: "● <strong>Sentinel-3 SLSTR (SL_2_LST):</strong> Temperatura real de la superficie terrestre (heladas tardías en Fuentecén e integral térmica de maduración).",
-        s3_b2: "● <strong>Sentinel-3 OLCI (OTCI):</strong> Índice regional de clorofila terrestre a escala de toda la cuenca del Duero.",
-        s3_b3: "● <strong>Sentinel-5P TROPOMI (NO₂, CO, Aerosoles):</strong> Huella de tráfico pesado en el corredor N-122/A-11 y columnas de humo por incendios de deforestación.",
-        s3_btn: "Abrir Enciclopedia Sentinel Completa →",
-        sec3_eyebrow: "Aplicaciones Reales · De Fuentecén a Escala Planetaria",
-        sec3_title: "Los 3 Casos de Uso de la Correlación Sub-Píxel",
-        sec3_sub: "Un mismo motor matemático aplicado a tres escalas: la viticultura de precisión en nuestra tierra, la evolución de las obras públicas en el Duero y la deforestación global comparada.",
-        uc1_card_title: "🍇 Viñedos de Fuentecén y D.O. Ribera del Duero",
-        uc1_card_desc: "En los viñedos tradicionales en vaso y espaldera de Fuentecén, el suelo calizo desnudo entre cepas refleja tanta luz que distorsiona el NDVI convencional. Gracias a la correlación entre la ortofoto de 0.25 m y Sentinel-2, aislamos únicamente la fracción de hoja de vid y medimos durante varios años:",
-        uc1_li1: "● <strong>Producción de Uva (kg/ha):</strong> Integración del índice <code>MSAVI2</code> entre brotación y envero (media 4.685 kg/ha).",
-        uc1_li2: "● <strong>Grado de Maduración (°Baumé / °Brix):</strong> Medido con el déficit hídrico controlado en banda SWIR (<code>NDWI</code>).",
-        uc1_li3: "● <strong>Madurez Fenólica (IPT):</strong> Retención clorofílica tardía en el Borde Rojo (<code>NDRE</code>, bandas B05 y B8A) conectada con <strong>WINE³ai</strong>.",
-        uc1_btn: "Abrir Caso 1: Viñedos & Maduración en la App →",
-        uc2_card_title: "🛣️ Evolución de la Construcción de la Autovía del Duero (A-11)",
-        uc2_card_desc: "Las obras de la esperada <strong>A-11</strong> avanzan a lo largo de los años mientras las fotografías aéreas de alta resolución quedan desactualizadas. Tomando un tramo en fecha conocida como ancla, ST3LLA correlaciona la firma espectral de los materiales para auditar cada nueva imagen de Sentinel-2:",
-        uc2_li1: "● <strong>Fase 1 — Desbroce y Explanación:</strong> Caída abrupta de <code>NDVI</code> y pico en el Índice de Suelo Desnudo (<code>BSI = +0.27</code>).",
-        uc2_li2: "● <strong>Fase 2 — Sub-base de Áridos y Viaductos:</strong> Alta reflectancia mineral en bandas Roja (B04) y SWIR1 (B11).",
-        uc2_li3: "● <strong>Fase 3 — Capa de Rodadura Asfáltica:</strong> Estabilización en el índice construido <code>NDBI</code> (de 16.4 km a 42.8 km monitorizados).",
-        uc2_btn: "Abrir Caso 2: Evolución Autovía A-11 en la App →",
-        uc3_card_title: "🌳 Impacto de la Deforestación: Gigantes vs. Países Compactos",
-        uc3_card_desc: "Evaluamos el impacto real de la deforestación comparando un gigante continental frente a dos países más pequeños con deforestación histórica o presión severa:",
-        uc3_li1: "● <strong>🇧🇷 Brasil (Rondônia/Pará):</strong> Pérdida masiva en hectáreas absolutas con patrón en <em>espina de pescado</em>, pero el 91.5% de su bosque restante sigue siendo selva primaria intacta.",
-        uc3_li2: "● <strong>🇭🇳 Honduras (Mosquitia/Olancho):</strong> Tasa de pérdida anual relativa <strong>4 veces peor que Brasil (1.21%/año)</strong> y fragmentación crítica de borde (Edge-to-Core 0.74).",
-        uc3_li3: "● <strong>🇻🇳 Vietnam (Đắk Lắk — La \"Ilusión del NDVI\"):</strong> Aunque su cubierta arbórea subió al 46.8%, la textura HR + Red-Edge revela que <strong>solo el 8.4% es bosque primario</strong> (el resto son plantaciones de café, caucho y acacia).",
-        uc3_btn: "Abrir Caso 3: Deforestación Comparada en la App →",
-        sec4_eyebrow: "Simetría 3×3 · Divide y Vencerás",
-        sec4_title: "La Arquitectura Triádica y el Ente Rector: Sebastianus",
-        sec4_sub: "Todo bajo el paraguas de <strong>jreyes13.net</strong> está diseñado en múltiplos de 3: tres proyectos principales, tres niveles de profundidad en cada uno y un ente de Inteligencia Artificial superior que los gobierna y unifica.",
-        seb_badge: "ENTE RECTOR SUPREMO · THE OVERLORD AI",
-        seb_desc: "Las tres manifestaciones del ente que controla todo el ecosistema (apoyado en local por tu servidor <strong>LM Studio</strong> sin depender de tokens externos): desde la integridad orbital de <strong>TRISAT</strong> hasta el procesado de píxeles Copernicus en <strong>ST3LLA</strong> y el sumiller molecular y académico en <strong>WINE³ai</strong>.",
-        tri_l1: "<strong>Nivel 1:</strong> Landing Page de Arquitectura Triádica",
-        tri_l2: "<strong>Nivel 2:</strong> Web Terminal & App Nativa (iOS/Android/SDR)",
-        tri_l3: "<strong>Nivel 3:</strong> 3 Bandas (E1/E5/E6) · 3 Servicios (OSNMA, HAS, EWSS) · 3 Modos",
-        ste_l1: "<strong>Nivel 1:</strong> Landing Page Conceptual & Simetría 3×3",
-        ste_l2: "<strong>Nivel 2:</strong> Laboratorio Web Copernicus & Correlador Sub-Píxel HR↔S2",
-        ste_l3: "<strong>Nivel 3:</strong> 3 Casos de Uso (1. Viñedos Fuentecén · 2. Autovía A-11 · 3. Deforestación) + Anexo Camino",
-        win_l1: "<strong>Nivel 1:</strong> Landing Page Enológica (WSET 3 · CMS · ASI)",
-        win_l2: "<strong>Nivel 2:</strong> 3 Pilares (Mapas GIS · Uvas & Aromas · WINEp3dIA)",
-        win_l3: "<strong>Nivel 3 (en WINEp3dIA):</strong> 3 Herramientas (Flashcards · Tests · Fichas de Cata)",
-        rm_eyebrow: "Hoja de Ruta Abierta · 2026–2027",
-        rm_sec_title: "Roadmap de ST3LLA: Lo Completado y Lo que Queda por Hacer",
-        rm_sec_sub: "Organizado en 3 grandes bloques de evolución para que el estado del proyecto sea transparente en todo momento.",
-        rm_b1_tag: "✅ BLOQUE 1 · 100% COMPLETADO",
-        rm_b1_title: "Estación Base Fuentecén & Motor Sub-Píxel v1",
-        rm_b1_1: "✅ Redefinición completa de ST3LLA con Landing Page triádica + Web App interactiva bilingüe (ES/EN).",
-        rm_b1_2: "✅ Descarga real de cubos Sentinel-2 L2A (11 bandas, tesela 30TVM) y ortofotos PNOA de 0.25 m sobre Fuentecén y la A-11.",
-        rm_b1_3: "✅ Algoritmo Ridge de Desmezcla Espectral (1 píxel S2 = 1.600 sub-píxeles HR) y puente local con <strong>LM Studio</strong>.",
-        rm_b2_tag: "🔄 BLOQUE 2 · EN CURSO (QUÉ FALTA EN LOS 3 CASOS)",
-        rm_b2_title: "Cruce Catastral SIGPAC, Bodega & Eje A-11 Completo",
-        rm_b2_1: "⏳ <strong>Viñedos (Pendiente 1):</strong> Cruzar vectorialmente todos los recintos oficiales SIGPAC de viñedo en Roa, La Horra, Pedrosa, Gumiel y Peñafiel, y calibrar el grado °Baumé con pesajes reales de vendimia en <strong>WINE³ai</strong>.",
-        rm_b2_2: "⏳ <strong>Autovía A-11 (Pendiente 2):</strong> Extender las ventanas de correlación a todo el trazado Soria – Aranda – Valladolid – Zamora con alertas automáticas de avance de asfaltado cada 5 días.",
-        rm_b2_3: "⏳ <strong>Deforestación (Pendiente 3):</strong> Incorporar fusión radar Sentinel-1 GRD para penetrar nubosidad persistente en Amazonia y Sudeste Asiático.",
-        rm_b3_tag: "🚀 BLOQUE 3 · CONVERGENCIA SEBASTIANUS",
-        rm_b3_title: "InSAR Milimétrico, Alertas Térmicas & Automatización",
-        rm_b3_1: "⏳ <strong>Interferometría InSAR (Sentinel-1 SLC):</strong> Medición de asentamientos milimétricos en viaductos y taludes de la A-11.",
-        rm_b3_2: "⏳ <strong>Termografía Diaria (Sentinel-3 LST):</strong> Alertas tempranas de heladas primaverales tardías en los viñedos de Fuentecén.",
-        rm_b3_3: "⏳ <strong>Orquestación Total con Sebastianus:</strong> Cronjob automático cada 5 días que publique boletines de vendimia e infraestructura directamente en <strong>WINEp3dIA</strong> y <strong>TRISAT</strong>.",
-        cam_badge: "CAPA ADICIONAL PATRIMONIAL · LEGACY LAYER",
-        cam_sec_title: "Anexo Cartográfico: Red Europea del Camino de Santiago (24.493 km · 223 Tracks GPX)",
-        cam_sec_desc: "El trabajo cartográfico original sobre los Caminos de Santiago (España, Portugal, Francia, Alemania y República Checa) se conserva íntegro como una capa cultural adicional dentro de ST3LLA, lista para superponerse sobre la cartografía satelital o descargarse en formato GPX.",
-        cam_sec_btn: "Abrir Visor del Camino de Santiago →",
-        footer_right: "Estación Base Fuentecén (Burgos) · Copernicus Earth Observation & Sub-Pixel AI"
-      },
+    // Hero Split-Curtain Drag & Touch Logic
+    (function() {
+      const stage = document.getElementById('hero-curtain');
+      const leftImg = document.getElementById('hero-img-left');
+      const rightImg = document.getElementById('hero-img-right');
+      const divider = document.getElementById('hero-divider');
+      const lblL = document.getElementById('hero-lbl-left');
+      const lblR = document.getElementById('hero-lbl-right');
+      let dragging = false;
+
+      function setSplit(clientX) {
+        const r = stage.getBoundingClientRect();
+        if (r.width <= 0) return;
+        const pct = Math.max(3, Math.min(97, ((clientX - r.left) / r.width) * 100));
+        divider.style.left = pct + '%';
+        leftImg.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+      }
+
+      stage.addEventListener('mousedown', (e) => { dragging = true; setSplit(e.clientX); });
+      window.addEventListener('mousemove', (e) => { if (dragging) setSplit(e.clientX); });
+      window.addEventListener('mouseup', () => { dragging = false; });
+      stage.addEventListener('touchstart', (e) => { dragging = true; setSplit(e.touches[0].clientX); }, { passive: true });
+      window.addEventListener('touchmove', (e) => { if (dragging) setSplit(e.touches[0].clientX); }, { passive: true });
+      window.addEventListener('touchend', () => { dragging = false; });
+
+      document.querySelectorAll('#hero-presets .preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#hero-presets .preset-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          leftImg.src = btn.dataset.left;
+          rightImg.src = btn.dataset.right;
+          lblL.textContent = btn.dataset.llbl;
+          lblR.textContent = btn.dataset.rlbl;
+        });
+      });
+    })();
+
+    // Bilingual ES / EN Toggle
+    const I18N_LANDING = {
       en: {
-        nav_sub: "Copernicus · Sub-Pixel AI · Fuentecén",
-        menu_why: "1. The Algorithm (3 Steps)",
-        menu_const: "2. Sentinel Triad",
-        menu_cases: "3. The 3 Use Cases",
-        menu_eco: "Triad & Sebastianus",
-        menu_camino: "Annex: Camino",
-        btn_launch_nav: "Launch Web App",
-        hero_suite_pill: "jreyes13.net Umbrella (Rule of 3): <strong class='text-[#BA9857]'>TRISAT</strong> · <strong class='text-[#B9995D]'>ST3LLA</strong> · <strong class='text-[#B08D4B]'>WINE³ai</strong> — Orchestrated by <strong class='text-purple-300'>SebastIAn / Sebastianus</strong>",
-        hero_tech_badge: "Fuentecén Base Station (41.628°N, -3.869°W) · Copernicus Temporal Super-Resolution + AI",
-        hero_tagline: "Earth Observation Intelligence: How we teach Copernicus Sentinel satellites to see with sub-metric effective resolution every 5 days by correlating them with real high-resolution imagery.",
-        hero_pitch: "While Google Maps or aerial orthophotos provide extraordinary spatial detail, they are only updated every few years. Conversely, <strong>Sentinel-2</strong> images Fuentecén and the entire Earth <strong>every 5 days across 12 spectral bands</strong> (at 10 m pixels). <strong>ST3LLA</strong> bridges both worlds: it aligns them on an <em>Anchor Day (t₀)</em> and learns to unmix every satellite pixel to track vineyards, highway construction, and forests in near real-time.",
-        cta_main_app: "🚀 Launch Copernicus Web Laboratory (Interactive App)",
-        cta_how_works: "How the Algorithm Works (3 Levels) ↓",
-        cta_3_cases: "Explore the 3 Use Cases ↓",
-        sec1_eyebrow: "A Dedicated Chapter in the Suite · The Scientific Core",
-        sec1_title: "Why ST3LLA? Temporal Sub-Pixel Correlation in 3 Steps",
-        sec1_sub: "How we use Artificial Intelligence to \"enhance\" the effective resolution of successive Copernicus images starting from a real high-resolution anchor image over Fuentecén.",
-        step1_badge: "LEVEL 01 · ANCHOR DAY (t₀)",
-        step1_title: "1. Lock the High-Resolution Ground Truth",
-        step1_desc: "We pinpoint the exact date when a real high-resolution image (0.25 m/px PNOA aerial orthophoto, Google Maps, Maxar, or Planet) was captured over our Base Station in <strong>Fuentecén</strong>. In that image we resolve individual vine rows, limestone paths, and asphalt widths—and we immediately fetch the <strong>Copernicus Sentinel-2</strong> pass captured on that exact same day.",
-        step1_foot: "1 Sentinel-2 pixel (10×10 m) = 1,600 real sub-pixels (0.25 m)",
-        step2_badge: "LEVEL 02 · AI CORRELATION",
-        step2_title: "2. Train the Sub-Pixel Spectral Unmixing Model",
-        step2_desc: "Although a Sentinel-2 pixel spans 10 meters, it records <strong>12 spectral bands invisible to the human eye</strong> (Red-Edge B05–B07 for chlorophyll, NIR B08 for cell structure, and SWIR B11–B12 for berry moisture and asphalt). Our algorithm correlates the 1,600 real sub-pixels against Sentinel-2's multispectral vector on that day, learning the exact spectral signature of vine canopy, calcareous soil, and roadwork.",
-        step2_foot: "Ridge Unmixing Operator: R² = 0.892 · 10 Bands + 6 Physical Indices",
-        step3_badge: "LEVEL 03 · EVOLUTION (t₁…tₙ)",
-        step3_title: "3. Temporal Super-Resolution on Future Passes",
-        step3_desc: "Once the Anchor Day correlation matrix is trained, <strong>we no longer need to wait years for Google Maps to update</strong>. With every free Sentinel-2 overpass every 5 days, we apply the learned operator to \"enhance\" and unmix sub-pixel changes—tracking grape ripening in Fuentecén, kilometer-by-kilometer paving along the A-11 highway, or tropical forest loss.",
-        step3_foot: "Continuous 5-day updates · Zero aerial flight cost",
-        curtain_lbl_l: "◀ Real High-Resolution Image (Fuentecén 0.25m)",
-        curtain_lbl_r: "Sub-Pixel Correlated Sentinel-2 (10m) ▶",
-        demo_badge: "LIVE DEMONSTRATION · FUENTECÉN BASE STATION",
-        demo_title: "Try It Live: Slide Between Real Orthoimagery and Correlated Sentinel-2",
-        demo_text: "On the left is the real 0.25 m high-resolution orthophoto over <strong>Fuentecén (Burgos)</strong>. On the right is how ST3LLA's algorithm translates 10-meter <strong>Sentinel-2A (S2A_30TVM_20240909_0_L2A)</strong> pixels—separating active vineyard canopy in <strong>emerald green</strong>, Ribera del Duero calcareous soil in <strong>gold/ochre</strong>, and cellars, buildings, and roads in <strong>crimson</strong>.",
-        demo_btn: "Open Full Calibrated Pixel Inspector in the Web App →",
-        sec2_eyebrow: "Copernicus Didactic Guide · 3 Observation Dimensions",
-        sec2_title: "The Sentinel Satellite Triad in ST3LLA",
-        sec2_sub: "Clearly explaining with real Fuentecén examples what each European space mission measures and the differences between their product levels.",
-        s2_card_title: "1. Optical Spectrum, Red-Edge & SWIR (13 Bands)",
-        s2_card_desc: "The ideal candidate for sub-pixel correlation with high-resolution imagery, spanning visible to Short-Wave Infrared (SWIR).",
-        s2_b1: "● <strong>Product L1C vs L2A:</strong> L1C is Top-Of-Atmosphere (TOA) reflectance; <strong>ST3LLA uses L2A (BOA)</strong> atmospherically corrected + <code>SCL</code> cloud/shadow mask.",
-        s2_b2: "● <strong>Red-Edge Bands (B05, B06, B07):</strong> Quantify vine chlorophyll and phenolic grape ripening in Fuentecén without saturating.",
-        s2_b3: "● <strong>SWIR Bands (B11, B12):</strong> Measure grape berry hydric stress and separate bare earthworks from black asphalt along the A-11.",
-        s2_btn: "Inspect All 8 Sentinel-2 Layers over Fuentecén →",
-        s1_card_title: "2. All-Weather Synthetic Aperture Radar",
-        s1_card_desc: "Emits active C-band microwave pulses in dual polarization (VV & VH), penetrating winter clouds in Burgos or persistent tropical clouds.",
-        s1_b1: "● <strong>GRD Product (Ground Range Detected):</strong> Backscatter amplitude (σ⁰). Detects physical roughness of metal vineyard trellises and A-11 earthwork grading.",
-        s1_b2: "● <strong>SLC Product (Single Look Complex):</strong> Preserves wave phase for <strong>InSAR</strong> interferometry (millimeter-scale viaduct & slope subsidence).",
-        s1_b3: "● <strong>Forest Alerts:</strong> Detects canopy clearing in Brazil and Vietnam even under 100% cloud cover.",
-        s1_btn: "Explore Radar GRD vs SLC in the App →",
-        s3_card_title: "3. Land Thermodynamics & Atmospheric Chemistry",
-        s3_card_desc: "Daily macro-climatic context (< 24 h revisit) enveloping both the Duero valley and tropical forest basins.",
-        s3_b1: "● <strong>Sentinel-3 SLSTR (SL_2_LST):</strong> Land Surface Temperature (late spring frost alerts in Fuentecén and growing degree-days).",
-        s3_b2: "● <strong>Sentinel-3 OLCI (OTCI):</strong> Regional terrestrial chlorophyll index across the Duero river basin.",
-        s3_b3: "● <strong>Sentinel-5P TROPOMI (NO₂, CO, Aerosols):</strong> Heavy-traffic emissions along the N-122/A-11 corridor and biomass burning plumes.",
-        s3_btn: "Open Full Sentinel Encyclopedia →",
-        sec3_eyebrow: "Real-World Applications · From Fuentecén to Planetary Scale",
-        sec3_title: "The 3 Core Use Cases of Sub-Pixel Correlation",
-        sec3_sub: "One unified mathematical engine applied across three scales: precision viticulture in our homeland, highway infrastructure evolution along the Duero, and comparative global deforestation.",
-        uc1_card_title: "🍇 Fuentecén & D.O. Ribera del Duero Vineyards",
-        uc1_card_desc: "In Fuentecén's traditional bush-vine and trellised vineyards, bright calcareous soil between rows distorts standard NDVI. By correlating 0.25 m orthoimagery with Sentinel-2, we isolate pure vine foliage to track across multiple vintages:",
-        uc1_li1: "● <strong>Grape Yield (kg/ha):</strong> Integrated <code>MSAVI2</code> vigor from budbreak to veraison (4,685 kg/ha 8-yr mean).",
-        uc1_li2: "● <strong>Ripening Degree (°Baumé / °Brix):</strong> Driven by controlled September berry water deficit in SWIR (<code>NDWI</code>).",
-        uc1_li3: "● <strong>Phenolic Maturity (IPT):</strong> Late-season Red-Edge chlorophyll retention (<code>NDRE</code>, B05 & B8A) linked directly to <strong>WINE³ai</strong>.",
-        uc1_btn: "Open Use Case 1: Vineyards & Ripening in App →",
-        uc2_card_title: "🛣️ Duero Highway (A-11) Construction Evolution",
-        uc2_card_desc: "Construction along the <strong>A-11</strong> highway progresses continuously while high-resolution aerial maps remain frozen for years. Using an anchor day calibration, ST3LLA audits every new Sentinel-2 pass to track construction phases:",
-        uc2_li1: "● <strong>Phase 1 — Clearing & Grading:</strong> Abrupt <code>NDVI</code> drop paired with a surge in the Bare Soil Index (<code>BSI = +0.27</code>).",
-        uc2_li2: "● <strong>Phase 2 — Granular Sub-base & Viaducts:</strong> High mineral reflectance in Red (B04) and SWIR1 (B11) bands.",
-        uc2_li3: "● <strong>Phase 3 — Bituminous Asphalt Paving:</strong> Stabilization in the Built-up Index <code>NDBI</code> (tracking progression from 16.4 km to 42.8 km).",
-        uc2_btn: "Open Use Case 2: A-11 Highway Evolution in App →",
-        uc3_card_title: "🌳 Deforestation Impact: Continental Giants vs. Compact Nations",
-        uc3_card_desc: "Evaluating true deforestation impact by comparing a continental giant against two smaller nations facing severe relative pressure or historical clearing:",
-        uc3_li1: "● <strong>🇧🇷 Brazil (Rondônia/Pará):</strong> Massive absolute hectare loss in <em>fishbone</em> road patterns, yet 91.5% of its remaining forest is still intact primary rainforest.",
-        uc3_li2: "● <strong>🇭🇳 Honduras (Mosquitia/Olancho):</strong> Relative annual loss rate <strong>4x worse than Brazil (1.21%/yr)</strong> with critical edge fragmentation (Edge-to-Core 0.74).",
-        uc3_li3: "● <strong>🇻🇳 Vietnam (Đắk Lắk — The \"NDVI Illusion\"):</strong> Although total tree cover rose to 46.8%, HR texture + Red-Edge correlation reveals <strong>only 8.4% is intact primary forest</strong> (the rest are coffee, rubber, and acacia plantations).",
-        uc3_btn: "Open Use Case 3: Comparative Deforestation in App →",
-        sec4_eyebrow: "3×3 Symmetry · Divide and Conquer",
-        sec4_title: "The Triadic Architecture & The Overlord Entity: Sebastianus",
-        sec4_sub: "Everything under the <strong>jreyes13.net</strong> umbrella is engineered in multiples of 3: three flagship projects, three levels of depth within each, and a higher AI entity governing and uniting them all.",
-        seb_badge: "SUPREME GOVERNING ENTITY · THE OVERLORD AI",
-        seb_desc: "The three manifestations of the governing AI across the ecosystem (powered locally by your <strong>LM Studio</strong> server with zero cloud token dependency): from orbital integrity in <strong>TRISAT</strong> to Copernicus pixel unmixing in <strong>ST3LLA</strong> and molecular/academic sommelier intelligence in <strong>WINE³ai</strong>.",
-        tri_l1: "<strong>Level 1:</strong> Triadic Architecture Landing Page",
-        tri_l2: "<strong>Level 2:</strong> Web Terminal & Native Apps (iOS/Android/SDR)",
-        tri_l3: "<strong>Level 3:</strong> 3 Bands (E1/E5/E6) · 3 Services (OSNMA, HAS, EWSS) · 3 Modes",
-        ste_l1: "<strong>Level 1:</strong> Conceptual Landing Page & 3×3 Symmetry",
-        ste_l2: "<strong>Level 2:</strong> Copernicus Web Lab & Sub-Pixel HR↔S2 Correlator",
-        ste_l3: "<strong>Level 3:</strong> 3 Use Cases (1. Fuentecén Vineyards · 2. A-11 Highway · 3. Deforestation) + Camino Annex",
-        win_l1: "<strong>Level 1:</strong> Enological Landing Page (WSET 3 · CMS · ASI)",
-        win_l2: "<strong>Level 2:</strong> 3 Pillars (GIS Maps · Grapes & Aromas · WINEp3dIA)",
-        win_l3: "<strong>Level 3 (inside WINEp3dIA):</strong> 3 Tools (Flashcards · Quizzes · Tasting Sheets)",
-        rm_eyebrow: "Open Strategic Roadmap · 2026–2027",
-        rm_sec_title: "ST3LLA Roadmap: Completed Milestones & Remaining Work",
-        rm_sec_sub: "Structured into 3 evolutionary blocks so project progress and upcoming tasks remain crystal clear.",
-        rm_b1_tag: "✅ BLOCK 1 · 100% COMPLETED",
-        rm_b1_title: "Fuentecén Base Station & Sub-Pixel Engine v1",
-        rm_b1_1: "✅ Complete ST3LLA redefinition with Triadic Landing Page + bilingual interactive Web App (ES/EN).",
-        rm_b1_2: "✅ Real Sentinel-2 L2A 11-band cube ingestion (MGRS 30TVM) and 0.25 m PNOA orthophotos over Fuentecén and A-11.",
-        rm_b1_3: "✅ Ridge Spectral Unmixing Algorithm (1 S2 pixel = 1,600 HR sub-pixels) and local <strong>LM Studio</strong> bridge.",
-        rm_b2_tag: "🔄 BLOCK 2 · IN PROGRESS (REMAINING IN THE 3 USE CASES)",
-        rm_b2_title: "SIGPAC Cadastral Intersection, Winery Ground-Truth & Full A-11",
-        rm_b2_1: "⏳ <strong>Vineyards (Remaining 1):</strong> Vector intersection with official SIGPAC vineyard parcels across Roa, La Horra, Pedrosa, Gumiel & Peñafiel, calibrating °Baumé against real harvest weigh-ins in <strong>WINE³ai</strong>.",
-        rm_b2_2: "⏳ <strong>A-11 Highway (Remaining 2):</strong> Extend correlation windows across the full Soria – Aranda – Valladolid – Zamora corridor with automated 5-day paving alerts.",
-        rm_b2_3: "⏳ <strong>Deforestation (Remaining 3):</strong> Integrate Sentinel-1 GRD radar backscatter to penetrate persistent cloud cover in Amazonia and SE Asia.",
-        rm_b3_tag: "🚀 BLOCK 3 · SEBASTIANUS CONVERGENCE",
-        rm_b3_title: "Millimeter InSAR, Thermal Frost Alerts & Automation",
-        rm_b3_1: "⏳ <strong>InSAR Interferometry (Sentinel-1 SLC):</strong> Millimeter-scale settlement tracking on A-11 viaducts and embankments.",
-        rm_b3_2: "⏳ <strong>Daily Thermography (Sentinel-3 LST):</strong> Late spring frost early-warning system for Fuentecén vineyards.",
-        rm_b3_3: "⏳ <strong>Full Orchestration via Sebastianus:</strong> Automated 5-day cron pipeline publishing vintage and infrastructure bulletins into <strong>WINEp3dIA</strong> and <strong>TRISAT</strong>.",
-        cam_badge: "ADDITIONAL HERITAGE LAYER · LEGACY MODULE",
-        cam_sec_title: "Cartographic Annex: European Camino de Santiago Network (24,493 km · 223 GPX Tracks)",
-        cam_sec_desc: "The original cartographic work covering the Camino de Santiago routes across Spain, Portugal, France, Germany, and the Czech Republic is preserved as an additional cultural layer inside ST3LLA—ready to overlay on satellite imagery or download as GPX.",
-        cam_sec_btn: "Open Camino de Santiago Viewer →",
-        footer_right: "Fuentecén Base Station (Burgos) · Copernicus Earth Observation & Sub-Pixel AI"
+        nav_sub: "Copernicus Sentinel-2 · AI True-Color Super-Resolution",
+        nav_1: "1. Fuentecén & AI Limit",
+        nav_2: "2. A-11 & Madring F1",
+        nav_3: "3. Official Harvests",
+        nav_4: "Annex: Coffee",
+        btn_open_studio: "Open Curtain Studio",
+        hero_badge: "Deep Learning on Apple Silicon GPU (PyTorch MPS) · Copernicus Sentinel-2 True-Color",
+        hero_title: "Pushing AI to its Physical Limit: From 10-Meter Sentinel-2 Satellite Pixels to Super-Resolved True-Color Photography.",
+        hero_desc: "Using <strong>Fuentecén (Ribera del Duero)</strong> as our calibration site, ST3LLA trains deep neural networks (<code>RRDB-SRNet8x</code>) and change-gated correlation algorithms to transform blurry 10m Copernicus True-Color captures (every 5 days) into crisp high-definition imagery—tracking fast-changing works lacking Google Maps updates (<strong>A-11 Highway</strong> & <strong>Madring F1 Circuit</strong>) and <strong>official grape harvests (2017–2026)</strong>.",
+        cta_studio: "Enter Full Split-Curtain Studio + 3× Pixel Loupe + Interactive Map →",
+        s1_tag: "Core Benchmark · Burgos Calibration Laboratory",
+        s1_title: "1. Fuentecén: Correlating Real High-Res Imagery with Sentinel-2 (and Finding AI's Wall)",
+        s1_desc: "In a native Sentinel-2 True-Color image each pixel spans <strong>10×10 meters</strong>: an entire house in Fuentecén is a single blurry square and vineyard rows vanish. We trained 3 progressive GPU stages to measure where AI excels and where physics sets the boundary:",
+        l1_t: "Blind RRDB-SRNet8x (Zero Reference Image)",
+        l1_d: "Trained on thousands of real <code>Sentinel-2 ↔ PNOA</code> patches from neighboring towns <strong>without ever seeing Fuentecén</strong>. Takes the 4 native 10m bands (R, G, B + NIR) and upscales 8× (64 sub-pixels per original pixel).",
+        l2_t: "8-Pass Sub-Pixel Multi-Temporal Fusion",
+        l2_d: "Because Fuentecén's town layout is stable while Sentinel-2 exhibits sub-pixel orbital jitter (±0.3 px) every 5 days, we align <strong>8 cloud-free orbits</strong> via FFT phase correlation before neural enhancement.",
+        l3_t: "Change-Gated Reference Super-Resolution",
+        l3_d: "Transfers sub-metric structural detail from a known Anchor Day ($t_0$) onto new Sentinel-2 passes (e.g., <strong>May 2025 Spring</strong> or <strong>Sept 2026</strong>), automatically disabling the reference wherever spectral change is detected.",
+        s2_tag: "Second Use Case · Where Google Maps Lacks History",
+        s2_title: "2. Fast-Moving Civil Works: Duero Highway (A-11) & Madring F1 Circuit",
+        s2_desc: "Aerial orthophotos and Google Maps update only every few years. With Sentinel-2 passing every 5 days, our True-Color Super-Resolution tracks rapid infrastructure construction:",
+        mad_t: "🏎️ «Madring» Formula 1 Circuit (2025–2026)",
+        mad_d: "Built in 16 months (April 25, 2025 kick-off to the Sept 11–13, 2026 Spanish GP). Our Change-Gate preserves sharp IFEMA pavilions while <code>RRDB-SRNet8x</code> reconstructs the brand-new 12m F1 asphalt track and the banked <strong>La Monumental</strong> curve (550m, 24% banking).",
+        mad_btn: "Open 4-Stage Madring Split-Curtain →",
+        a11_t: "🛣️ Duero Highway (A-11) Construction",
+        a11_d: "Continuous True-Color Super-Resolution tracking (2017 → 2019 → 2023 → 2026) capturing agricultural plots giving way to bright calcareous earthworks (43.3% altered area in 2019), N-122 roundabouts, and dual carriageway paving.",
+        a11_btn: "Open A-11 Temporal Split-Curtain →",
+        s3_tag: "Third Use Case · Official Consejo Regulador Harvests (2017–2026)",
+        s3_title: "3. Can Copernicus Predict Official Grape Harvest Kilos Year by Year?",
+        s3_desc: "We correlated all <strong>10 official D.O. Ribera del Duero harvests (2017–2026)</strong>—from the <strong>55.26M kg</strong> frost low in 2017 to the <strong>129.56M kg</strong> record in 2025 and <strong>124.10M kg</strong> in 2026—against 3 annual Sentinel-2 phenological windows (May post-frost, July fruit-set, Sept pre-harvest).",
+        s3_paradox: "<strong>Key Finding (Leaf vs. Cluster Paradox):</strong> Satellite vigor nails both the 2017 collapse and 2025 record, whereas in 2024 (95.5M kg after spring frost) vines regrew vigorous sterile foliage in summer—showing why multi-season phenology is essential.",
+        s3_btn: "Explore 2017–2026 Harvest Correlation & SIGPAC Parcels →",
+        cof_title: "☕ Deforestation & Coffee Farming: Brazil, Vietnam & Honduras",
+        cof_desc: "Comparing mechanized full-sun coffee estates in <strong>Brazil (#1)</strong> and intensive Robusta monoculture in <strong>Đắk Lắk, Vietnam (#2)</strong> against <strong>mountain shade-grown Arabica in Honduras (#5)</strong> using True-Color Super-Resolution + Sentinel-1 Radar.",
+        rm_title: "ST3LLA Engineering Roadmap"
       }
     };
+    const ORIG_ES = {};
+    document.querySelectorAll('[data-i18n]').forEach(el => { ORIG_ES[el.getAttribute('data-i18n')] = el.innerHTML; });
 
-    let currentLang = localStorage.getItem('st3lla_lang') || 'es';
-
-    function setLandingLang(lang) {
-      currentLang = lang;
+    function applyLang(lang) {
       localStorage.setItem('st3lla_lang', lang);
-      document.documentElement.lang = lang;
-      const btnEs = document.getElementById('btn-lang-es');
-      const btnEn = document.getElementById('btn-lang-en');
-      if (lang === 'es') {
-        btnEs.className = 'px-2 py-1 rounded bg-[#B9995D] text-slate-950 font-bold';
-        btnEn.className = 'px-2 py-1 text-slate-400 hover:text-white transition-colors';
-      } else {
-        btnEn.className = 'px-2 py-1 rounded bg-[#B9995D] text-slate-950 font-bold';
-        btnEs.className = 'px-2 py-1 text-slate-400 hover:text-white transition-colors';
-      }
+      document.getElementById('btn-lang-es').className = lang === 'es' ? 'px-2 py-1 rounded bg-[#B9995D] text-slate-950 font-bold' : 'px-2 py-1 text-slate-400 hover:text-white transition';
+      document.getElementById('btn-lang-en').className = lang === 'en' ? 'px-2 py-1 rounded bg-[#B9995D] text-slate-950 font-bold' : 'px-2 py-1 text-slate-400 hover:text-white transition';
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const k = el.getAttribute('data-i18n');
-        if (LANDING_I18N[lang][k]) {
-          el.innerHTML = LANDING_I18N[lang][k];
-        }
+        el.innerHTML = lang === 'en' ? (I18N_LANDING.en[k] || ORIG_ES[k]) : ORIG_ES[k];
       });
     }
+    document.getElementById('btn-lang-es').addEventListener('click', () => applyLang('es'));
+    document.getElementById('btn-lang-en').addEventListener('click', () => applyLang('en'));
+    if (localStorage.getItem('st3lla_lang') === 'en') applyLang('en');
 
-    document.getElementById('btn-lang-es').addEventListener('click', () => setLandingLang('es'));
-    document.getElementById('btn-lang-en').addEventListener('click', () => setLandingLang('en'));
-    setLandingLang(currentLang);
-
-    // Interactive Split Curtain on Landing Page
-    (function() {
-      const box = document.getElementById('landing-curtain');
-      const leftImg = document.getElementById('landing-curtain-left');
-      const bar = document.getElementById('landing-curtain-bar');
-      if (!box || !leftImg || !bar) return;
-      let dragging = false;
-      const move = (clientX) => {
-        const r = box.getBoundingClientRect();
-        if (r.width <= 0) return;
-        const pct = Math.max(5, Math.min(95, ((clientX - r.left) / r.width) * 100));
-        bar.style.left = pct + '%';
-        leftImg.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
-      };
-      box.addEventListener('mousedown', (e) => { dragging = true; move(e.clientX); });
-      window.addEventListener('mousemove', (e) => { if (dragging) move(e.clientX); });
-      window.addEventListener('mouseup', () => { dragging = false; });
-      box.addEventListener('touchstart', (e) => { dragging = true; move(e.touches[0].clientX); }, { passive: true });
-      window.addEventListener('touchmove', (e) => { if (dragging) move(e.touches[0].clientX); }, { passive: true });
-      window.addEventListener('touchend', () => { dragging = false; });
-    })();
-
-    // Theme Switcher
-    (function() {
-      const themeBtn = document.getElementById('btn-theme-toggle');
-      const updateIcon = (isDark) => { themeBtn.textContent = isDark ? '🌙' : '☀️'; };
-      updateIcon(!document.documentElement.hasAttribute('data-theme'));
-      themeBtn.addEventListener('click', () => {
-        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-        if (isLight) {
-          document.documentElement.removeAttribute('data-theme');
-          document.documentElement.classList.add('dark');
-          localStorage.setItem('theme', 'dark');
-          localStorage.setItem('jreyes13_theme', 'dark');
-          localStorage.setItem('wine3ai_theme', 'dark');
-          updateIcon(true);
-        } else {
-          document.documentElement.setAttribute('data-theme', 'light');
-          document.documentElement.classList.remove('dark');
-          localStorage.setItem('theme', 'light');
-          localStorage.setItem('jreyes13_theme', 'light');
-          localStorage.setItem('wine3ai_theme', 'light');
-          updateIcon(false);
-        }
-      });
-    })();
+    // Theme toggle
+    document.getElementById('btn-theme-toggle').addEventListener('click', function() {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      if (isLight) {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('theme', 'dark');
+        this.textContent = '🌙';
+      } else {
+        document.documentElement.setAttribute('data-theme', 'light');
+        localStorage.setItem('theme', 'light');
+        this.textContent = '☀️';
+      }
+    });
   </script>
 </body>
 </html>

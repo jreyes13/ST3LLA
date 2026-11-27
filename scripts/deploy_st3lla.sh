@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# ST3LLA 2.0 — One-Click Sync & Production Deployer (st3lla.jreyes13.net)
 cd "$(dirname "$0")/.."
 
-echo "🚀 Syncing ST3LLA 2.0 to IONOS VPS (st3lla.jreyes13.net)..."
-rsync -avz --exclude="raw_arrays" -e "ssh -i ~/.ssh/id_ionos_vps" \
+echo "🚀 Syncing independent ST3LLA Super-Resolution platform to st3lla.jreyes13.net..."
+rsync -avz --exclude="raw_arrays" --exclude="*.pth" -e "ssh -i ~/.ssh/id_ionos_vps" \
   index.html app.html README.md assets data \
   root@212.227.90.9:/var/www/vhosts/jreyes13.net/st3lla/
 

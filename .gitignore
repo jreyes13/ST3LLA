@@ -10,3 +10,4 @@ __pycache__/
 *.tif
 *.tiff
 data/copernicus/raw_arrays/
+*.pth
