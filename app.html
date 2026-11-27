@@ -2461,13 +2461,25 @@
       const lbl = document.getElementById('lms-label');
       const sel = document.getElementById('lms-model-select');
       try {
+        let preferredLoaded = null;
+        try {
+          const r0 = await fetch('http://localhost:1234/api/v0/models', { method: 'GET' });
+          if (r0.ok) {
+            const d0 = await r0.json();
+            const loaded = (d0.data || []).find(m => m.state === 'loaded' && !m.id.toLowerCase().includes('embed'));
+            if (loaded) preferredLoaded = loaded.id;
+          }
+        } catch (_) {}
         const resp = await fetch(`${LMS_BASE}/models`, { method: 'GET' });
         if (!resp.ok) throw new Error('HTTP ' + resp.status);
         const data = await resp.json();
         lmsModels = (data.data || []).map(m => m.id).filter(id => !id.toLowerCase().includes('embed'));
+        if (preferredLoaded && lmsModels.includes(preferredLoaded)) {
+          lmsModels = [preferredLoaded, ...lmsModels.filter(x => x !== preferredLoaded)];
+        }
         lmsOnline = true;
         dot.classList.add('online');
-        lbl.textContent = `LM Studio: Online (${lmsModels[0] || 'Ready'})`;
+        lbl.textContent = `LM Studio: Online (${lmsModels[0] || 'google/gemma-4-e4b'})`;
         sel.innerHTML = lmsModels.map(id => `<option value="${id}">${id}</option>`).join('');
       } catch (err) {
         lmsOnline = false;
@@ -2486,7 +2498,7 @@
         return;
       }
 
-      const modelId = document.getElementById('lms-model-select').value || lmsModels[0] || 'qwen/qwen3.5-9b';
+      const modelId = document.getElementById('lms-model-select').value || lmsModels[0] || 'google/gemma-4-e4b';
       box.textContent = currentLang === 'es'
         ? `⏳ Consultando a ${modelId} en LM Studio local (coexistiendo con WINEp3dia)...`
         : `⏳ Querying ${modelId} on local LM Studio (coexisting with WINEp3dia)...`;

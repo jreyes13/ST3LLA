@@ -23,9 +23,14 @@ LM_STUDIO_URL = "http://localhost:1234/v1"
 
 def get_active_model():
     try:
+        r0 = requests.get("http://localhost:1234/api/v0/models", timeout=3)
+        if r0.status_code == 200:
+            loaded = [m["id"] for m in r0.json().get("data", []) if m.get("state") == "loaded" and "embed" not in m["id"].lower()]
+            if loaded:
+                return loaded[0]
         r = requests.get(f"{LM_STUDIO_URL}/models", timeout=3)
         models = [m["id"] for m in r.json().get("data", []) if "embed" not in m["id"].lower()]
-        return models[0] if models else "qwen/qwen3.5-9b"
+        return "google/gemma-4-e4b" if "google/gemma-4-e4b" in models else (models[0] if models else "google/gemma-4-e4b")
     except Exception:
         return None
 
