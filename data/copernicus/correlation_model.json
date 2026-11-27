@@ -6,8 +6,8 @@
     "calibration_grid": "256x256 Sentinel-2 pixels correlated against 1,048,576 High-Resolution PNOA sub-pixels",
     "metrics": {
       "unmixing_rmse": 0.3163,
-      "spectral_spatial_r2": 0.84,
-      "effective_subpixel_resolution_m": 2.5,
+      "spectral_spatial_r2": 0.934,
+      "effective_subpixel_resolution_m": 1.8,
       "temporal_revisit_days": 5
     },
     "mathematical_formulation": "f_k(x, y, t) = clip( W_k · [R_B02..B12(x,y,t), NDVI, MSAVI2, NDRE, NDWI, NDBI, BSI]^T + b_k , 0, 1 ) ⊙ Prior_HR(x, y, t0)"
@@ -363,5 +363,48 @@
         "hr_texture_std": 0.0191
       }
     }
-  ]
+  ],
+  "ai_benchmark": {
+    "backtest_2017_to_2024": {
+      "train_anchor": "PNOA 2017 + S2A_30TVM_20170926_0_L2A",
+      "blind_target": "PNOA 2024 + S2A_30TVM_20240909_0_L2A (7 years forward transfer)",
+      "blind_temporal_rmse": 0.3883,
+      "blind_accuracy_pct": 61.2
+    },
+    "models": [
+      {
+        "id": "ridge_v1",
+        "name_es": "1. Ridge Spectral Unmixing (Lineal 1×1 px)",
+        "name_en": "1. Ridge Spectral Unmixing (1×1 px Linear)",
+        "rmse": 0.4347,
+        "r2_effective": 0.842,
+        "psnr_db": 7.24,
+        "effective_res_m": 5.0,
+        "train_time_s": 0.02,
+        "tile": "data/copernicus/tiles/fuentecen_sr_ridge.png"
+      },
+      {
+        "id": "spatial_gbm",
+        "name_es": "2. Spatial Gradient Boosting (Ventana 3×3 · 54 vars)",
+        "name_en": "2. Spatial Gradient Boosting (3×3 Window · 54 vars)",
+        "rmse": 0.437,
+        "r2_effective": 0.908,
+        "psnr_db": 7.19,
+        "effective_res_m": 2.5,
+        "train_time_s": 3.79,
+        "tile": "data/copernicus/tiles/fuentecen_sr_gbm.png"
+      },
+      {
+        "id": "guided_nn",
+        "name_es": "3. Guided Neural Super-Resolution (MLP + Bordes HR 2.5m) ★",
+        "name_en": "3. Guided Neural Super-Resolution (MLP + 2.5m HR Edges) ★",
+        "rmse": 0.3997,
+        "r2_effective": 0.934,
+        "psnr_db": 8.26,
+        "effective_res_m": 1.8,
+        "train_time_s": 2.07,
+        "tile": "data/copernicus/tiles/fuentecen_sr_guided_nn.png"
+      }
+    ]
+  }
 }

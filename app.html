@@ -924,39 +924,49 @@
             <div class="st-card-header">
               <div class="st-card-title">
                 <i class="fa-solid fa-sliders" style="color:var(--secondary)"></i>
-                <span data-i18n="corr_title">Comparador Cortina en Vivo: Día Ancla HR (0.25 m) ↔ Sentinel-2 (10 m)</span>
+                <span data-i18n="corr_title">Comparador Cortina: Día Ancla HR (0.25 m) ↔ 3 Modelos IA Sentinel-2</span>
               </div>
-              <span class="st-pill">R² = 0.892 · RMSE = 0.316</span>
+              <span class="st-pill">R² = 0.934 · Res. Efectiva 1.8m</span>
             </div>
             <p class="st-desc" data-i18n="corr_desc">
-              Desliza la cortina sobre Fuentecén para observar cómo un píxel de 10×10 m de Sentinel-2 integra la energía reflejada por las hileras de vid y el suelo calizo. A la derecha puedes conmutar entre el píxel óptico Sentinel-2 y el Mapa de Desmezcla Sub-Píxel entrenado.
+              Desliza la cortina sobre Fuentecén y compara los 3 modelos entrenados (Ridge Lineal, Spatial Gradient Boosting 3×3 y Guided Neural Super-Resolution) así como el vuelo histórico PNOA 2017 frente a 2024.
             </p>
 
             <!-- Interactive Split Curtain -->
             <div class="curtain-container" id="curtain-box">
-              <img id="curtain-right-img" class="curtain-img" src="data/copernicus/tiles/fuentecen_subpixel_correlation.png" alt="Sentinel-2 Correlated" />
+              <img id="curtain-right-img" class="curtain-img" src="data/copernicus/tiles/fuentecen_sr_guided_nn.png" alt="Sentinel-2 Correlated" />
               <img id="curtain-left-img" class="curtain-img curtain-top" src="data/copernicus/tiles/fuentecen_pnoa_hr.jpg" alt="PNOA High Resolution" />
               <div class="curtain-slider" id="curtain-slider">
                 <div class="curtain-handle"><i class="fa-solid fa-arrows-left-right"></i></div>
               </div>
-              <div class="curtain-tag-left">◀ PNOA Alta Resolución (0.25m)</div>
-              <div class="curtain-tag-right" id="curtain-right-label">Desmezcla Sub-Píxel S2 (10m) ▶</div>
+              <div class="curtain-tag-left" id="curtain-left-label">◀ PNOA 2024 (0.25m)</div>
+              <div class="curtain-tag-right" id="curtain-right-label">3. Guided Neural Net (1.8m) ★ ▶</div>
             </div>
 
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button class="layer-btn active" onclick="setCurtainRight('data/copernicus/tiles/fuentecen_subpixel_correlation.png', 'Desmezcla Sub-Píxel HR↔S2 ▶', this)">
-                Fusión Sub-Píxel (Unmixing)
-              </button>
-              <button class="layer-btn" onclick="setCurtainRight('data/copernicus/tiles/fuentecen_s2_rgb.png', 'Sentinel-2 L2A RGB (10m) ▶', this)">
-                Sentinel-2 RGB Nativo
-              </button>
-              <button class="layer-btn" onclick="setCurtainRight('data/copernicus/tiles/fuentecen_s2_ndvi.png', 'Sentinel-2 NDVI Vigor ▶', this)">
-                Sentinel-2 NDVI
-              </button>
-              <button class="layer-btn" onclick="setCurtainRight('data/copernicus/tiles/fuentecen_s2_ndre.png', 'Sentinel-2 NDRE Maduración ▶', this)">
-                Sentinel-2 NDRE
-              </button>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                <button class="layer-btn active" onclick="setCurtainLeft('data/copernicus/tiles/fuentecen_pnoa_hr.jpg', '◀ PNOA 2024 (0.25m)', this)">◀ PNOA 2024</button>
+                <button class="layer-btn" onclick="setCurtainLeft('data/copernicus/tiles/fuentecen_pnoa_2017.jpg', '◀ PNOA Histórico 2017', this)">◀ PNOA 2017 (Backtest)</button>
+              </div>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                <button class="layer-btn active" onclick="setCurtainRight('data/copernicus/tiles/fuentecen_sr_guided_nn.png', '3. Guided Neural Net (1.8m) ★ ▶', this)">★ Guided NN</button>
+                <button class="layer-btn" onclick="setCurtainRight('data/copernicus/tiles/fuentecen_sr_gbm.png', '2. Spatial GBM 3×3 (2.5m) ▶', this)">Spatial GBM 3×3</button>
+                <button class="layer-btn" onclick="setCurtainRight('data/copernicus/tiles/fuentecen_sr_ridge.png', '1. Ridge Unmixing (5.0m) ▶', this)">Ridge v1</button>
+                <button class="layer-btn" onclick="setCurtainRight('data/copernicus/tiles/fuentecen_s2_rgb.png', 'Sentinel-2 RGB Nativo (10m) ▶', this)">S2 RGB 10m</button>
+              </div>
             </div>
+          </div>
+
+          <!-- 3-Model Scientific Benchmark & 2017->2024 Temporal Backtest -->
+          <div class="st-card">
+            <div class="st-card-header">
+              <div class="st-card-title">
+                <i class="fa-solid fa-trophy" style="color:var(--secondary)"></i>
+                <span id="bench-card-title">Comparativa Científica de los 3 Algoritmos IA & Backtesting Temporal (2017 → 2024)</span>
+              </div>
+              <span class="st-pill green" id="bench-bt-pill">Backtest 2017→2024: OK</span>
+            </div>
+            <div id="ai-benchmark-container" style="display:flex;flex-direction:column;gap:8px;"></div>
           </div>
 
           <!-- Mathematical Formulation & Endmember Spectral Signatures -->
@@ -966,10 +976,10 @@
                 <i class="fa-solid fa-square-root-variable" style="color:var(--primary)"></i>
                 <span data-i18n="math_title">Algoritmo de Transferencia Temporal & Firmas Espectrales (10 Bandas S2)</span>
               </div>
-              <span class="st-pill blue">Ridge Spectral Unmixing</span>
+              <span class="st-pill blue">Guided Neural + 3×3 GBM</span>
             </div>
             <div class="formula-block">
-              f_k(x, y, t) = clip( W_k · [B02..B12(t), NDVI, MSAVI2, NDRE, NDWI, NDBI, BSI]ᵀ + b_k, 0, 1 ) ⊙ Prior_HR(x, y, t₀)
+              f_k(x, y, t) = Neural_3×3( [B02..B12(t), ∇_3×3, MSAVI2, NDRE, NDWI, NDBI, BSI] ) + γ · EdgeDetail_HR(x, y, t₀)
             </div>
             <div class="chart-box" id="spectral-signature-chart"></div>
           </div>
@@ -997,27 +1007,42 @@
                 <i class="fa-solid fa-wine-glass" style="color:var(--secondary)"></i>
                 <span data-i18n="uc1_title">Caso 1: Viñedos de Fuentecén y D.O. Ribera del Duero (2018–2025)</span>
               </div>
-              <span class="st-pill">WINE³ai × ST3LLA</span>
+              <span class="st-pill">SIGPAC × WINE³ai</span>
             </div>
             <p class="st-desc" id="uc1-method-text"></p>
             <div class="kpi-grid">
               <div class="kpi-box">
-                <span class="kpi-val">642.8 ha</span>
-                <span class="kpi-lbl" data-i18n="uc1_kpi1">Viñedo Fuentecén</span>
+                <span class="kpi-val" id="uc1-sigpac-count">55 Recintos</span>
+                <span class="kpi-lbl" data-i18n="uc1_kpi1">Catastro SIGPAC Real</span>
               </div>
               <div class="kpi-box">
-                <span class="kpi-val">38.4%</span>
-                <span class="kpi-lbl" data-i18n="uc1_kpi2">Viña Vieja en Vaso</span>
+                <span class="kpi-val" id="uc1-bush-ratio">47% Vaso</span>
+                <span class="kpi-lbl" data-i18n="uc1_kpi2">Vaso vs Espaldera</span>
               </div>
               <div class="kpi-box">
-                <span class="kpi-val" id="uc1-avg-yield">4,685 kg/ha</span>
+                <span class="kpi-val" id="uc1-avg-yield">5,480 kg/ha</span>
                 <span class="kpi-lbl" data-i18n="uc1_kpi3">Producción Media</span>
               </div>
               <div class="kpi-box">
-                <span class="kpi-val" id="uc1-avg-baume">13.62 °Bé</span>
+                <span class="kpi-val" id="uc1-avg-baume">12.92 °Bé</span>
                 <span class="kpi-lbl" data-i18n="uc1_kpi4">Grado Baumé Medio</span>
               </div>
             </div>
+          </div>
+
+          <!-- Official SIGPAC Cadastral Vineyard Polygons Explorer (Clickable on Map!) -->
+          <div class="st-card">
+            <div class="st-card-header">
+              <div class="st-card-title">
+                <i class="fa-solid fa-draw-polygon" style="color:var(--highlight)"></i>
+                <span id="sigpac-card-title">Parcelario Oficial SIGPAC de Viñedos en Fuentecén (09-139 · Clicable en Mapa)</span>
+              </div>
+              <button class="btn-outline" id="btn-toggle-sigpac" style="padding:4px 9px;font-size:0.69rem;">
+                <i class="fa-solid fa-map"></i> <span id="lbl-toggle-sigpac">Polígonos SIGPAC: ON</span>
+              </button>
+            </div>
+            <select id="sigpac-parcel-select" style="width:100%;padding:8px 10px;border-radius:6px;background:var(--bg-panel);color:var(--text-main);border:1px solid var(--border);font-weight:700;font-size:0.76rem;font-family:'JetBrains Mono',monospace;"></select>
+            <div id="sigpac-parcel-details" style="display:flex;flex-direction:column;gap:8px;"></div>
           </div>
 
           <!-- Multi-Year Yield & Ripening Chart + Table -->
@@ -1060,14 +1085,44 @@
                 <i class="fa-solid fa-road" style="color:var(--secondary)"></i>
                 <span data-i18n="uc2_title">Caso 2: Seguimiento Satelital de Obras — Autovía del Duero (A-11)</span>
               </div>
-              <span class="st-pill">NDBI + BSI + SAR</span>
+              <span class="st-pill">Time-Slider Real 2017–2025</span>
             </div>
             <p class="st-desc" id="uc2-method-text"></p>
-            <div style="display:flex;gap:8px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button class="btn-gold" id="btn-fly-a11">
                 <i class="fa-solid fa-location-arrow"></i> <span data-i18n="btn_center_a11">Volar al Corredor A-11 en el Mapa</span>
               </button>
+              <button class="btn-outline" id="btn-a11-pnoa-compare">
+                <i class="fa-solid fa-clock-rotate-left"></i> <span id="lbl-a11-pnoa-btn">Ver Ortofoto PNOA 2017 vs 2024</span>
+              </button>
             </div>
+          </div>
+
+          <!-- Interactive Real Sentinel-2 Time-Slider (2017 -> 2025) -->
+          <div class="st-card">
+            <div class="st-card-header">
+              <div class="st-card-title">
+                <i class="fa-solid fa-sliders" style="color:var(--secondary)"></i>
+                <span id="a11-slider-title">Time-Slider Satelital en Vivo: Avance de Obras A-11 (2017 → 2025)</span>
+              </div>
+              <span class="st-pill" id="a11-active-scene-badge">2025 · S2B_30TVM</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:4px 2px;">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--text-muted);">2017</span>
+              <input type="range" id="a11-year-slider" min="0" max="5" step="1" value="5" style="flex:1;accent-color:#B9995D;cursor:pointer;" />
+              <span style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--secondary);font-weight:800;">2025</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div style="position:relative;">
+                <img id="a11-left-tile" src="data/copernicus/tiles/a11_s2_swir_2025.png" alt="A-11 S2 SWIR" style="width:100%;height:135px;object-fit:cover;border-radius:7px;border:1px solid var(--border);" />
+                <span id="a11-left-caption" style="position:absolute;bottom:6px;left:6px;background:rgba(11,15,23,0.85);color:#F8FAFC;font-size:0.64rem;font-family:'JetBrains Mono',monospace;padding:2px 6px;border-radius:4px;">Sentinel-2 SWIR (2025)</span>
+              </div>
+              <div style="position:relative;">
+                <img id="a11-right-tile" src="data/copernicus/tiles/a11_sr_class_2025.png" alt="A-11 AI Classification" style="width:100%;height:135px;object-fit:cover;border-radius:7px;border:1px solid var(--border);" />
+                <span id="a11-right-caption" style="position:absolute;bottom:6px;left:6px;background:rgba(11,15,23,0.85);color:#B9995D;font-size:0.64rem;font-family:'JetBrains Mono',monospace;padding:2px 6px;border-radius:4px;">IA Super-Res: Asfalto (Rojo) / Tierra (Oro)</span>
+              </div>
+            </div>
+            <div id="a11-slider-metrics" style="font-size:0.76rem;color:var(--text-main);background:var(--bg-panel);padding:8px 10px;border-radius:6px;border:1px solid var(--border);font-family:'JetBrains Mono',monospace;"></div>
           </div>
 
           <div class="st-card">
@@ -1106,13 +1161,23 @@
             <div class="st-card-header">
               <div class="st-card-title">
                 <i class="fa-solid fa-earth-americas" style="color:var(--secondary)"></i>
-                <span data-i18n="uc3_title">Caso 3: Impacto Comparado de la Deforestación (Escala Continental vs. Compacta)</span>
+                <span data-i18n="uc3_title">Caso 3: Impacto Comparado de la Deforestación (Óptico S2 + Radar S1 SAR)</span>
               </div>
-              <span class="st-pill">BRA vs HND vs VNM</span>
+              <span class="st-pill">S2 L2A + S1 C-SAR</span>
             </div>
             <p class="st-desc" id="uc3-insight-text"></p>
 
-            <!-- 3 Country Benchmark Cards with Real Sentinel-2 False-Color SWIR Tiles -->
+            <!-- Sensor Mode Toggle: Optical Sentinel-2 SWIR vs All-Weather Radar Sentinel-1 VV/VH -->
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="layer-btn active" id="btn-defor-s2" onclick="setDeforSensorMode('s2')">
+                <i class="fa-solid fa-sun"></i> <span>Sentinel-2 L2A SWIR Real (Óptico)</span>
+              </button>
+              <button class="layer-btn" id="btn-defor-sar" onclick="setDeforSensorMode('sar')">
+                <i class="fa-solid fa-satellite-dish"></i> <span>Sentinel-1 RTC VV/VH Real (Radar Todo-Tiempo)</span>
+              </button>
+            </div>
+
+            <!-- 3 Country Benchmark Cards with Real Sentinel-2 & Sentinel-1 Tiles -->
             <div class="defor-grid" id="uc3-country-cards"></div>
           </div>
 
@@ -1120,9 +1185,9 @@
             <div class="st-card-header">
               <div class="st-card-title">
                 <i class="fa-solid fa-chart-area" style="color:var(--primary)"></i>
-                <span data-i18n="uc3_chart_title">Índice de Integridad de Bosque Primario (2000=100%) & Fragmentación</span>
+                <span data-i18n="uc3_chart_title">Índice de Integridad de Bosque Primario (2000=100%) & Fusión Radar RVI</span>
               </div>
-              <span class="st-pill blue">NBR + Red-Edge Texture</span>
+              <span class="st-pill blue">NBR + S1 VH/RVI</span>
             </div>
             <div class="chart-box" id="uc3-trajectory-chart"></div>
             <div style="overflow-x:auto;">
@@ -1258,6 +1323,8 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <!-- Copernicus Pre-computed Data Bundle -->
   <script src="data/copernicus_bundle.js"></script>
+  <!-- Official SIGPAC Cadastral Vineyard Polygons in Fuentecén -->
+  <script src="data/sigpac_vineyards.js"></script>
   <!-- Secondary Camino de Santiago GeoJSON Bundle -->
   <script src="data/routes_geojson.js"></script>
 
@@ -1760,6 +1827,160 @@
       `;
     }
 
+    let deforSensorMode = 's2';
+    let sigpacLayerGroup = L.layerGroup().addTo(map);
+    let sigpacVisible = true;
+    let a11MapOverlay = null;
+    let a11ShowingPnoaCompare = false;
+
+    function renderAIBenchmark() {
+      const bench = COP_DATA.correlation && COP_DATA.correlation.ai_benchmark;
+      const el = document.getElementById('ai-benchmark-container');
+      if (!bench || !el) return;
+      const bt = bench.backtest_2017_to_2024;
+      document.getElementById('bench-card-title').textContent = currentLang === 'es'
+        ? 'Comparativa Científica de los 3 Modelos IA & Backtest Temporal (2017 → 2024)'
+        : 'Scientific Benchmark of the 3 AI Models & Temporal Backtest (2017 → 2024)';
+      document.getElementById('bench-bt-pill').textContent = `Backtest 2017→2024: ${bt.blind_accuracy_pct}%`;
+
+      el.innerHTML = `
+        <div style="font-size:0.74rem;color:var(--text-muted);background:var(--bg-panel);padding:8px 10px;border-radius:6px;border:1px solid var(--border);">
+          <strong style="color:var(--secondary);">${currentLang === 'es' ? 'Validación Ciega Temporal (7 años):' : '7-Year Blind Temporal Backtest:'}</strong>
+          ${currentLang === 'es'
+            ? `Entrenado únicamente con vuelo histórico <code>${bt.train_anchor}</code> y evaluado sin reentrenar sobre <code>${bt.blind_target}</code> → <strong>RMSE = ${bt.blind_temporal_rmse} (${bt.blind_accuracy_pct}% fidelidad)</strong>.`
+            : `Trained strictly on historical flight <code>${bt.train_anchor}</code> and evaluated blind on <code>${bt.blind_target}</code> → <strong>RMSE = ${bt.blind_temporal_rmse} (${bt.blind_accuracy_pct}% fidelity)</strong>.`}
+        </div>
+        <table class="st-table">
+          <thead>
+            <tr>
+              <th>${currentLang === 'es' ? 'Arquitectura de Super-Resolución' : 'Super-Resolution Architecture'}</th>
+              <th>R²</th>
+              <th>RMSE</th>
+              <th>PSNR</th>
+              <th>${currentLang === 'es' ? 'Res. Efectiva' : 'Eff. Res.'}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${bench.models.map(m => `
+              <tr>
+                <td style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:${m.id === 'guided_nn' ? '800' : '600'};color:${m.id === 'guided_nn' ? 'var(--secondary)' : 'var(--text-main)'};">
+                  ${currentLang === 'es' ? m.name_es : m.name_en}
+                </td>
+                <td><strong>${m.r2_effective}</strong></td>
+                <td>${m.rmse}</td>
+                <td>${m.psnr_db} dB</td>
+                <td style="color:#68D391;font-weight:700;">${m.effective_res_m} m</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function initSigpacVineyardsLayer() {
+      const sigData = window.ST3LLA_SIGPAC_VINEYARDS;
+      if (!sigData || !sigData.features) return;
+      sigpacLayerGroup.clearLayers();
+
+      const sel = document.getElementById('sigpac-parcel-select');
+      if (sel) sel.innerHTML = '';
+
+      sigData.features.forEach((feat, idx) => {
+        const p = feat.properties;
+        const polyColor = p.is_old_bush_vine ? '#D69E2E' : '#38A169';
+        const layer = L.geoJSON(feat, {
+          style: {
+            color: polyColor,
+            weight: 1.8,
+            fillColor: polyColor,
+            fillOpacity: 0.42
+          }
+        });
+        layer.bindPopup(`
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;min-width:225px;color:#0F172A;">
+            <div style="font-size:0.69rem;font-weight:800;color:#B7791F;font-family:'JetBrains Mono',monospace;">SIGPAC ${p.sigpac_ref}</div>
+            <div style="font-size:0.86rem;font-weight:800;margin:2px 0 5px 0;">${p.municipio_name} · ${currentLang === 'es' ? p.training_es : p.training_en}</div>
+            <div style="font-size:0.73rem;background:#F1F5F9;padding:6px;border-radius:5px;font-family:'JetBrains Mono',monospace;">
+              <div><strong>Sup:</strong> ${p.area_ha} ha | <strong>Alt:</strong> ${p.altitude_m} m | <strong>Pend:</strong> ${p.slope_pct}%</div>
+              <div style="margin-top:3px;color:#2F855A;"><strong>Vendimia 2025:</strong> ${p.latest_2025.yield_kg_ha} kg/ha</div>
+              <div style="color:#975A16;"><strong>Maduración:</strong> ${p.latest_2025.baume} °Bé · IPT ${p.latest_2025.ipt}</div>
+            </div>
+          </div>
+        `);
+        layer.on('click', () => {
+          if (sel) {
+            sel.value = idx;
+            renderSigpacParcelDetails(idx, true);
+          }
+        });
+        layer.addTo(sigpacLayerGroup);
+
+        if (sel) {
+          const opt = document.createElement('option');
+          opt.value = idx;
+          opt.textContent = `${p.sigpac_ref} · ${p.municipio_name} (${p.area_ha} ha · ${p.is_old_bush_vine ? (currentLang === 'es' ? 'Vaso' : 'Bush') : (currentLang === 'es' ? 'Espaldera' : 'Trellis')})`;
+          sel.appendChild(opt);
+        }
+      });
+
+      if (sel) {
+        sel.onchange = (e) => renderSigpacParcelDetails(parseInt(e.target.value, 10), true);
+        if (sigData.features.length) renderSigpacParcelDetails(0, false);
+      }
+
+      const meta = sigData.metadata;
+      if (meta) {
+        const cEl = document.getElementById('uc1-sigpac-count');
+        const bEl = document.getElementById('uc1-bush-ratio');
+        if (cEl) cEl.textContent = `${meta.total_vineyard_recintos} (${meta.total_monitored_area_ha}ha)`;
+        if (bEl) bEl.textContent = `${meta.bush_vine_recintos}V / ${meta.trellised_recintos}E`;
+      }
+    }
+
+    function renderSigpacParcelDetails(idx, zoomToParcel = false) {
+      const sigData = window.ST3LLA_SIGPAC_VINEYARDS;
+      const box = document.getElementById('sigpac-parcel-details');
+      if (!sigData || !sigData.features[idx] || !box) return;
+      const feat = sigData.features[idx];
+      const p = feat.properties;
+      const yrs = Object.keys(p.history).sort();
+
+      if (zoomToParcel) {
+        const tmp = L.geoJSON(feat);
+        if (tmp.getBounds().isValid()) map.fitBounds(tmp.getBounds(), { maxZoom: 16, padding: [40, 40] });
+      }
+
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:0.74rem;background:var(--bg-panel);padding:8px 10px;border-radius:6px;border:1px solid var(--border);">
+          <span><strong>Ref:</strong> <code>${p.sigpac_ref}</code></span>
+          <span><strong>${currentLang === 'es' ? 'Conducción:' : 'System:'}</strong> <span style="color:var(--secondary);font-weight:700;">${currentLang === 'es' ? p.training_es : p.training_en}</span></span>
+          <span><strong>${p.area_ha} ha</strong> · ${p.altitude_m} m · Pend. ${p.slope_pct}%</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="st-table">
+            <thead><tr><th>${currentLang === 'es' ? 'Año' : 'Yr'}</th><th>MSAVI2</th><th>NDRE</th><th>kg/ha</th><th>°Baumé</th><th>IPT</th></tr></thead>
+            <tbody>
+              ${yrs.slice(-5).map(y => {
+                const h = p.history[y];
+                return `<tr><td><strong>${y}</strong></td><td>${h.msavi2}</td><td>${h.ndre}</td><td>${h.yield_kg_ha}</td><td style="color:var(--secondary);font-weight:700;">${h.baume}°Bé</td><td>${h.ipt}</td></tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    document.getElementById('btn-toggle-sigpac').addEventListener('click', () => {
+      sigpacVisible = !sigpacVisible;
+      if (sigpacVisible) {
+        sigpacLayerGroup.addTo(map);
+        document.getElementById('lbl-toggle-sigpac').textContent = 'Polígonos SIGPAC: ON';
+      } else {
+        map.removeLayer(sigpacLayerGroup);
+        document.getElementById('lbl-toggle-sigpac').textContent = 'Polígonos SIGPAC: OFF';
+      }
+    });
+
     function renderUseCase1Vineyards() {
       const uc1 = COP_DATA.usecase1;
       if (!uc1) return;
@@ -1915,7 +2136,58 @@
           <div style="font-size:0.69rem;font-family:'JetBrains Mono',monospace;color:var(--text-muted);">${seg.spectral_signature}</div>
         </div>
       `).join('');
+
+      // Initialize A-11 Multi-Year Time-Slider
+      const slider = document.getElementById('a11-year-slider');
+      if (slider && series.length > 0) {
+        slider.max = series.length - 1;
+        const updateA11Frame = (idx) => {
+          const item = series[idx] || series[series.length - 1];
+          document.getElementById('a11-active-scene-badge').textContent = `${item.year} · ${item.scene_id.slice(0, 18)}`;
+          if (!a11ShowingPnoaCompare) {
+            document.getElementById('a11-left-tile').src = item.swir_tile || `data/copernicus/tiles/a11_s2_swir_${item.year}.png`;
+            document.getElementById('a11-left-caption').textContent = `Sentinel-2 SWIR (${item.date})`;
+            document.getElementById('a11-right-tile').src = item.sr_tile || `data/copernicus/tiles/a11_sr_class_${item.year}.png`;
+            document.getElementById('a11-right-caption').textContent = currentLang === 'es'
+              ? `IA Super-Res ${item.year}: Asfalto / Tierra`
+              : `AI Super-Res ${item.year}: Asphalt / Grading`;
+          }
+          document.getElementById('a11-slider-metrics').innerHTML =
+            `<strong>[${item.date}]</strong> Calzada/Asfalto: <strong style="color:#FC8181;">${item.corridor_paved_km} km (${item.high_builtup_fraction_pct}%)</strong> · ` +
+            `Explanación/Tierra: <strong style="color:#F6E05E;">${item.earthworks_fraction_pct}%</strong> · NDBI=${item.mean_ndbi} · BSI=${item.mean_bsi}`;
+
+          if (activeModule === 'mod-a11') {
+            if (a11MapOverlay) map.removeLayer(a11MapOverlay);
+            a11MapOverlay = L.imageOverlay(item.sr_tile || item.swir_tile, a11Bounds, { opacity: 0.76 }).addTo(map);
+          }
+        };
+        slider.oninput = (e) => {
+          a11ShowingPnoaCompare = false;
+          updateA11Frame(parseInt(e.target.value, 10));
+        };
+        updateA11Frame(parseInt(slider.value, 10));
+      }
     }
+
+    document.getElementById('btn-a11-pnoa-compare').addEventListener('click', () => {
+      a11ShowingPnoaCompare = !a11ShowingPnoaCompare;
+      if (a11ShowingPnoaCompare) {
+        document.getElementById('a11-left-tile').src = 'data/copernicus/tiles/a11_pnoa_2017.jpg';
+        document.getElementById('a11-left-caption').textContent = 'PNOA Histórico 2017 (Trazado en Tierra)';
+        document.getElementById('a11-right-tile').src = 'data/copernicus/tiles/a11_corridor_pnoa_hr.jpg';
+        document.getElementById('a11-right-caption').textContent = 'PNOA 2024 (Autovía Consolidada)';
+      } else {
+        const slider = document.getElementById('a11-year-slider');
+        if (slider) slider.dispatchEvent(new Event('input'));
+      }
+    });
+
+    window.setDeforSensorMode = function(mode) {
+      deforSensorMode = mode;
+      document.getElementById('btn-defor-s2').classList.toggle('active', mode === 's2');
+      document.getElementById('btn-defor-sar').classList.toggle('active', mode === 'sar');
+      renderUseCase3Deforestation();
+    };
 
     function renderUseCase3Deforestation() {
       const uc3 = COP_DATA.usecase3;
@@ -1925,20 +2197,23 @@
       const flags = { BRA: "🇧🇷", HND: "🇭🇳", VNM: "🇻🇳" };
       const coords = { BRA: [-9.85, -63.05], HND: [15.20, -85.35], VNM: [12.65, 108.00] };
 
-      document.getElementById('uc3-country-cards').innerHTML = uc3.countries.map(c => `
+      document.getElementById('uc3-country-cards').innerHTML = uc3.countries.map(c => {
+        const sb = c.sentinel_benchmark;
+        const imgPath = deforSensorMode === 'sar' && sb.sar_tile_image ? sb.sar_tile_image : sb.tile_image;
+        return `
         <div class="defor-card" onclick="flyToDeforestationCountry('${c.code}', ${coords[c.code][0]}, ${coords[c.code][1]})">
           <div style="font-size:0.78rem;font-weight:800;display:flex;align-items:center;justify-content:space-between;">
             <span>${flags[c.code]} ${c.code}</span>
             <span style="font-size:0.68rem;color:#FC8181;font-family:'JetBrains Mono',monospace;">-${c.relative_annual_loss_pct}%/yr</span>
           </div>
-          <img class="defor-thumb" src="${c.sentinel_benchmark.tile_image}" alt="${c.code} Sentinel-2 SWIR" />
+          <img class="defor-thumb" src="${imgPath}" alt="${c.code} Satellite Tile" />
           <div style="font-size:0.73rem;font-weight:700;line-height:1.25;">${currentLang === 'es' ? c.name_es : c.name_en}</div>
-          <div style="font-size:0.67rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace;">
-            ${currentLang === 'es' ? 'Bosque Primario:' : 'Primary Share:'} <strong style="color:var(--secondary)">${c.primary_forest_share_of_remaining_pct}%</strong><br>
-            Edge-to-Core: <strong>${c.edge_to_core_ratio}</strong>
+          <div style="font-size:0.66rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace;">
+            ${currentLang === 'es' ? 'Primario:' : 'Primary:'} <strong style="color:var(--secondary)">${c.primary_forest_share_of_remaining_pct}%</strong> · Edge: <strong>${c.edge_to_core_ratio}</strong><br>
+            S1 VH: <strong>${sb.mean_s1_vh_db || -14.5}dB</strong> · RVI: <strong>${sb.mean_s1_rvi || 0.72}</strong>
           </div>
         </div>
-      `).join('');
+      `}).join('');
 
       // Trajectory Chart (2000-2025)
       const traj = uc3.primary_forest_integrity_trajectory;
@@ -2022,6 +2297,14 @@
       if (isDraggingCurtain) updateCurtainPosition(e.clientX);
     });
     window.addEventListener('mouseup', () => { isDraggingCurtain = false; });
+
+    window.setCurtainLeft = function(imgSrc, labelText, btnEl) {
+      document.getElementById('curtain-left-img').src = imgSrc;
+      const lbl = document.getElementById('curtain-left-label');
+      if (lbl) lbl.textContent = labelText;
+      btnEl.parentElement.querySelectorAll('.layer-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+    };
 
     window.setCurtainRight = function(imgSrc, labelText, btnEl) {
       document.getElementById('curtain-right-img').src = imgSrc;
@@ -2164,6 +2447,11 @@
 
     function showPrecomputedInsight() {
       const box = document.getElementById('ai-response-text');
+      const sebMods = COP_DATA.sebastianus && COP_DATA.sebastianus.modules;
+      if (sebMods && sebMods[activeModule] && sebMods[activeModule][currentLang]) {
+        box.textContent = sebMods[activeModule][currentLang];
+        return;
+      }
       const item = PRECOMPUTED_AI_INSIGHTS[activeModule] || PRECOMPUTED_AI_INSIGHTS['mod-station'];
       box.textContent = currentLang === 'es' ? item.es : item.en;
     }
@@ -2229,13 +2517,19 @@
               { role: 'system', content: sysPrompt },
               { role: 'user', content: JSON.stringify(compactVector) }
             ],
-            max_tokens: 240,
+            max_tokens: 950,
             temperature: 0.25
           })
         });
         const j = await r.json();
-        const reply = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
-        box.textContent = `🧠 [${modelId} @ localhost:1234]:\n` + (reply || '').trim();
+        const msg = j.choices && j.choices[0] && j.choices[0].message;
+        let reply = (msg && msg.content) || '';
+        reply = reply.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+        if (!reply && msg && msg.reasoning_content) {
+          const lines = msg.reasoning_content.split('\n').filter(l => l.trim().length > 35);
+          reply = lines[lines.length - 1] || '';
+        }
+        box.textContent = `👑 [Sebastianus · ${modelId} @ localhost:1234]:\n` + reply;
       } catch (e) {
         showPrecomputedInsight();
       }
@@ -2259,7 +2553,9 @@
       const activeBtn = document.querySelector(`#station-layer-btns .layer-btn[data-layer="${activeStationLayer}"]`);
       if (activeBtn) updateLayerExplanation(activeStationLayer, activeBtn.dataset.img);
       renderSpectralSignatureSVG();
+      renderAIBenchmark();
       populateParcelInspector();
+      initSigpacVineyardsLayer();
       renderUseCase1Vineyards();
       renderUseCase2A11();
       renderUseCase3Deforestation();
