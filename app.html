@@ -389,9 +389,10 @@
 
           <div class="step-chips">
             <button class="step-chip active" onclick="applyFcnPreset(0, this)">⚡ Mayo 2025: S2 10m ↔ RefSR</button>
-            <button class="step-chip" onclick="applyFcnPreset(1, this)">🧠 Ciego: S2 10m ↔ RRDB-SRNet</button>
-            <button class="step-chip" onclick="applyFcnPreset(2, this)">🛰️ 8 Órbitas MISR ↔ Foto Real</button>
+            <button class="step-chip" onclick="applyFcnPreset(1, this)">🧠 Ciego: S2 10m ↔ CleanRRDB-8B</button>
+            <button class="step-chip" onclick="applyFcnPreset(2, this)">🛰️ 16 Órbitas DeepMISR ↔ Foto Real</button>
             <button class="step-chip" onclick="applyFcnPreset(3, this)">🍇 Sept 2026: S2 10m ↔ RefSR</button>
+            <button class="step-chip" onclick="applyFcnPreset(4, this)">⚠️ Paradoja GAN: IA Física ↔ Artefactos PatchGAN</button>
           </div>
         </div>
 
@@ -638,11 +639,12 @@
       { key: 'refsr_may25', src: fcnFiles.refsr_may25, lbl: 'ST3LLA RefSR Super-Resolución (Mayo 2025)' },
       { key: 'raw_10m', src: fcnFiles.raw_10m, lbl: 'Sentinel-2 Crudo 10m (Verano 2024 - Bloques)' },
       { key: 'bicubic', src: fcnFiles.bicubic, lbl: 'Interpolación Bicúbica Clásica (Borrosa)' },
-      { key: 'sisr_blind', src: fcnFiles.sisr_blind, lbl: 'IA Ciega 1-Imagen RRDB-SRNet8x (Sin Foto Previa)' },
-      { key: 'misr_8pass', src: fcnFiles.misr_8pass, lbl: 'IA Multi-Órbita 8 Pasadas Reales (MISR)' },
+      { key: 'sisr_blind', src: fcnFiles.sisr_blind, lbl: 'IA Física Calibrada CleanRRDB-8B (52 Sectores, Sin Grano)' },
+      { key: 'misr_8pass', src: fcnFiles.misr_8pass, lbl: 'Deep MISR 16 Órbitas Estivales Reales (Sin Foto Previa)' },
       { key: 'raw_sep26', src: fcnFiles.raw_sep26, lbl: 'Sentinel-2 Crudo 10m (Vendimia Sept 2026)' },
       { key: 'refsr_sep26', src: fcnFiles.refsr_sep26, lbl: 'ST3LLA RefSR Exportado a Septiembre 2026' },
-      { key: 'gt_pnoa', src: fcnFiles.gt_pnoa, lbl: 'Ortofoto Aérea Real PNOA (0.25m Ground-Truth)' }
+      { key: 'gt_pnoa', src: fcnFiles.gt_pnoa, lbl: 'Ortofoto Aérea Real PNOA (0.25m Ground-Truth)' },
+      { key: 'gan_limit', src: fcnFiles.gan_limit || fcnFiles.sisr_blind, lbl: '⚠️ Experimento Límite: Sobreenfoque Adversarial PatchGAN (Grano Nyquist)' }
     ];
 
     function initFuentecenTab() {
@@ -681,7 +683,7 @@
     window.applyFcnPreset = function(idx, btn) {
       btn.parentElement.querySelectorAll('.step-chip').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      const pairs = [[0, 1], [2, 4], [5, 8], [6, 7]];
+      const pairs = [[0, 1], [2, 4], [5, 8], [6, 7], [4, 9]];
       const [li, ri] = pairs[idx];
       document.getElementById('fcn-left-sel').value = li;
       document.getElementById('fcn-right-sel').value = ri;

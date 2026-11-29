@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29 01:31:16",
+  "generated_at": "2026-11-29 10:38:06",
   "hardware": "Apple Silicon Metal GPU (mps) · PyTorch 2.8.0",
   "fuentecen_sr": {
     "bbox": [
@@ -35,7 +35,8 @@
       "refsr_sep26": "data/st3lla_sr/tiles/fcn_sr_refsr_sep2026.jpg",
       "raw_sep26": "data/st3lla_sr/tiles/fcn_s2_raw_sep2026.png",
       "refsr_may25": "data/st3lla_sr/tiles/fcn_sr_refsr_may2025.jpg",
-      "raw_may25": "data/st3lla_sr/tiles/fcn_s2_raw_may2025.png"
+      "raw_may25": "data/st3lla_sr/tiles/fcn_s2_raw_may2025.png",
+      "gan_limit": "data/st3lla_sr/tiles/fcn_sr_gan_limit.jpg"
     },
     "levels_benchmark": [
       {
@@ -62,22 +63,22 @@
       },
       {
         "id": "sisr",
-        "name_es": "2. IA Ciega 1-Imagen (UltraRRDB-8B + PatchGAN · 52 Sectores)",
-        "name_en": "2. Blind Single-Image AI (UltraRRDB-8B + PatchGAN · 52 Tiles)",
-        "psnr_db": 16.79,
-        "ssim": 0.2452,
-        "eff_res_m": 2.1,
+        "name_es": "2. IA Física Calibrada 1-Imagen (CleanRRDB-8B · 52 Sectores)",
+        "name_en": "2. Physically Calibrated 1-Image AI (CleanRRDB-8B · 52 Tiles)",
+        "psnr_db": 17.31,
+        "ssim": 0.2727,
+        "eff_res_m": 2.2,
         "uses_ref": false,
         "limit_note_es": "Entrenada en pueblos vecinos sin ver Fuentecén: perfila manzanas, carreteras y lindes, pero topa con el límite de Nyquist (<2.5m).",
         "limit_note_en": "Trained on neighboring towns without seeing Fuentecén: sharpens blocks, roads & borders, hitting the Nyquist wall below ~2.5m."
       },
       {
         "id": "misr",
-        "name_es": "3. Deep MISR 16-Órbitas Estivales (Atención Sub-Píxel)",
-        "name_en": "3. Co-Seasonal 16-Orbit Deep MISR (Sub-Pixel Attention)",
-        "psnr_db": 17.11,
-        "ssim": 0.2695,
-        "eff_res_m": 1.6,
+        "name_es": "3. Deep MISR 16-Órbitas Estivales (Sin Artefactos Borde)",
+        "name_en": "3. 16-Orbit Co-Seasonal Deep MISR (Border-Free)",
+        "psnr_db": 17.14,
+        "ssim": 0.2715,
+        "eff_res_m": 1.7,
         "uses_ref": false,
         "limit_note_es": "Aprovecha el micro-desplazamiento orbital sub-píxel de 8 órbitas reales sin foto aérea.",
         "limit_note_en": "Exploits sub-pixel orbital jitter across 8 real Sentinel-2 passes without aerial imagery."
@@ -86,19 +87,30 @@
         "id": "refsr",
         "name_es": "4. Correlación Guiada con Puerta de Cambio (RefSR)",
         "name_en": "4. Change-Gated Reference Correlation (RefSR)",
-        "psnr_db": 19.2,
-        "ssim": 0.8305,
+        "psnr_db": 19.77,
+        "ssim": 0.8854,
         "eff_res_m": 0.5,
         "uses_ref": true,
         "limit_note_es": "Transfiere geometría submétrica real en zonas estables y conmuta a IA pura donde detecta cambios espectrales.",
         "limit_note_en": "Transfers true sub-metric structure on stable features and switches to pure AI where spectral change occurs."
+      },
+      {
+        "id": "gan_limit",
+        "name_es": "⚠️ Límite Adversarial PatchGAN (Paradoja Percepción–Distorsión)",
+        "name_en": "⚠️ Adversarial PatchGAN Limit (Perception–Distortion Trade-off)",
+        "psnr_db": 16.81,
+        "ssim": 0.2439,
+        "eff_res_m": 2.1,
+        "uses_ref": false,
+        "limit_note_es": "Forzar una GAN más allá del límite óptico de Nyquist introduce grano de alta frecuencia y reduce el PSNR real.",
+        "limit_note_en": "Forcing a GAN past Sentinel-2's Nyquist limit injects checkerboard stippling and lowers true PSNR."
       }
     ],
     "corpus_tiles_count": 52,
     "misr_orbits_count": 16,
     "lm_studio_report": {
       "model": "google/gemma-4-e4b",
-      "markdown": "# Informe Técnico ST3LLA: Evaluación de Super-Resolución y Fusión Multi-Orbital\n***Investigador Jefe: Teledetección Espacial y Visión por Computador***\n\n## 1. Hallazgos Cuantitativos\nEl análisis comparativo revela una mejora drástica en la calidad de reconstrucción al pasar de métodos pasivos a técnicas de fusión guiada. La interpolación Bicúbica (PSNR=17.22 dB, SSIM=0.2753) y el Sentinel-2 Original (PSNR=16.99 dB) establecen un límite superior en $10\\text{ m}$. Los métodos avanzados superan significativamente este umbral: Deep MISR alcanza $\\text{eff\\_res\\_m}=1.6$ con PSNR=17.11 dB, explotando el micro-desplazamiento orbital de 8 órbitas. Sin embargo, la Correlación Guiada (RefSR) establece un nuevo estándar con **PSNR=19.2 dB** y **SSIM=0.8305**, logrando una resolución efectiva submétrica de $\\text{eff\\_res\\_m}=0.5$.\n\n## 2. Interpretación Física y Límites Ópticos/Nyquist\nLa diferencia crítica reside en la naturaleza de la información transferida. Los métodos basados únicamente en IA (Blind AI) están limitados por el principio de Nyquist, alcanzando un máximo teórico inferior a $2.5\\text{ m}$, aunque logren $\\text{eff\\_res\\_m}=2.1$. Deep MISR supera esto al aprovechar el *jitter* orbital real sub-píxel. RefSR trasciende estos límites ópticos porque no solo reconstruye, sino que **transfiere geometría submétrica real** en zonas estables, y utiliza la detección de cambios espectrales para guiar su proceso, superando las limitaciones puramente algorítmicas o estadísticas.\n\n## 3. English Summary\nThe RefSR method significantly outperforms all others, achieving PSNR=19.2 dB and an effective resolution of $0.5\\text{ m}$. This superiority stems from its ability to transfer true sub-metric geometry in stable areas. Deep MISR demonstrates robust performance by exploiting sub-pixel orbital jitter across 8 passes. Standard AI methods are fundamentally limited by the Nyquist frequency, failing to capture real structural detail below $\\sim2.5\\text{ m}$."
+      "markdown": "# 🛰️ Informe Técnico ST3LLA: Super-Resolución y Límites de Nyquist en Teledetección\n***\n**Investigador Jefe:** [Su Nombre/ST3LLA Lead]\n**Fecha:** Octubre 2024\n**Tema:** Comparativa de Métodos de Mejora Espacial (Sentinel-2/1)\n\n### 📊 Hallazgos Cuantitativos\nEl análisis comparativo revela una marcada superioridad en la técnica de Correlación Guiada con Puerta de Cambio (RefSR). Mientras que el *Raw Sentinel-2* establece un PSNR base de **16.99 dB** y SSIM de **0.2537**, RefSR eleva estas métricas a **19.77 dB** y **0.8854**, respectivamente, logrando una resolución efectiva de **0.5 m**.\n\nLos métodos basados en IA pura (CleanRRDB-8B o Deep MISR) mejoran marginalmente el PSNR (**17.31 dB** y **17.14 dB**) respecto al *Raw*, pero no alcanzan la calidad estructural de RefSR. Por otro lado, forzar una GAN más allá del límite óptico (Adversarial PatchGAN Limit) resulta en un deterioro significativo, con un PSNR bajo de solo **16.81 dB**.\n\n### 🔬 Interpretación Física y Límites Ópticos/Nyquist\nLa mejora estructural observada por RefSR se debe a su capacidad para transferir geometría submétrica *real* en zonas estables, complementando la IA donde detecta cambios espectrales. Esto contrasta con las interpolaciones matemáticas (Bicúbica), que solo suavizan sin añadir información de alta frecuencia.\n\nLos métodos avanzados como CleanRRDB-8B y Deep MISR demuestran el límite físico impuesto por Nyquist: su rendimiento se estabiliza o cae drásticamente al intentar resolver detalles menores a los **~2.5 m**. Este hallazgo subraya que la super-resolución efectiva requiere anclajes geométricos reales (como RefSR) en lugar de depender únicamente de la generación sintética de alta frecuencia.\n\n### 🇬🇧 English Summary\nThe study confirms that Change-Gated Reference Correlation (RefSR) significantly outperforms all methods, achieving a PSNR of **19.77 dB** and sub-meter resolution (**0.5 m**). Pure AI models are constrained by the Nyquist limit, plateauing near **2.5 m**. Interpolation techniques fail to add true high-frequency information. Forcing GANs beyond this optical limit degrades performance (PSNR $\\approx$ **16.81 dB**)."
     }
   },
   "a11_evolution": {
@@ -321,7 +333,7 @@
     ],
     "lm_studio_report": {
       "model": "google/gemma-4-e4b",
-      "markdown": "# Informe Técnico ST3LLA: Evolución Temporal Super-Resuelta (Madring y A-11)\n\n**Investigador Jefe:** [Su Nombre/ST3LLA]\n**Fecha:** Octubre 2024\n**Asunto:** Análisis de la dinámica de cambio en los corredores F1 Madring y Autovía A-11.\n\n---\n\n### 📊 Hallazgos Cuantitativos\n\nEl análisis temporal revela una alta tasa de transformación física en ambos ejes, confirmando el éxito del monitoreo dinámico. En el corredor **Madring**, la evolución ha sido progresiva y acelerada, pasando de un 0.0% (Marzo 2025) a un pico significativo del **21.1%** con la inauguración del GP de España F1 en Septiembre 2026. Los saltos más notables incluyen el aumento del **16.4%** en Octubre 2025 y el **15.2%** en Junio 2026 (asfaltado).\n\nEn la **Autovía A-11**, la transformación es acumulativa y masiva, reflejando un desarrollo de infraestructura a largo plazo. El cambio ha escalado desde el 0.0% (2017) hasta alcanzar un máximo del **45.6%** en Septiembre 2025 (Puesta en Servicio). La consolidación final muestra un cambio acumulado de **42.7%** para 2026, superando la variabilidad observada en Madring.\n\n### 🔬 Interpretación Física y Límites Ópticos/Nyquist\n\nLos altos porcentajes de cambio (>15%) indican una transición rápida entre estados superficiales (vegetación $\\rightarrow$ tierra desnuda $\\rightarrow$ asfalto). Desde el punto de vista físico, esto representa un enriquecimiento espectral extremo en la serie temporal. Los cambios abruptos y grandes áreas afectadas fuerzan al sistema a operar cerca del límite Nyquist, donde la frecuencia máxima de cambio detectada supera la capacidad de muestreo óptico estándar. La super-resolución es crítica para desentrañar las micro-transiciones (ej., sub-base granular vs. asfalto) que son espacialmente más pequeñas que el píxel nominal, pero temporalmente muy rápidas.\n\n### 🇬🇧 English Summary\n\nThe analysis confirms extreme physical transformation in both corridors.\nMadring peaked at **21.1%** change due to rapid construction phases (e.g., Oct 2025: 16.4%).\nA-11 shows cumulative, massive development, reaching a peak of **45.6%** by Sept 2025.\nThese high rates of change push the system near the Nyquist limit, validating the need for super-resolution techniques."
+      "markdown": "# Informe Técnico de Teledetección: Evolución Temporal ST3LLA\n**Proyecto:** ST3LLA (Copernicus Sentinel-2 y Sentinel-1)\n**Fecha:** Octubre 2026\n**Asunto:** Análisis Super-Resuelto de Cambios en Madring y Autovía A-11\n\n---\n\n### 📊 Hallazgos Cuantitativos\nEl análisis temporal super-resuelto, basado en el *backbone* ST3LLA-CleanRRDB-8B-ESRGAN, revela patrones significativos de cambio antropogénico. En la sección Madring, se observa una progresión constante que culmina con un pico del **21.1%** de cambio registrado para Septiembre 2026 (GP de España F1 Inaugural). Paralelamente, el corredor A-11 muestra una acumulación de cambios más pronunciada; el máximo histórico fue alcanzado en 2025 con un incremento del **45.6%**, asociado a la Puesta en Servicio y Señalización. Estos valores demuestran que las áreas estudiadas han pasado por múltiples fases constructivas, desde los grandes desmontes calizos (A-11: **26.7%** en 2019) hasta el asfaltado final.\n\n### 🔬 Interpretación Física y Límites Ópticos/Nyquist\nLos altos porcentajes de cambio confirman una intensa transformación del uso del suelo, pasando de parcelas agrícolas a infraestructura crítica. Físicamente, la detección es robusta para cambios estructurales (carreteras, taludes) debido al contraste espectral entre materiales naturales y artificiales. En términos ópticos, el *backbone* permite resolver estas variaciones con alta fidelidad espacial. Respecto al límite de Nyquist, los patrones de cambio observados (ej., la transición de 0% a **45.6%** en A-11) representan frecuencias espaciales bajas y medias que son capturadas eficientemente por el procesamiento super-resuelto, confirmando la detección de cambios macroscópicos de infraestructura.\n\n### 🇬🇧 English Summary\nThe ST3LLA analysis reveals significant anthropogenic change across both corridors.\nMadring peaked at **21.1%** change by September 2026 (F1 Inauguration).\nThe A-11 corridor shows a cumulative maximum of **45.6%** change in 2025, indicating major infrastructure development.\nThese high rates confirm rapid land use transformation from agricultural to highly developed urban/transport zones."
     }
   },
   "ribera_harvest_correlation": {
