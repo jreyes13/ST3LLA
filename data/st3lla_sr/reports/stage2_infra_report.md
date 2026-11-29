@@ -1,18 +1,17 @@
-# Informe Técnico de Teledetección: Evolución Temporal ST3LLA
-**Proyecto:** ST3LLA (Copernicus Sentinel-2 y Sentinel-1)
-**Fecha:** Octubre 2026
-**Asunto:** Análisis Super-Resuelto de Cambios en Madring y Autovía A-11
+# Informe Técnico ST3LLA: Análisis de Evolución Temporal Super-Resuelta
+**Proyecto:** ST3LLA (Copernicus Sentinel-2/Sentinel-1) | **Fecha:** [Actual]
 
----
+El análisis temporal super-resuelto sobre los tramos F1 Madring y A-11 confirma una dinámica de transformación antropogénica masiva, evidenciada por cambios significativos en la cobertura terrestre a lo largo del tiempo.
 
 ### 📊 Hallazgos Cuantitativos
-El análisis temporal super-resuelto, basado en el *backbone* ST3LLA-CleanRRDB-8B-ESRGAN, revela patrones significativos de cambio antropogénico. En la sección Madring, se observa una progresión constante que culmina con un pico del **21.1%** de cambio registrado para Septiembre 2026 (GP de España F1 Inaugural). Paralelamente, el corredor A-11 muestra una acumulación de cambios más pronunciada; el máximo histórico fue alcanzado en 2025 con un incremento del **45.6%**, asociado a la Puesta en Servicio y Señalización. Estos valores demuestran que las áreas estudiadas han pasado por múltiples fases constructivas, desde los grandes desmontes calizos (A-11: **26.7%** en 2019) hasta el asfaltado final.
+La Autovía A-11 muestra el mayor grado de alteración acumulativa, alcanzando un pico de **45.6%** de cambio entre septiembre de 2025 y su puesta en servicio. Este valor supera significativamente la evolución observada en F1 Madring. En este último tramo, el máximo cambio se registra el 21 de septiembre de 2026, con un incremento del **21.1%**, lo que correlaciona directamente con la inauguración y consolidación operativa (GP de España F1).
+
+Se observa una tendencia lineal en ambos casos: los cambios más altos ocurren en periodos recientes (2025-2026), superando el impacto inicial registrado en 2017 (A-11) o marzo de 2025 (Madring), lo que indica la fase crítica de ejecución y finalización de obra.
 
 ### 🔬 Interpretación Física y Límites Ópticos/Nyquist
-Los altos porcentajes de cambio confirman una intensa transformación del uso del suelo, pasando de parcelas agrícolas a infraestructura crítica. Físicamente, la detección es robusta para cambios estructurales (carreteras, taludes) debido al contraste espectral entre materiales naturales y artificiales. En términos ópticos, el *backbone* permite resolver estas variaciones con alta fidelidad espacial. Respecto al límite de Nyquist, los patrones de cambio observados (ej., la transición de 0% a **45.6%** en A-11) representan frecuencias espaciales bajas y medias que son capturadas eficientemente por el procesamiento super-resuelto, confirmando la detección de cambios macroscópicos de infraestructura.
+Los altos porcentajes de cambio son físicamente consistentes con procesos de ingeniería civil a gran escala: remoción de vegetación, movimiento de tierras (desbroce, excavaciones) y deposición de materiales bituminosos. La alta varianza temporal detectada por el *backbone* ST3LLA-CleanRRDB sugiere una excelente capacidad para discriminar entre cambios estacionales y permanentes.
+
+Desde la perspectiva óptico-temporal, si bien la super-resolución mejora la detección espacial de bordes (estructura), los límites están definidos por la **frecuencia de muestreo temporal**. Para capturar con precisión el ritmo acelerado de las obras (ej., 2025 a 2026), es crucial que el intervalo entre adquisiciones sea menor que el periodo natural del cambio más rápido, manteniendo una alta sensibilidad al *drift* de la superficie.
 
 ### 🇬🇧 English Summary
-The ST3LLA analysis reveals significant anthropogenic change across both corridors.
-Madring peaked at **21.1%** change by September 2026 (F1 Inauguration).
-The A-11 corridor shows a cumulative maximum of **45.6%** change in 2025, indicating major infrastructure development.
-These high rates confirm rapid land use transformation from agricultural to highly developed urban/transport zones.
+The A-11 corridor shows the highest cumulative change (45.6% by Aug 2025). F1 Madring exhibits a rapid peak transformation of 21.1% upon inauguration in late 2026. These high percentages confirm massive, recent anthropogenic land use alteration. The analysis highlights that temporal sampling frequency is key to resolving the accelerated construction timeline.
