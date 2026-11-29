@@ -293,13 +293,14 @@ def load_best_sisr_model():
 
 @torch.no_grad()
 def infer_sisr(model, tc_128, nir_128, crisp_boost=0.22):
-    """Reflection-padded 8x inference (zero border stripes, smooth grain-free edges)."""
+    """Contiguous CPU reflection-padded 8x inference (avoids PyTorch MPS non-contiguous F.pad stride bug!)."""
     model.eval()
     p2, p98 = np.percentile(nir_128, 2), np.percentile(nir_128, 98)
     nir_n = np.clip((nir_128 - p2) / (p98 - p2 + 1e-5), 0.0, 1.0)
     inp = np.concatenate([tc_128, nir_n[..., None]], axis=-1).astype(np.float32)
-    t_in = torch.from_numpy(inp.transpose(2, 0, 1)).unsqueeze(0).to(DEVICE)
-    t_pad = F.pad(t_in, (8, 8, 8, 8), mode="reflect")
+    inp_pad = np.pad(inp, ((8, 8), (8, 8), (0, 0)), mode="reflect")
+    chw_contig = np.ascontiguousarray(inp_pad.transpose(2, 0, 1))
+    t_pad = torch.from_numpy(chw_contig).unsqueeze(0).to(DEVICE)
     out_pad = model(t_pad)[..., 64:-64, 64:-64]
     out = out_pad.squeeze(0).cpu().numpy().transpose(1, 2, 0)
     if crisp_boost > 0:
@@ -446,9 +447,10 @@ def run_calibrate_esrgan():
         deep_misr.load_state_dict(torch.load(misr_weights, map_location=DEVICE))
     deep_misr.eval()
     with torch.no_grad():
-        seq_np = np.stack(fcn_seq[:16], axis=0).transpose(0, 3, 1, 2)  # [16, 4, 128, 128]
-        t_seq = torch.from_numpy(seq_np).to(DEVICE)
-        t_seq_pad = F.pad(t_seq, (8, 8, 8, 8), mode="reflect").unsqueeze(0)  # [1, 16, 4, 144, 144]
+        seq_raw = np.stack(fcn_seq[:16], axis=0)  # [16, 128, 128, 4]
+        seq_pad = np.pad(seq_raw, ((0, 0), (8, 8), (8, 8), (0, 0)), mode="reflect")
+        seq_contig = np.ascontiguousarray(seq_pad.transpose(0, 3, 1, 2))  # [16, 4, 144, 144] contiguous!
+        t_seq_pad = torch.from_numpy(seq_contig).unsqueeze(0).to(DEVICE)
         misr_pad = deep_misr(t_seq_pad)[..., 64:-64, 64:-64]
         misr16_raw = misr_pad.squeeze(0).cpu().numpy().transpose(1, 2, 0)
         misr16_1024 = np.clip(misr16_raw + 0.18 * (misr16_raw - gaussian_filter(misr16_raw, sigma=(1.0, 1.0, 0))), 0.0, 1.0)
