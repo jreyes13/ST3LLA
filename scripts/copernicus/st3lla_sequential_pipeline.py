@@ -301,8 +301,8 @@ def infer_sisr(model, tc_128, nir_128, crisp_boost=0.22):
     inp_pad = np.pad(inp, ((8, 8), (8, 8), (0, 0)), mode="reflect")
     chw_contig = np.ascontiguousarray(inp_pad.transpose(2, 0, 1))
     t_pad = torch.from_numpy(chw_contig).unsqueeze(0).to(DEVICE)
-    out_pad = model(t_pad)[..., 64:-64, 64:-64]
-    out = out_pad.squeeze(0).cpu().numpy().transpose(1, 2, 0)
+    out_full_cpu = model(t_pad).cpu()
+    out = out_full_cpu[0, :, 64:-64, 64:-64].contiguous().numpy().transpose(1, 2, 0)
     if crisp_boost > 0:
         out = np.clip(out + crisp_boost * (out - gaussian_filter(out, sigma=(1.1, 1.1, 0))), 0.0, 1.0)
     return np.clip(out, 0.0, 1.0)
@@ -451,8 +451,8 @@ def run_calibrate_esrgan():
         seq_pad = np.pad(seq_raw, ((0, 0), (8, 8), (8, 8), (0, 0)), mode="reflect")
         seq_contig = np.ascontiguousarray(seq_pad.transpose(0, 3, 1, 2))  # [16, 4, 144, 144] contiguous!
         t_seq_pad = torch.from_numpy(seq_contig).unsqueeze(0).to(DEVICE)
-        misr_pad = deep_misr(t_seq_pad)[..., 64:-64, 64:-64]
-        misr16_raw = misr_pad.squeeze(0).cpu().numpy().transpose(1, 2, 0)
+        misr_full_cpu = deep_misr(t_seq_pad).cpu()
+        misr16_raw = misr_full_cpu[0, :, 64:-64, 64:-64].contiguous().numpy().transpose(1, 2, 0)
         misr16_1024 = np.clip(misr16_raw + 0.18 * (misr16_raw - gaussian_filter(misr16_raw, sigma=(1.0, 1.0, 0))), 0.0, 1.0)
 
     sc_may25 = search_s2_scenes(BBOX_FCN_CORE, "2025-05-01T00:00:00Z/2025-06-10T23:59:59Z", max_cloud=10.0, limit=3)[0]
