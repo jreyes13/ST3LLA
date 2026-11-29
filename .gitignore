@@ -10,4 +10,7 @@ __pycache__/
 *.tif
 *.tiff
 data/copernicus/raw_arrays/
+data/st3lla_sr/train_cache/
+logs/
+*.npz
 *.pth

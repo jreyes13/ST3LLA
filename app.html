@@ -476,8 +476,14 @@
             <span class="badge">S2 True-Color + S1 SAR</span>
           </div>
           <p class="desc">
-            Compara con la cortinilla la imagen cruda de 10 m de Sentinel-2 frente a la reconstrucción en Super-Resolución True-Color (o el Radar Sentinel-1) sobre las tres fronteras cafetaleras.
+            Compara con la cortinilla el píxel óptico crudo de 10 m o la polarimetría de <strong>Radar Copernicus Sentinel-1 (VV/VH + RVI)</strong> frente a la reconstrucción en Super-Resolución True-Color.
           </p>
+          <div class="sel-label">Modo de Cortinilla en Fronteras Cafetaleras:</div>
+          <div class="step-chips">
+            <button class="step-chip active" id="coffee-mode-opt" onclick="setCoffeeCurtainMode('opt')">🔬 Óptico (Sentinel-2 10m ↔ Super-Resolución True-Color)</button>
+            <button class="step-chip" id="coffee-mode-sar" onclick="setCoffeeCurtainMode('sar')">📡 Fusión Radar (Sentinel-1 C-SAR VV/VH ↔ Super-Resolución True-Color)</button>
+          </div>
+          <div class="sel-label" style="margin-top:4px;">Selecciona País Productor:</div>
           <div id="coffee-cards" style="display:flex;flex-direction:column;gap:8px;"></div>
         </div>
       </section>
@@ -760,7 +766,12 @@
         return `${x.toFixed(1)},${y.toFixed(1)}`;
       }).join(' ');
 
+      const m = hc.metrics || {};
       document.getElementById('harvest-chart-box').innerHTML = `
+        <div style="display:flex;justify-content:space-between;font-size:0.7rem;font-family:'JetBrains Mono',monospace;margin-bottom:6px;color:var(--text-muted);">
+          <span>R² Agro-Climático: <strong style="color:#68D391">${m.multi_season_r2 ?? '--'}</strong></span>
+          <span>LOOCV R²: <strong style="color:var(--gold)">${m.loocv_r2 ?? '--'}</strong> · MAE: <strong>±${m.loocv_mae_million_kg ?? '--'} M kg</strong></span>
+        </div>
         <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;">
           ${bars}
           <polyline fill="none" stroke="#B9995D" stroke-width="2.3" points="${pts}" />
@@ -770,14 +781,14 @@
       `;
 
       document.getElementById('harvest-table').innerHTML = `
-        <thead><tr><th>Año</th><th>Oficial (M kg)</th><th>Pred. LOOCV</th><th>Mayo S2</th><th>Julio S2</th></tr></thead>
+        <thead><tr><th>Año</th><th>Oficial</th><th>Pred. LOOCV</th><th>Tmin Abr-May</th><th>Vigor Jul</th></tr></thead>
         <tbody>
           ${rows.map(r => `
             <tr>
               <td><strong>${r.year}</strong></td>
               <td style="color:#68D391;font-weight:700;">${r.official_m_kg} M</td>
               <td style="color:var(--gold);">${r.loocv_predicted_m_kg} M</td>
-              <td>${r.s2_may_msavi2.toFixed(3)}</td>
+              <td style="color:${(r.era5_min_apr_may_c ?? 2) < 0 ? '#FC8181' : 'var(--text-muted)'};">${r.era5_min_apr_may_c !== undefined ? r.era5_min_apr_may_c + ' °C' : r.s2_may_msavi2.toFixed(3)}</td>
               <td>${r.s2_jul_msavi2.toFixed(3)}</td>
             </tr>
           `).join('')}
@@ -786,31 +797,53 @@
     }
 
     /* ================= 4. COFFEE DEFORESTATION ANNEX ================= */
+    let coffeeMode = 'opt';
+    let coffeeIdx = 0;
+
     function initCoffeeTab() {
       const list = SR.coffee_deforestation_annex || [];
       const box = document.getElementById('coffee-cards');
       if (!box) return;
       box.innerHTML = list.map((c, idx) => `
-        <div class="step-chip ${idx === 0 ? 'active' : ''}" style="width:100%;" onclick="selectCoffeeCountry(${idx}, this)">
+        <div class="step-chip ${idx === coffeeIdx ? 'active' : ''}" style="width:100%;" onclick="selectCoffeeCountry(${idx}, this)">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <span><strong>${c.name_es}</strong></span>
             <span class="badge">-${c.rel_forest_loss_pct_yr}%/año</span>
           </div>
-          <div style="font-size:0.7rem;color:var(--gold);margin-top:2px;">${c.coffee_type_es} (${c.world_share_pct}% cuota mundial)</div>
+          <div style="font-size:0.7rem;color:var(--gold);margin-top:2px;">
+            ${c.coffee_type_es} (${c.world_share_pct}% mundial)${c.radar_rvi_mean ? ` · Radar RVI: ${c.radar_rvi_mean} (${c.radar_vh_vv_db} dB)` : ''}
+          </div>
           <div style="font-size:0.69rem;color:var(--text-muted);font-weight:400;margin-top:3px;">${c.challenge_es}</div>
         </div>
       `).join('');
     }
 
+    function refreshCoffeeCurtain() {
+      const c = (SR.coffee_deforestation_annex || [])[coffeeIdx];
+      if (!c) return;
+      switchStageMode('curtain');
+      if (coffeeMode === 'sar' && (c.s1_sar_tile || c.existing_sar)) {
+        const sarSrc = c.s1_sar_tile || c.existing_sar;
+        setCurtainImages(sarSrc, `◀ ${c.code} Radar Sentinel-1 Dual-Pol VV/VH + RVI`, c.sr_truecolor, `${c.code} Super-Resolución True-Color UltraRRDB ▶`);
+      } else {
+        setCurtainImages(c.raw_10m, `◀ ${c.code} Sentinel-2 10m Crudo (${c.date})`, c.sr_truecolor, `${c.code} Super-Resolución True-Color UltraRRDB ▶`);
+      }
+    }
+
+    window.setCoffeeCurtainMode = function(mode) {
+      coffeeMode = mode;
+      document.getElementById('coffee-mode-opt').classList.toggle('active', mode === 'opt');
+      document.getElementById('coffee-mode-sar').classList.toggle('active', mode === 'sar');
+      refreshCoffeeCurtain();
+    };
+
     window.selectCoffeeCountry = function(idx, el) {
+      coffeeIdx = idx;
       if (el) {
         el.parentElement.querySelectorAll('.step-chip').forEach(b => b.classList.remove('active'));
         el.classList.add('active');
       }
-      const c = (SR.coffee_deforestation_annex || [])[idx];
-      if (!c) return;
-      switchStageMode('curtain');
-      setCurtainImages(c.raw_10m, `◀ ${c.code} Sentinel-2 10m Crudo (${c.date})`, c.sr_truecolor, `${c.code} Super-Resolución True-Color RRDB-SRNet ▶`);
+      refreshCoffeeCurtain();
     };
 
     /* ================= 5. LEGACY CAMINO VIEWER ================= */

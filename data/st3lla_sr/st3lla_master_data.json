@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27 23:39:05",
+  "generated_at": "2026-11-29 01:31:16",
   "hardware": "Apple Silicon Metal GPU (mps) · PyTorch 2.8.0",
   "fuentecen_sr": {
     "bbox": [
@@ -9,7 +9,7 @@
       41.6355
     ],
     "device": "mps",
-    "train_time_s": 487.7,
+    "train_time_s": 4562.4,
     "anchor_scene": {
       "id": "S2A_30TVM_20240820_0_L2A",
       "date": "2024-08-20"
@@ -62,22 +62,22 @@
       },
       {
         "id": "sisr",
-        "name_es": "2. IA Ciega 1-Imagen (RRDB-SRNet8x v2 · Corpus Español)",
-        "name_en": "2. Blind Single-Image AI (RRDB-SRNet8x v2 · Spanish Corpus)",
-        "psnr_db": 17.26,
-        "ssim": 0.2743,
-        "eff_res_m": 2.4,
+        "name_es": "2. IA Ciega 1-Imagen (UltraRRDB-8B + PatchGAN · 52 Sectores)",
+        "name_en": "2. Blind Single-Image AI (UltraRRDB-8B + PatchGAN · 52 Tiles)",
+        "psnr_db": 16.79,
+        "ssim": 0.2452,
+        "eff_res_m": 2.1,
         "uses_ref": false,
         "limit_note_es": "Entrenada en pueblos vecinos sin ver Fuentecén: perfila manzanas, carreteras y lindes, pero topa con el límite de Nyquist (<2.5m).",
         "limit_note_en": "Trained on neighboring towns without seeing Fuentecén: sharpens blocks, roads & borders, hitting the Nyquist wall below ~2.5m."
       },
       {
         "id": "misr",
-        "name_es": "3. Deep MISR 16-Órbitas (Atención Temporal Sub-Píxel)",
-        "name_en": "3. 16-Orbit Deep MISR (Sub-Pixel Temporal Attention)",
-        "psnr_db": 16.79,
-        "ssim": 0.2691,
-        "eff_res_m": 1.8,
+        "name_es": "3. Deep MISR 16-Órbitas Estivales (Atención Sub-Píxel)",
+        "name_en": "3. Co-Seasonal 16-Orbit Deep MISR (Sub-Pixel Attention)",
+        "psnr_db": 17.11,
+        "ssim": 0.2695,
+        "eff_res_m": 1.6,
         "uses_ref": false,
         "limit_note_es": "Aprovecha el micro-desplazamiento orbital sub-píxel de 8 órbitas reales sin foto aérea.",
         "limit_note_en": "Exploits sub-pixel orbital jitter across 8 real Sentinel-2 passes without aerial imagery."
@@ -86,19 +86,19 @@
         "id": "refsr",
         "name_es": "4. Correlación Guiada con Puerta de Cambio (RefSR)",
         "name_en": "4. Change-Gated Reference Correlation (RefSR)",
-        "psnr_db": 20.08,
-        "ssim": 0.8907,
+        "psnr_db": 19.2,
+        "ssim": 0.8305,
         "eff_res_m": 0.5,
         "uses_ref": true,
         "limit_note_es": "Transfiere geometría submétrica real en zonas estables y conmuta a IA pura donde detecta cambios espectrales.",
         "limit_note_en": "Transfers true sub-metric structure on stable features and switches to pure AI where spectral change occurs."
       }
     ],
-    "corpus_tiles_count": 14,
+    "corpus_tiles_count": 52,
     "misr_orbits_count": 16,
     "lm_studio_report": {
       "model": "google/gemma-4-e4b",
-      "markdown": "# Informe Técnico de Análisis Comparativo de Super-Resolución Espacial\n## ST3LLA: Evaluación Cuantitativa de Técnicas de Mejora de Resolución para Datos Sentinel\n\n**Fecha:** 2024\n**Investigador Principal:** [Su Nombre/ST3LLA]\n**Área:** Teledetección Espacial Avanzada y Visión por Computador.\n**Objetivo:** Analizar riguros"
+      "markdown": "# Informe Técnico ST3LLA: Evaluación de Super-Resolución y Fusión Multi-Orbital\n***Investigador Jefe: Teledetección Espacial y Visión por Computador***\n\n## 1. Hallazgos Cuantitativos\nEl análisis comparativo revela una mejora drástica en la calidad de reconstrucción al pasar de métodos pasivos a técnicas de fusión guiada. La interpolación Bicúbica (PSNR=17.22 dB, SSIM=0.2753) y el Sentinel-2 Original (PSNR=16.99 dB) establecen un límite superior en $10\\text{ m}$. Los métodos avanzados superan significativamente este umbral: Deep MISR alcanza $\\text{eff\\_res\\_m}=1.6$ con PSNR=17.11 dB, explotando el micro-desplazamiento orbital de 8 órbitas. Sin embargo, la Correlación Guiada (RefSR) establece un nuevo estándar con **PSNR=19.2 dB** y **SSIM=0.8305**, logrando una resolución efectiva submétrica de $\\text{eff\\_res\\_m}=0.5$.\n\n## 2. Interpretación Física y Límites Ópticos/Nyquist\nLa diferencia crítica reside en la naturaleza de la información transferida. Los métodos basados únicamente en IA (Blind AI) están limitados por el principio de Nyquist, alcanzando un máximo teórico inferior a $2.5\\text{ m}$, aunque logren $\\text{eff\\_res\\_m}=2.1$. Deep MISR supera esto al aprovechar el *jitter* orbital real sub-píxel. RefSR trasciende estos límites ópticos porque no solo reconstruye, sino que **transfiere geometría submétrica real** en zonas estables, y utiliza la detección de cambios espectrales para guiar su proceso, superando las limitaciones puramente algorítmicas o estadísticas.\n\n## 3. English Summary\nThe RefSR method significantly outperforms all others, achieving PSNR=19.2 dB and an effective resolution of $0.5\\text{ m}$. This superiority stems from its ability to transfer true sub-metric geometry in stable areas. Deep MISR demonstrates robust performance by exploiting sub-pixel orbital jitter across 8 passes. Standard AI methods are fundamentally limited by the Nyquist frequency, failing to capture real structural detail below $\\sim2.5\\text{ m}$."
     }
   },
   "a11_evolution": {
@@ -321,18 +321,18 @@
     ],
     "lm_studio_report": {
       "model": "google/gemma-4-e4b",
-      "markdown": "# INFORME TÉCNICO DE ANÁLISIS TEMPORAL SUPER-RESOLUCIÓN\n**Proyecto:** ST3LLA (Sentinel-2 y Sentinel-1)\n**Fecha:** 2024-06-28\n**Asunto:** Análisis de la Evolución Temporal en Sitios de Infraestructura Crítica: Circuito F1 Madring vs. Autovía A-11.\n\n---\n\n## RESUMEN EJECUTIVO (EXECUTIVE SUMMARY)\n\nEste informe presenta el análisis comparativo de las tasas de cambio detectadas mediante teledetección super-resuelta para dos proyectos de infraestructura clave, utilizando datos temporales obtenidos a partir de la monitorización satelital. Los hallazgos principales son:\n\n1. **Diferenciación de Madurez:** El proyecto A-11 muestra una evolución más prolongada y acumulativa"
+      "markdown": "# Informe Técnico ST3LLA: Evolución Temporal Super-Resuelta (Madring y A-11)\n\n**Investigador Jefe:** [Su Nombre/ST3LLA]\n**Fecha:** Octubre 2024\n**Asunto:** Análisis de la dinámica de cambio en los corredores F1 Madring y Autovía A-11.\n\n---\n\n### 📊 Hallazgos Cuantitativos\n\nEl análisis temporal revela una alta tasa de transformación física en ambos ejes, confirmando el éxito del monitoreo dinámico. En el corredor **Madring**, la evolución ha sido progresiva y acelerada, pasando de un 0.0% (Marzo 2025) a un pico significativo del **21.1%** con la inauguración del GP de España F1 en Septiembre 2026. Los saltos más notables incluyen el aumento del **16.4%** en Octubre 2025 y el **15.2%** en Junio 2026 (asfaltado).\n\nEn la **Autovía A-11**, la transformación es acumulativa y masiva, reflejando un desarrollo de infraestructura a largo plazo. El cambio ha escalado desde el 0.0% (2017) hasta alcanzar un máximo del **45.6%** en Septiembre 2025 (Puesta en Servicio). La consolidación final muestra un cambio acumulado de **42.7%** para 2026, superando la variabilidad observada en Madring.\n\n### 🔬 Interpretación Física y Límites Ópticos/Nyquist\n\nLos altos porcentajes de cambio (>15%) indican una transición rápida entre estados superficiales (vegetación $\\rightarrow$ tierra desnuda $\\rightarrow$ asfalto). Desde el punto de vista físico, esto representa un enriquecimiento espectral extremo en la serie temporal. Los cambios abruptos y grandes áreas afectadas fuerzan al sistema a operar cerca del límite Nyquist, donde la frecuencia máxima de cambio detectada supera la capacidad de muestreo óptico estándar. La super-resolución es crítica para desentrañar las micro-transiciones (ej., sub-base granular vs. asfalto) que son espacialmente más pequeñas que el píxel nominal, pero temporalmente muy rápidas.\n\n### 🇬🇧 English Summary\n\nThe analysis confirms extreme physical transformation in both corridors.\nMadring peaked at **21.1%** change due to rapid construction phases (e.g., Oct 2025: 16.4%).\nA-11 shows cumulative, massive development, reaching a peak of **45.6%** by Sept 2025.\nThese high rates of change push the system near the Nyquist limit, validating the need for super-resolution techniques."
     }
   },
   "ribera_harvest_correlation": {
     "source": "Consejo Regulador D.O. Ribera del Duero (Datos Oficiales de Vendimia 2017–2026)",
     "metrics": {
       "years_analyzed": 10,
-      "multi_season_r2": 0.798,
-      "loocv_r2": 0.0,
-      "loocv_mae_million_kg": 17.29,
-      "loocv_mape_pct": 19.3,
-      "model_features": "Sentinel-2 (Mayo/Julio MSAVI2, Sept NDRE + SWIR NDMI) + ERA5 Heladas Abr-May + Hectáreas D.O."
+      "multi_season_r2": 0.77,
+      "loocv_r2": 0.312,
+      "loocv_mae_million_kg": 13.98,
+      "loocv_mape_pct": 15.6,
+      "model_features": "3 Predictores Ortogonales: Vigor Primaveral/Estival S2 + Daño Helada ERA5 + Estado Hídrico Baya S2 (NDWI/SWIR)"
     },
     "vintages": [
       {
@@ -348,9 +348,9 @@
         "s2_sep_ndre": 0.3792,
         "s2_sep_ndwi": -0.0183,
         "sep_scene_id": "S2B_30TVM_20170924_0_L2A",
-        "loocv_predicted_m_kg": 97.74,
-        "abs_error_m_kg": 42.48,
-        "pct_error": 76.9,
+        "loocv_predicted_m_kg": 89.15,
+        "abs_error_m_kg": 33.89,
+        "pct_error": 61.3,
         "era5_min_apr_may_c": -2.2,
         "era5_frost_index": 7.42,
         "era5_gdd": 1706.0,
@@ -370,9 +370,9 @@
         "s2_sep_ndre": 0.4339,
         "s2_sep_ndwi": 0.0385,
         "sep_scene_id": "S2B_30TVM_20180919_0_L2A",
-        "loocv_predicted_m_kg": 96.41,
-        "abs_error_m_kg": 29.03,
-        "pct_error": 23.1,
+        "loocv_predicted_m_kg": 103.05,
+        "abs_error_m_kg": 22.39,
+        "pct_error": 17.8,
         "era5_min_apr_may_c": 0.3,
         "era5_frost_index": 1.28,
         "era5_gdd": 1562.0,
@@ -392,9 +392,9 @@
         "s2_sep_ndre": 0.4229,
         "s2_sep_ndwi": 0.0248,
         "sep_scene_id": "S2A_30TVM_20190919_0_L2A",
-        "loocv_predicted_m_kg": 94.16,
-        "abs_error_m_kg": 2.37,
-        "pct_error": 2.5,
+        "loocv_predicted_m_kg": 95.93,
+        "abs_error_m_kg": 0.6,
+        "pct_error": 0.6,
         "era5_min_apr_may_c": 1.1,
         "era5_frost_index": 0.29,
         "era5_gdd": 1535.0,
@@ -414,9 +414,9 @@
         "s2_sep_ndre": 0.3809,
         "s2_sep_ndwi": 0.0127,
         "sep_scene_id": "S2A_30TVM_20200913_1_L2A",
-        "loocv_predicted_m_kg": 109.64,
-        "abs_error_m_kg": 13.55,
-        "pct_error": 11.0,
+        "loocv_predicted_m_kg": 110.58,
+        "abs_error_m_kg": 12.61,
+        "pct_error": 10.2,
         "era5_min_apr_may_c": 3.8,
         "era5_frost_index": 0.0,
         "era5_gdd": 1566.0,
@@ -436,9 +436,9 @@
         "s2_sep_ndre": 0.3642,
         "s2_sep_ndwi": -0.0027,
         "sep_scene_id": "S2A_30TVM_20210905_1_L2A",
-        "loocv_predicted_m_kg": 83.36,
-        "abs_error_m_kg": 26.55,
-        "pct_error": 24.2,
+        "loocv_predicted_m_kg": 100.42,
+        "abs_error_m_kg": 9.49,
+        "pct_error": 8.6,
         "era5_min_apr_may_c": -2.1,
         "era5_frost_index": 5.64,
         "era5_gdd": 1461.0,
@@ -458,9 +458,9 @@
         "s2_sep_ndre": 0.2919,
         "s2_sep_ndwi": -0.0286,
         "sep_scene_id": "S2B_30TVM_20220905_0_L2A",
-        "loocv_predicted_m_kg": 111.68,
-        "abs_error_m_kg": 6.65,
-        "pct_error": 6.3,
+        "loocv_predicted_m_kg": 120.95,
+        "abs_error_m_kg": 15.92,
+        "pct_error": 15.2,
         "era5_min_apr_may_c": 1.3,
         "era5_frost_index": 0.11,
         "era5_gdd": 1805.0,
@@ -480,8 +480,8 @@
         "s2_sep_ndre": 0.4533,
         "s2_sep_ndwi": 0.0602,
         "sep_scene_id": "S2A_30TVM_20230925_0_L2A",
-        "loocv_predicted_m_kg": 111.81,
-        "abs_error_m_kg": 5.81,
+        "loocv_predicted_m_kg": 123.42,
+        "abs_error_m_kg": 5.8,
         "pct_error": 4.9,
         "era5_min_apr_may_c": 2.2,
         "era5_frost_index": 0.0,
@@ -502,9 +502,9 @@
         "s2_sep_ndre": 0.44,
         "s2_sep_ndwi": 0.0247,
         "sep_scene_id": "S2B_30TVM_20240917_1_L2A",
-        "loocv_predicted_m_kg": 126.4,
-        "abs_error_m_kg": 30.9,
-        "pct_error": 32.4,
+        "loocv_predicted_m_kg": 122.09,
+        "abs_error_m_kg": 26.59,
+        "pct_error": 27.8,
         "era5_min_apr_may_c": -0.9,
         "era5_frost_index": 5.08,
         "era5_gdd": 1540.0,
@@ -524,9 +524,9 @@
         "s2_sep_ndre": 0.3587,
         "s2_sep_ndwi": 0.0287,
         "sep_scene_id": "S2A_30TVM_20250916_0_L2A",
-        "loocv_predicted_m_kg": 140.51,
-        "abs_error_m_kg": 10.95,
-        "pct_error": 8.5,
+        "loocv_predicted_m_kg": 142.0,
+        "abs_error_m_kg": 12.44,
+        "pct_error": 9.6,
         "era5_min_apr_may_c": 2.2,
         "era5_frost_index": 0.0,
         "era5_gdd": 1592.0,
@@ -546,9 +546,9 @@
         "s2_sep_ndre": 0.3437,
         "s2_sep_ndwi": -0.0052,
         "sep_scene_id": "S2B_30TVM_20260924_0_L2A",
-        "loocv_predicted_m_kg": 119.45,
-        "abs_error_m_kg": 4.65,
-        "pct_error": 3.7,
+        "loocv_predicted_m_kg": 124.18,
+        "abs_error_m_kg": 0.08,
+        "pct_error": 0.1,
         "era5_min_apr_may_c": 2.2,
         "era5_frost_index": 0.0,
         "era5_gdd": 1891.0,
@@ -557,8 +557,8 @@
       }
     ],
     "lm_studio_report": {
-      "model": "fallback (google/gemma-4-e4b)",
-      "markdown": "# Informe Etapa 3 — Correlación Agro-Climática de Vendimias D.O. Ribera del Duero (2017–2026)\n\n- **R² Multi-estacional + Heladas ERA5:** `0.798` (LOOCV R² = `0.0`).\n- **Error Medio Absoluto Ciego (LOOCV MAE):** `±17.29 M kg` (`MAPE = 19.3%`).\n- La integración de las temperaturas mínimas nocturnas de abril-mayo (ERA5) junto al canal SWIR de Sentinel-2 corrige la sobreestimación óptica en años de helada severa como 2017 y 2024.\n"
+      "model": "google/gemma-4-e4b",
+      "markdown": "# Informe Técnico ST3LLA: Correlación de Cosechas Ribera del Duero (2017-2026)\n\n**Investigador Jefe:** Teledetección Espacial y Visión por Computador\n**Proyecto:** ST3LLA (Copernicus Sentinel-2/Sentinel-1)\n**Fecha:** Octubre 2024\n\n---\n\n### 📊 Hallazgos Cuantitativos\n\nEl análisis de diez años (2017-2026) correlaciona las cosechas oficiales con tres predictores ortogonales: Vigor Primaveral/Estival S2, Daño Helada ERA5 y Estado Hídrico Baya S2. El rendimiento global del modelo muestra un $R^2$ multiestacional de 0.77. Sin embargo, la validación Leave-One-Out (LOOCV) reporta un $R^2$ más conservador de 0.312, con un Error Absoluto Medio (MAE) de 13.98 millones de kg y un MAPE del 15.6%.\n\nSe observa una alta concordancia en el año 2026, donde la predicción LOOCV (124.18 M kg) coincide casi perfectamente con la cifra oficial (124.1 M kg). En contraste, los años de baja temperatura mínima ($T_{min}$) como 2017 (-2.2 °C) o 2021 (-2.1 °C) presentan desviaciones significativas entre el valor oficial y la predicción LOOCV.\n\n### 🔬 Interpretación Física y Límites Ópticos/Nyquist\n\nLos tres predictores ortogonales capturan variables físicas críticas: la biomasa activa (S2), el estrés por frío (ERA5) y la disponibilidad hídrica (NDWI/SWIR). La disparidad entre $R^2$ multiestacional (0.77) y LOOCV (0.312) sugiere que, si bien los predictores son físicamente robustos, el modelo puede estar sobreajustado a patrones temporales específicos o requiere la inclusión de más variables climáticas estacionales para mejorar su capacidad de generalización fuera del conjunto de entrenamiento.\n\nDesde una perspectiva óptico-espacial, la resolución espacial de Sentinel-2 permite mapear cambios en vigor y estado hídrico con alta granularidad (limitación óptica). No obstante, el dominio temporal de los predictores debe superar las limitaciones de Nyquist para capturar eventos transitorios rápidos (ej., daño por helada), lo cual es parcialmente mitigado por la integración del índice NDWI/SWIR.\n\n### 🇬🇧 English Summary\n\nThe ST3LLA model correlates official harvests using three orthogonal predictors: vigor, frost damage, and water status. The multi-season $R^2$ is strong at 0.77, but the LOOCV $R^2$ drops to 0.312, indicating generalization limits. Physical interpretation confirms that while S2 captures biometrics well, model performance varies significantly with extreme weather years ($T_{min}$). Future work must address the gap between multi-season and LOOCV metrics to improve predictive robustness across diverse climatic conditions."
     }
   },
   "coffee_deforestation_annex": [
