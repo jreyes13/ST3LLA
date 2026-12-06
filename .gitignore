@@ -1,12 +1,10 @@
-.DS_Store
-*/.DS_Store
+**/.DS_Store
 *~
 *.swp
 __pycache__/
 *.pyc
 
 .venv/
-__pycache__/
 *.tif
 *.tiff
 data/copernicus/raw_arrays/
@@ -14,3 +12,9 @@ data/st3lla_sr/train_cache/
 logs/
 *.npz
 *.pth
+
+# Evaluación: se versionan resultados.json, informe.md, comparativa.jpg, máscaras, modelos de puerta y RESUMEN.md;
+# las imágenes por método y la caché de descargas se regeneran con evaluate.py
+data/st3lla_sr/eval/cache/
+data/st3lla_sr/eval/*/*.jpg
+!data/st3lla_sr/eval/*/comparativa.jpg

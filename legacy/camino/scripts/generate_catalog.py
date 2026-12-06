@@ -353,15 +353,20 @@ def build_catalog(repo_root='.'):
         json.dump(geojson_data, f, ensure_ascii=False)
     print(f"Wrote GeoJSON to {geojson_path}")
 
-    geojson_js_path = Path(repo_root) / 'data' / 'routes_geojson.js'
+    # La web (app.html, pestaña "Legado: Camino") carga el JS desde <raíz del repo>/data/
+    geojson_js_path = PROJECT_ROOT / 'data' / 'routes_geojson.js'
     with open(geojson_js_path, 'w', encoding='utf-8') as f:
         f.write('window.ROUTES_GEOJSON = ' + json.dumps(geojson_data, ensure_ascii=False) + ';')
     print(f"Wrote GeoJSON JS to {geojson_js_path}")
 
     return catalog
 
+# legacy/camino/scripts/generate_catalog.py -> legacy/camino (GPX + data) y raíz del repo (web)
+CAMINO_DIR = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = CAMINO_DIR.parent.parent
+
 if __name__ == '__main__':
-    catalog = build_catalog()
+    catalog = build_catalog(repo_root=CAMINO_DIR)
     print("\n===============================")
     print("   RESUMEN GENERAL ACTUALIZADO  ")
     print("===============================")

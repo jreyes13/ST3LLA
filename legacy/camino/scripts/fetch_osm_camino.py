@@ -227,6 +227,8 @@ TARGET_RELATIONS = [
 ]
 
 if __name__ == '__main__':
+    # Las rutas 'GPX/...' son relativas a legacy/camino/
+    os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     for item in TARGET_RELATIONS:
         try:
             print(f"\n==========================================")

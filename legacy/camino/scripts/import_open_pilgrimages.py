@@ -110,4 +110,6 @@ def fetch_and_process():
             print(f" Error processing stages for {route_id}: {e}")
 
 if __name__ == "__main__":
+    # Las rutas 'GPX/...' son relativas a legacy/camino/
+    os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     fetch_and_process()
