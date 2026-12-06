@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29 23:06:48",
+  "generated_at": "2026-12-06 15:12:18",
   "hardware": "Apple Silicon Metal GPU (mps) · PyTorch 2.8.0",
   "fuentecen_sr": {
     "bbox": [
@@ -36,81 +36,168 @@
       "raw_sep26": "data/st3lla_sr/tiles/fcn_s2_raw_sep2026.png",
       "refsr_may25": "data/st3lla_sr/tiles/fcn_sr_refsr_may2025.jpg",
       "raw_may25": "data/st3lla_sr/tiles/fcn_s2_raw_may2025.png",
-      "gan_limit": "data/st3lla_sr/tiles/fcn_sr_gan_limit.jpg"
+      "gan_limit": "data/st3lla_sr/tiles/fcn_sr_gan_limit.jpg",
+      "fusion_may25": "data/st3lla_sr/tiles/fcn_fusion_may2025.jpg",
+      "gate_may25": "data/st3lla_sr/tiles/fcn_fusion_gate_may2025.jpg",
+      "fusion_sep26": "data/st3lla_sr/tiles/fcn_fusion_sep2026.jpg",
+      "gate_sep26": "data/st3lla_sr/tiles/fcn_fusion_gate_sep2026.jpg"
     },
-    "levels_benchmark": [
-      {
-        "id": "raw_10m",
-        "name_es": "0. Sentinel-2 True-Color Original (10 m/px)",
-        "name_en": "0. Raw Sentinel-2 True-Color (10 m/px)",
-        "psnr_db": 16.99,
-        "ssim": 0.2537,
-        "eff_res_m": 10.0,
-        "uses_ref": false,
-        "limit_note_es": "Casas y calles de Fuentecén colapsadas en bloques de 10×10 m.",
-        "limit_note_en": "Fuentecén houses and streets collapsed into 10×10 m blocks."
-      },
-      {
-        "id": "bicubic",
-        "name_es": "1. Interpolación Matemática Bicúbica",
-        "name_en": "1. Standard Bicubic Interpolation",
-        "psnr_db": 17.22,
-        "ssim": 0.2753,
-        "eff_res_m": 10.0,
-        "uses_ref": false,
-        "limit_note_es": "Suaviza los dientes de sierra pero no añade información de alta frecuencia.",
-        "limit_note_en": "Smooths pixelation but adds zero high-frequency information."
-      },
-      {
-        "id": "sisr",
-        "name_es": "2. IA Física Calibrada 1-Imagen (CleanRRDB-8B · 52 Sectores)",
-        "name_en": "2. Physically Calibrated 1-Image AI (CleanRRDB-8B · 52 Tiles)",
-        "psnr_db": 17.25,
-        "ssim": 0.2734,
-        "eff_res_m": 2.2,
-        "uses_ref": false,
-        "limit_note_es": "Entrenada en pueblos vecinos sin ver Fuentecén: perfila manzanas, carreteras y lindes, pero topa con el límite de Nyquist (<2.5m).",
-        "limit_note_en": "Trained on neighboring towns without seeing Fuentecén: sharpens blocks, roads & borders, hitting the Nyquist wall below ~2.5m."
-      },
-      {
-        "id": "misr",
-        "name_es": "3. Deep MISR 16-Órbitas Estivales (Sin Artefactos Borde)",
-        "name_en": "3. 16-Orbit Co-Seasonal Deep MISR (Border-Free)",
-        "psnr_db": 17.17,
-        "ssim": 0.2728,
-        "eff_res_m": 1.7,
-        "uses_ref": false,
-        "limit_note_es": "Aprovecha el micro-desplazamiento orbital sub-píxel de 8 órbitas reales sin foto aérea.",
-        "limit_note_en": "Exploits sub-pixel orbital jitter across 8 real Sentinel-2 passes without aerial imagery."
-      },
-      {
-        "id": "refsr",
-        "name_es": "4. Correlación Guiada con Puerta de Cambio (RefSR)",
-        "name_en": "4. Change-Gated Reference Correlation (RefSR)",
-        "psnr_db": 19.5,
-        "ssim": 0.8877,
-        "eff_res_m": 0.5,
-        "uses_ref": true,
-        "limit_note_es": "Transfiere geometría submétrica real en zonas estables y conmuta a IA pura donde detecta cambios espectrales.",
-        "limit_note_en": "Transfers true sub-metric structure on stable features and switches to pure AI where spectral change occurs."
-      },
-      {
-        "id": "gan_limit",
-        "name_es": "⚠️ Límite Adversarial PatchGAN (Paradoja Percepción–Distorsión)",
-        "name_en": "⚠️ Adversarial PatchGAN Limit (Perception–Distortion Trade-off)",
-        "psnr_db": 16.79,
-        "ssim": 0.2443,
-        "eff_res_m": 2.1,
-        "uses_ref": false,
-        "limit_note_es": "Forzar una GAN más allá del límite óptico de Nyquist introduce grano de alta frecuencia y reduce el PSNR real.",
-        "limit_note_en": "Forcing a GAN past Sentinel-2's Nyquist limit injects checkerboard stippling and lowers true PSNR."
-      }
-    ],
     "corpus_tiles_count": 52,
     "misr_orbits_count": 16,
     "lm_studio_report": {
       "model": "google/gemma-4-e4b",
       "markdown": "# Informe Técnico ST3LLA: Evaluación de Super-Resolución en el Límite de Nyquist\n\n**Investigador Jefe:** [Su Nombre/ST3LLA Lead]\n**Fecha:** 2024\n**Asunto:** Comparativa de Métodos de Mejora Espacial (Sentinel-2) vs. Restricciones Ópticas.\n\n---\n\n### 📊 Hallazgos Cuantitativos\n\nEl análisis comparativo revela una clara jerarquía en la calidad de reconstrucción espacial. Los métodos puramente matemáticos o basados en IA sin referencia externa, como Bicúbica ($\\text{PSNR}=17.22 \\text{ dB}$) y CleanRRDB-8B ($\\text{PSNR}=17.31 \\text{ dB}$), mejoran marginalmente el PSNR respecto al original (16.99 dB) pero fallan en capturar la estructura real de Fuentecén.\n\nEl rendimiento óptimo se alcanza con **Correlación Guiada con Puerta de Cambio (RefSR)**, logrando un $\\text{PSNR}$ superior de $19.77 \\text{ dB}$ y un coeficiente $\\text{SSIM}=0.8854$. Este método reduce la resolución efectiva a $0.5 \\text{ m}$. Por el contrario, forzar una GAN más allá del límite óptico (PatchGAN) resulta en una degradación de la calidad ($\\text{PSNR}=16.81 \\text{ dB}$) y la introducción de artefactos visibles.\n\n### 🔬 Interpretación Física y Límites Ópticos/Nyquist\n\nLos resultados confirman que el escalamiento espacial efectivo está intrínsecamente limitado por las propiedades físicas del sensor Sentinel-2. Los métodos avanzados (MISR, CleanRRDB) demuestran capacidad para mejorar la resolución hasta $1.7 \\text{ m}$ o $2.2 \\text{ m}$, explotando fenómenos como el micro-desplazamiento orbital sub-píxel.\n\nSin embargo, RefSR supera estas limitaciones al no intentar *inventar* información de alta frecuencia; en su lugar, transfiere la geometría submétrica real en zonas estables y solo recurre a IA pura cuando detecta un cambio espectral significativo. Esto demuestra que el límite físico (Nyquist) exige una estrategia híbrida: **transferencia geométrica basada en evidencia** sobre la mera reconstrucción algorítmica.\n\n### 🇬🇧 English Summary\n\nThe analysis confirms that pure AI super-resolution methods struggle near the Nyquist limit, often introducing artifacts or failing to capture true structure.\nRefSR significantly outperforms all tested techniques ($\\text{PSNR}=19.77 \\text{ dB}$), achieving a $0.5 \\text{ m}$ effective resolution.\nThis superior performance is attributed to its hybrid approach: transferring real sub-metric geometry where possible.\nThe findings underscore that physical constraints dictate the need for evidence-based fusion over pure algorithmic reconstruction."
+    },
+    "honest_eval": {
+      "rows": [
+        {
+          "id": "bicubic",
+          "name_es": "Sentinel-2 bicúbica (10 m)",
+          "psnr_y": 17.55,
+          "ssim_y": 0.248,
+          "psnr_y_cambio": 18.22,
+          "eff_res_es": "10.6 m",
+          "n": 21
+        },
+        {
+          "id": "sisr_publicado",
+          "name_es": "IA de 1 imagen (SISR, la publicada)",
+          "psnr_y": 17.07,
+          "ssim_y": 0.243,
+          "psnr_y_cambio": 16.77,
+          "eff_res_es": "10.6 m",
+          "n": 21
+        },
+        {
+          "id": "misr16",
+          "name_es": "IA de 16 órbitas (MISR)",
+          "psnr_y": 17.33,
+          "ssim_y": 0.245,
+          "psnr_y_cambio": 17.56,
+          "eff_res_es": "10.8 m",
+          "n": 21
+        },
+        {
+          "id": "pnoa_ancla",
+          "name_es": "PNOA anterior tal cual",
+          "psnr_y": 18.18,
+          "ssim_y": 0.435,
+          "psnr_y_cambio": 15.7,
+          "eff_res_es": "1.8 m (detalle de la PNOA, 0,25 m nativos, solo donde no hay cambio)",
+          "n": 21
+        },
+        {
+          "id": "fusion_b23",
+          "name_es": "Fusión PNOA anterior + Sentinel-2 con puerta (B-23)",
+          "psnr_y": 18.54,
+          "ssim_y": 0.438,
+          "psnr_y_cambio": 17.72,
+          "eff_res_es": "1.8 m (detalle de la PNOA, 0,25 m nativos, solo donde no hay cambio)",
+          "n": 21
+        }
+      ],
+      "note_es": "Media de <strong>21 casos</strong> (7 pueblos de la Ribera × pares de años PNOA 2023/2020, 2020/2017 y 2023/2017). La verdad es una PNOA de otro año que ningún método ve; la puerta de la fusión se entrenó <em>sin</em> el pueblo evaluado (leave-one-site-out). cPSNR sobre luminancia a ~1,5 m/px. Resolución efectiva: FRC con umbral 1/7, mediana. Detalle: <code>data/st3lla_sr/eval/LOSO.md</code>.",
+      "summary_es": "🔬 [Fuentecén · límite medido]:\nCon Sentinel-2 solo, la resolución efectiva se queda en 10.6 m (bicúbica), 10.6 m (SISR) y 10.8 m (MISR 16 órbitas): la IA no inventa detalle real por debajo de ~10 m. La fusión con la PNOA anterior da 18.54 dB frente a 18.18 dB de la PNOA sin más (19/21 casos mejores), y en las zonas que cambiaron 17.72 dB frente a 15.7 dB (aún por debajo de Sentinel-2 solo, 18.22 dB: la puerta solo detecta ~la mitad del cambio real).",
+      "casos": 21,
+      "sitios": [
+        "castrillo_vega",
+        "fuentecen",
+        "fuentelisendo",
+        "haza_hillside",
+        "la_horra",
+        "pedrosa_duero",
+        "roa_duero"
+      ],
+      "generado": "2026-12-06 15:11:44"
+    },
+    "levels_benchmark_retirado": {
+      "motivo": "Medido contra la misma PNOA usada como referencia o sin protocolo (ver docs/ESTADO.md H-01..H-04)",
+      "datos": [
+        {
+          "id": "raw_10m",
+          "name_es": "0. Sentinel-2 True-Color Original (10 m/px)",
+          "name_en": "0. Raw Sentinel-2 True-Color (10 m/px)",
+          "psnr_db": 16.99,
+          "ssim": 0.2537,
+          "eff_res_m": 10.0,
+          "uses_ref": false,
+          "limit_note_es": "Casas y calles de Fuentecén colapsadas en bloques de 10×10 m.",
+          "limit_note_en": "Fuentecén houses and streets collapsed into 10×10 m blocks."
+        },
+        {
+          "id": "bicubic",
+          "name_es": "1. Interpolación Matemática Bicúbica",
+          "name_en": "1. Standard Bicubic Interpolation",
+          "psnr_db": 17.22,
+          "ssim": 0.2753,
+          "eff_res_m": 10.0,
+          "uses_ref": false,
+          "limit_note_es": "Suaviza los dientes de sierra pero no añade información de alta frecuencia.",
+          "limit_note_en": "Smooths pixelation but adds zero high-frequency information."
+        },
+        {
+          "id": "sisr",
+          "name_es": "2. IA Física Calibrada 1-Imagen (CleanRRDB-8B · 52 Sectores)",
+          "name_en": "2. Physically Calibrated 1-Image AI (CleanRRDB-8B · 52 Tiles)",
+          "psnr_db": 17.25,
+          "ssim": 0.2734,
+          "eff_res_m": 2.2,
+          "uses_ref": false,
+          "limit_note_es": "Entrenada en pueblos vecinos sin ver Fuentecén: perfila manzanas, carreteras y lindes, pero topa con el límite de Nyquist (<2.5m).",
+          "limit_note_en": "Trained on neighboring towns without seeing Fuentecén: sharpens blocks, roads & borders, hitting the Nyquist wall below ~2.5m."
+        },
+        {
+          "id": "misr",
+          "name_es": "3. Deep MISR 16-Órbitas Estivales (Sin Artefactos Borde)",
+          "name_en": "3. 16-Orbit Co-Seasonal Deep MISR (Border-Free)",
+          "psnr_db": 17.17,
+          "ssim": 0.2728,
+          "eff_res_m": 1.7,
+          "uses_ref": false,
+          "limit_note_es": "Aprovecha el micro-desplazamiento orbital sub-píxel de 8 órbitas reales sin foto aérea.",
+          "limit_note_en": "Exploits sub-pixel orbital jitter across 8 real Sentinel-2 passes without aerial imagery."
+        },
+        {
+          "id": "refsr",
+          "name_es": "4. Correlación Guiada con Puerta de Cambio (RefSR)",
+          "name_en": "4. Change-Gated Reference Correlation (RefSR)",
+          "psnr_db": 19.5,
+          "ssim": 0.8877,
+          "eff_res_m": 0.5,
+          "uses_ref": true,
+          "limit_note_es": "Transfiere geometría submétrica real en zonas estables y conmuta a IA pura donde detecta cambios espectrales.",
+          "limit_note_en": "Transfers true sub-metric structure on stable features and switches to pure AI where spectral change occurs."
+        },
+        {
+          "id": "gan_limit",
+          "name_es": "⚠️ Límite Adversarial PatchGAN (Paradoja Percepción–Distorsión)",
+          "name_en": "⚠️ Adversarial PatchGAN Limit (Perception–Distortion Trade-off)",
+          "psnr_db": 16.79,
+          "ssim": 0.2443,
+          "eff_res_m": 2.1,
+          "uses_ref": false,
+          "limit_note_es": "Forzar una GAN más allá del límite óptico de Nyquist introduce grano de alta frecuencia y reduce el PSNR real.",
+          "limit_note_en": "Forcing a GAN past Sentinel-2's Nyquist limit injects checkerboard stippling and lowers true PSNR."
+        }
+      ]
+    },
+    "fusion_exports": {
+      "may25": {
+        "cambio_pct": 23.4,
+        "pnoa_ancla_año": 2023,
+        "ancla_posterior": false,
+        "s2_ancla_id": "S2A_30TVM_20230806_0_L2A",
+        "modelo": "data/st3lla_sr/models/change_gate_prod.json",
+        "temporal": false
+      },
+      "sep26": {
+        "cambio_pct": 13.2,
+        "pnoa_ancla_año": 2023,
+        "ancla_posterior": false,
+        "s2_ancla_id": "S2A_30TVM_20230806_0_L2A",
+        "modelo": "data/st3lla_sr/models/change_gate_prod.json",
+        "temporal": false
+      }
     }
   },
   "a11_evolution": {
@@ -131,10 +218,18 @@
         "scene_id": "S2B_30TVM_20170924_0_L2A",
         "date": "2017-09-24",
         "cloud_pct": 1.89,
-        "changed_area_pct": 0.0,
         "raw_10m": "data/st3lla_sr/tiles/a11_2017_raw10m.png",
         "ai_sisr": "data/st3lla_sr/tiles/a11_2017_sisr.jpg",
-        "ai_hybrid": "data/st3lla_sr/tiles/a11_2017_hybrid.jpg"
+        "ai_fusion": "data/st3lla_sr/tiles/a11_2017_fusion.jpg",
+        "fusion_gate": "data/st3lla_sr/tiles/a11_2017_fusion_gate.jpg",
+        "changed_area_pct": 13.0,
+        "fusion": {
+          "pnoa_ancla_año": 2017,
+          "ancla_posterior": false,
+          "s2_ancla_id": "S2B_30TVM_20170716_0_L2A",
+          "modelo": "data/st3lla_sr/models/change_gate_prod.json",
+          "temporal": false
+        }
       },
       {
         "key": "2019",
@@ -145,10 +240,18 @@
         "scene_id": "S2B_30TVM_20190904_1_L2A",
         "date": "2019-09-04",
         "cloud_pct": 0.39,
-        "changed_area_pct": 26.7,
         "raw_10m": "data/st3lla_sr/tiles/a11_2019_raw10m.png",
         "ai_sisr": "data/st3lla_sr/tiles/a11_2019_sisr.jpg",
-        "ai_hybrid": "data/st3lla_sr/tiles/a11_2019_hybrid.jpg"
+        "ai_fusion": "data/st3lla_sr/tiles/a11_2019_fusion.jpg",
+        "fusion_gate": "data/st3lla_sr/tiles/a11_2019_fusion_gate.jpg",
+        "changed_area_pct": 11.3,
+        "fusion": {
+          "pnoa_ancla_año": 2017,
+          "ancla_posterior": false,
+          "s2_ancla_id": "S2B_30TVM_20170716_0_L2A",
+          "modelo": "data/st3lla_sr/models/change_gate_prod.json",
+          "temporal": false
+        }
       },
       {
         "key": "2021",
@@ -159,10 +262,18 @@
         "scene_id": "S2A_30TVM_20210905_1_L2A",
         "date": "2021-09-05",
         "cloud_pct": 1.26,
-        "changed_area_pct": 26.5,
         "raw_10m": "data/st3lla_sr/tiles/a11_2021_raw10m.png",
         "ai_sisr": "data/st3lla_sr/tiles/a11_2021_sisr.jpg",
-        "ai_hybrid": "data/st3lla_sr/tiles/a11_2021_hybrid.jpg"
+        "ai_fusion": "data/st3lla_sr/tiles/a11_2021_fusion.jpg",
+        "fusion_gate": "data/st3lla_sr/tiles/a11_2021_fusion_gate.jpg",
+        "changed_area_pct": 15.1,
+        "fusion": {
+          "pnoa_ancla_año": 2020,
+          "ancla_posterior": false,
+          "s2_ancla_id": "S2A_30TVM_20200824_1_L2A",
+          "modelo": "data/st3lla_sr/models/change_gate_prod.json",
+          "temporal": false
+        }
       },
       {
         "key": "2023",
@@ -173,10 +284,18 @@
         "scene_id": "S2A_30TVM_20230925_0_L2A",
         "date": "2023-09-25",
         "cloud_pct": 0.0,
-        "changed_area_pct": 33.8,
         "raw_10m": "data/st3lla_sr/tiles/a11_2023_raw10m.png",
         "ai_sisr": "data/st3lla_sr/tiles/a11_2023_sisr.jpg",
-        "ai_hybrid": "data/st3lla_sr/tiles/a11_2023_hybrid.jpg"
+        "ai_fusion": "data/st3lla_sr/tiles/a11_2023_fusion.jpg",
+        "fusion_gate": "data/st3lla_sr/tiles/a11_2023_fusion_gate.jpg",
+        "changed_area_pct": 8.4,
+        "fusion": {
+          "pnoa_ancla_año": 2023,
+          "ancla_posterior": false,
+          "s2_ancla_id": "S2A_30TVM_20230806_0_L2A",
+          "modelo": "data/st3lla_sr/models/change_gate_prod.json",
+          "temporal": false
+        }
       },
       {
         "key": "2025",
@@ -187,10 +306,18 @@
         "scene_id": "S2B_30TVM_20250823_0_L2A",
         "date": "2025-08-23",
         "cloud_pct": 0.0,
-        "changed_area_pct": 45.6,
         "raw_10m": "data/st3lla_sr/tiles/a11_2025_raw10m.png",
         "ai_sisr": "data/st3lla_sr/tiles/a11_2025_sisr.jpg",
-        "ai_hybrid": "data/st3lla_sr/tiles/a11_2025_hybrid.jpg"
+        "ai_fusion": "data/st3lla_sr/tiles/a11_2025_fusion.jpg",
+        "fusion_gate": "data/st3lla_sr/tiles/a11_2025_fusion_gate.jpg",
+        "changed_area_pct": 14.4,
+        "fusion": {
+          "pnoa_ancla_año": 2023,
+          "ancla_posterior": false,
+          "s2_ancla_id": "S2A_30TVM_20230806_0_L2A",
+          "modelo": "data/st3lla_sr/models/change_gate_prod.json",
+          "temporal": false
+        }
       },
       {
         "key": "2026",
@@ -201,10 +328,18 @@
         "scene_id": "S2B_30TVM_20260924_0_L2A",
         "date": "2026-09-24",
         "cloud_pct": 0.0,
-        "changed_area_pct": 42.7,
         "raw_10m": "data/st3lla_sr/tiles/a11_2026_raw10m.png",
         "ai_sisr": "data/st3lla_sr/tiles/a11_2026_sisr.jpg",
-        "ai_hybrid": "data/st3lla_sr/tiles/a11_2026_hybrid.jpg"
+        "ai_fusion": "data/st3lla_sr/tiles/a11_2026_fusion.jpg",
+        "fusion_gate": "data/st3lla_sr/tiles/a11_2026_fusion_gate.jpg",
+        "changed_area_pct": 13.2,
+        "fusion": {
+          "pnoa_ancla_año": 2023,
+          "ancla_posterior": false,
+          "s2_ancla_id": "S2A_30TVM_20230806_0_L2A",
+          "modelo": "data/st3lla_sr/models/change_gate_prod.json",
+          "temporal": false
+        }
       }
     ],
     "pnoa_modern": "data/st3lla_sr/tiles/a11_pnoa_2024.jpg"
@@ -227,10 +362,18 @@
         "scene_id": "S2C_30TVK_20250331_0_L2A",
         "date": "2025-03-31",
         "cloud_pct": 0.01,
-        "changed_area_pct": 0.0,
         "raw_10m": "data/st3lla_sr/tiles/madring_mar2025_raw10m.png",
         "ai_sisr": "data/st3lla_sr/tiles/madring_mar2025_sisr.jpg",
-        "ai_hybrid": "data/st3lla_sr/tiles/madring_mar2025_hybrid.jpg"
+        "ai_fusion": "data/st3lla_sr/tiles/madring_mar2025_fusion.jpg",
+        "fusion_gate": "data/st3lla_sr/tiles/madring_mar2025_fusion_gate.jpg",
+        "changed_area_pct": 16.6,
+        "fusion": {
+          "pnoa_ancla_año": 2023,
+          "ancla_posterior": false,
+          "s2_ancla_id": "S2A_30TVK_20230806_0_L2A",
+          "modelo": "data/st3lla_sr/models/change_gate_prod.json",
+          "temporal": false
+        }
       },
       {
         "key": "may2025",
@@ -241,10 +384,18 @@
         "scene_id": "S2A_30TVK_20250608_0_L2A",
         "date": "2025-06-08",
         "cloud_pct": 0.0,
-        "changed_area_pct": 9.3,
         "raw_10m": "data/st3lla_sr/tiles/madring_may2025_raw10m.png",
         "ai_sisr": "data/st3lla_sr/tiles/madring_may2025_sisr.jpg",
-        "ai_hybrid": "data/st3lla_sr/tiles/madring_may2025_hybrid.jpg"
+        "ai_fusion": "data/st3lla_sr/tiles/madring_may2025_fusion.jpg",
+        "fusion_gate": "data/st3lla_sr/tiles/madring_may2025_fusion_gate.jpg",
+        "changed_area_pct": 8.7,
+        "fusion": {
+          "pnoa_ancla_año": 2023,
+          "ancla_posterior": false,
+          "s2_ancla_id": "S2A_30TVK_20230806_0_L2A",
+          "modelo": "data/st3lla_sr/models/change_gate_prod.json",
+          "temporal": false
+        }
       },
       {
         "key": "aug2025",
@@ -255,10 +406,18 @@
         "scene_id": "S2B_30TVK_20250823_0_L2A",
         "date": "2025-08-23",
         "cloud_pct": 0.03,
-        "changed_area_pct": 10.2,
         "raw_10m": "data/st3lla_sr/tiles/madring_aug2025_raw10m.png",
         "ai_sisr": "data/st3lla_sr/tiles/madring_aug2025_sisr.jpg",
-        "ai_hybrid": "data/st3lla_sr/tiles/madring_aug2025_hybrid.jpg"
+        "ai_fusion": "data/st3lla_sr/tiles/madring_aug2025_fusion.jpg",
+        "fusion_gate": "data/st3lla_sr/tiles/madring_aug2025_fusion_gate.jpg",
+        "changed_area_pct": 5.3,
+        "fusion": {
+          "pnoa_ancla_año": 2023,
+          "ancla_posterior": false,
+          "s2_ancla_id": "S2A_30TVK_20230806_0_L2A",
+          "modelo": "data/st3lla_sr/models/change_gate_prod.json",
+          "temporal": false
+        }
       },
       {
         "key": "oct2025",
@@ -269,10 +428,18 @@
         "scene_id": "S2C_30TVK_20251027_0_L2A",
         "date": "2025-10-27",
         "cloud_pct": 0.01,
-        "changed_area_pct": 16.4,
         "raw_10m": "data/st3lla_sr/tiles/madring_oct2025_raw10m.png",
         "ai_sisr": "data/st3lla_sr/tiles/madring_oct2025_sisr.jpg",
-        "ai_hybrid": "data/st3lla_sr/tiles/madring_oct2025_hybrid.jpg"
+        "ai_fusion": "data/st3lla_sr/tiles/madring_oct2025_fusion.jpg",
+        "fusion_gate": "data/st3lla_sr/tiles/madring_oct2025_fusion_gate.jpg",
+        "changed_area_pct": 5.8,
+        "fusion": {
+          "pnoa_ancla_año": 2023,
+          "ancla_posterior": false,
+          "s2_ancla_id": "S2A_30TVK_20230806_0_L2A",
+          "modelo": "data/st3lla_sr/models/change_gate_prod.json",
+          "temporal": false
+        }
       },
       {
         "key": "feb2026",
@@ -283,10 +450,18 @@
         "scene_id": "S2B_30TVK_20260226_0_L2A",
         "date": "2026-02-26",
         "cloud_pct": 0.0,
-        "changed_area_pct": 13.4,
         "raw_10m": "data/st3lla_sr/tiles/madring_feb2026_raw10m.png",
         "ai_sisr": "data/st3lla_sr/tiles/madring_feb2026_sisr.jpg",
-        "ai_hybrid": "data/st3lla_sr/tiles/madring_feb2026_hybrid.jpg"
+        "ai_fusion": "data/st3lla_sr/tiles/madring_feb2026_fusion.jpg",
+        "fusion_gate": "data/st3lla_sr/tiles/madring_feb2026_fusion_gate.jpg",
+        "changed_area_pct": 14.0,
+        "fusion": {
+          "pnoa_ancla_año": 2023,
+          "ancla_posterior": false,
+          "s2_ancla_id": "S2A_30TVK_20230806_0_L2A",
+          "modelo": "data/st3lla_sr/models/change_gate_prod.json",
+          "temporal": false
+        }
       },
       {
         "key": "apr2026",
@@ -297,10 +472,18 @@
         "scene_id": "S2A_30TVK_20260427_2_L2A",
         "date": "2026-04-27",
         "cloud_pct": 0.0,
-        "changed_area_pct": 10.9,
         "raw_10m": "data/st3lla_sr/tiles/madring_apr2026_raw10m.png",
         "ai_sisr": "data/st3lla_sr/tiles/madring_apr2026_sisr.jpg",
-        "ai_hybrid": "data/st3lla_sr/tiles/madring_apr2026_hybrid.jpg"
+        "ai_fusion": "data/st3lla_sr/tiles/madring_apr2026_fusion.jpg",
+        "fusion_gate": "data/st3lla_sr/tiles/madring_apr2026_fusion_gate.jpg",
+        "changed_area_pct": 15.7,
+        "fusion": {
+          "pnoa_ancla_año": 2023,
+          "ancla_posterior": false,
+          "s2_ancla_id": "S2A_30TVK_20230806_0_L2A",
+          "modelo": "data/st3lla_sr/models/change_gate_prod.json",
+          "temporal": false
+        }
       },
       {
         "key": "jun2026",
@@ -311,10 +494,18 @@
         "scene_id": "S2A_30TVK_20260703_0_L2A",
         "date": "2026-07-03",
         "cloud_pct": 0.0,
-        "changed_area_pct": 15.2,
         "raw_10m": "data/st3lla_sr/tiles/madring_jun2026_raw10m.png",
         "ai_sisr": "data/st3lla_sr/tiles/madring_jun2026_sisr.jpg",
-        "ai_hybrid": "data/st3lla_sr/tiles/madring_jun2026_hybrid.jpg"
+        "ai_fusion": "data/st3lla_sr/tiles/madring_jun2026_fusion.jpg",
+        "fusion_gate": "data/st3lla_sr/tiles/madring_jun2026_fusion_gate.jpg",
+        "changed_area_pct": 8.2,
+        "fusion": {
+          "pnoa_ancla_año": 2023,
+          "ancla_posterior": false,
+          "s2_ancla_id": "S2A_30TVK_20230806_0_L2A",
+          "modelo": "data/st3lla_sr/models/change_gate_prod.json",
+          "temporal": false
+        }
       },
       {
         "key": "sep2026",
@@ -325,15 +516,23 @@
         "scene_id": "S2A_30TVK_20260921_0_L2A",
         "date": "2026-09-21",
         "cloud_pct": 0.0,
-        "changed_area_pct": 21.1,
         "raw_10m": "data/st3lla_sr/tiles/madring_sep2026_raw10m.png",
         "ai_sisr": "data/st3lla_sr/tiles/madring_sep2026_sisr.jpg",
-        "ai_hybrid": "data/st3lla_sr/tiles/madring_sep2026_hybrid.jpg"
+        "ai_fusion": "data/st3lla_sr/tiles/madring_sep2026_fusion.jpg",
+        "fusion_gate": "data/st3lla_sr/tiles/madring_sep2026_fusion_gate.jpg",
+        "changed_area_pct": 7.5,
+        "fusion": {
+          "pnoa_ancla_año": 2023,
+          "ancla_posterior": false,
+          "s2_ancla_id": "S2A_30TVK_20230806_0_L2A",
+          "modelo": "data/st3lla_sr/models/change_gate_prod.json",
+          "temporal": false
+        }
       }
     ],
     "lm_studio_report": {
-      "model": "google/gemma-4-e4b",
-      "markdown": "# Informe Técnico ST3LLA: Análisis de Evolución Temporal Super-Resuelta\n**Proyecto:** ST3LLA (Copernicus Sentinel-2/Sentinel-1) | **Fecha:** [Actual]\n\nEl análisis temporal super-resuelto sobre los tramos F1 Madring y A-11 confirma una dinámica de transformación antropogénica masiva, evidenciada por cambios significativos en la cobertura terrestre a lo largo del tiempo.\n\n### 📊 Hallazgos Cuantitativos\nLa Autovía A-11 muestra el mayor grado de alteración acumulativa, alcanzando un pico de **45.6%** de cambio entre septiembre de 2025 y su puesta en servicio. Este valor supera significativamente la evolución observada en F1 Madring. En este último tramo, el máximo cambio se registra el 21 de septiembre de 2026, con un incremento del **21.1%**, lo que correlaciona directamente con la inauguración y consolidación operativa (GP de España F1).\n\nSe observa una tendencia lineal en ambos casos: los cambios más altos ocurren en periodos recientes (2025-2026), superando el impacto inicial registrado en 2017 (A-11) o marzo de 2025 (Madring), lo que indica la fase crítica de ejecución y finalización de obra.\n\n### 🔬 Interpretación Física y Límites Ópticos/Nyquist\nLos altos porcentajes de cambio son físicamente consistentes con procesos de ingeniería civil a gran escala: remoción de vegetación, movimiento de tierras (desbroce, excavaciones) y deposición de materiales bituminosos. La alta varianza temporal detectada por el *backbone* ST3LLA-CleanRRDB sugiere una excelente capacidad para discriminar entre cambios estacionales y permanentes.\n\nDesde la perspectiva óptico-temporal, si bien la super-resolución mejora la detección espacial de bordes (estructura), los límites están definidos por la **frecuencia de muestreo temporal**. Para capturar con precisión el ritmo acelerado de las obras (ej., 2025 a 2026), es crucial que el intervalo entre adquisiciones sea menor que el periodo natural del cambio más rápido, manteniendo una alta sensibilidad al *drift* de la superficie.\n\n### 🇬🇧 English Summary\nThe A-11 corridor shows the highest cumulative change (45.6% by Aug 2025). F1 Madring exhibits a rapid peak transformation of 21.1% upon inauguration in late 2026. These high percentages confirm massive, recent anthropogenic land use alteration. The analysis highlights that temporal sampling frequency is key to resolving the accelerated construction timeline."
+      "model": "offline-fallback",
+      "markdown": "# Informe Etapa 2 — Seguimiento de Obra Civil Rápida sin Google Maps\n\n- **Red activa:** `ST3LLA-CleanRRDB-8B-ESRGAN (52-Tile Anti-Grain Calibrated)` con inyección de borde NIR en zonas de cambio estructural.\n- **Circuito F1 Madring:** `8` hitos reales Sentinel-2 desde marzo 2025 hasta el GP inaugural de septiembre 2026.\n- **Autovía del Duero (A-11):** `6` hitos plurianuales (`2017–2026`).\n"
     }
   },
   "ribera_harvest_correlation": {

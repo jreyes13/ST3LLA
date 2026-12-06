@@ -177,29 +177,29 @@
             Buscando el límite físico de la Inteligencia Artificial: de píxeles satelitales de 10 metros en Sentinel-2 a fotografía True-Color en Super-Resolución.
           </p>
           <p class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-3xl mx-auto" data-i18n="hero_desc">
-            Partiendo de <strong>Fuentecén (Ribera del Duero)</strong> como laboratorio de calibración, ST3LLA entrena redes neuronales profundas (<code>RRDB-SRNet8x</code>) y algoritmos de correlación guiada para transformar imágenes borrosas True-Color de Copernicus (disponibles cada 5 días) en imágenes de alta definición, aplicándolo después a obras rápidas sin Google Maps (<strong>Autovía A-11</strong> y el circuito de F1 <strong>Madring</strong>) y al análisis de las <strong>cosechas reales de uva (2017–2026)</strong>.
+            Partiendo de <strong>Fuentecén (Ribera del Duero)</strong> como laboratorio de calibración, ST3LLA entrena redes neuronales profundas (<code>RRDB-SRNet8x</code>) y algoritmos de correlación guiada y mide sin trampas cuánto detalle real se puede sacar de Copernicus (cada 5 días): con Sentinel-2 solo, unos 10 m; con una ortofoto PNOA anterior, 25 cm donde el terreno no ha cambiado. Lo aplicamos después a obras rápidas sin Google Maps (<strong>Autovía A-11</strong> y el circuito de F1 <strong>Madring</strong>) y al análisis de las <strong>cosechas reales de uva (2017–2026)</strong>.
           </p>
         </div>
 
         <!-- Preset Selector Bar for the Hero Curtain -->
         <div class="flex flex-wrap items-center justify-center gap-2 mb-4" id="hero-presets">
-          <button class="preset-btn active" data-left="data/st3lla_sr/tiles/fcn_s2_raw_may2025.png" data-right="data/st3lla_sr/tiles/fcn_sr_refsr_may2025.jpg" data-llbl="◀ Sentinel-2 True-Color Crudo 10m (Mayo 2025)" data-rlbl="ST3LLA Super-Resolución Correlacionada (Mayo 2025) ▶">
-            1. Fuentecén: S2 10m Crudo ↔ Super-Resolución IA
+          <button class="preset-btn active" data-left="data/st3lla_sr/tiles/fcn_s2_raw_may2025.png" data-right="data/st3lla_sr/tiles/fcn_fusion_may2025.jpg" data-llbl="◀ Sentinel-2 True-Color Crudo 10m (Mayo 2025)" data-rlbl="Fusión PNOA anterior + Sentinel-2 (Mayo 2025) ▶">
+            1. Fuentecén: S2 10 m crudo ↔ Fusión PNOA + S2
           </button>
           <button class="preset-btn" data-left="data/st3lla_sr/tiles/fcn_s2_raw10m.png" data-right="data/st3lla_sr/tiles/fcn_sr_sisr_blind.jpg" data-llbl="◀ Sentinel-2 10m Original (Bloques)" data-rlbl="IA Ciega 1-Imagen RRDB-SRNet (Límite Físico sin foto previa) ▶">
             2. El Límite Puro: S2 10m ↔ IA Ciega (Sin Referencia)
           </button>
-          <button class="preset-btn" data-left="data/st3lla_sr/tiles/madring_mar2025_hybrid.jpg" data-right="data/st3lla_sr/tiles/madring_sep2026_hybrid.jpg" data-llbl="◀ Madring Marzo 2025 (Solar Valdebebas Pre-Obras)" data-rlbl="Madring Sept 2026 (Circuito F1 & La Monumental Construidos) ▶">
+          <button class="preset-btn" data-left="data/st3lla_sr/tiles/madring_mar2025_raw10m.png" data-right="data/st3lla_sr/tiles/madring_sep2026_raw10m.png" data-llbl="◀ Madring Marzo 2025 (Solar Valdebebas Pre-Obras)" data-rlbl="Madring Sept 2026 (Circuito F1 & La Monumental Construidos) ▶">
             3. Circuito F1 Madring: Pre-Obras 2025 ↔ GP España 2026
           </button>
-          <button class="preset-btn" data-left="data/st3lla_sr/tiles/a11_2017_hybrid.jpg" data-right="data/st3lla_sr/tiles/a11_2026_hybrid.jpg" data-llbl="◀ Corredor Ribera 2017 (Parcelas Agrícolas)" data-rlbl="Autovía del Duero A-11 en 2026 (Doble Calzada) ▶">
+          <button class="preset-btn" data-left="data/st3lla_sr/tiles/a11_2017_raw10m.png" data-right="data/st3lla_sr/tiles/a11_2026_raw10m.png" data-llbl="◀ Corredor Ribera 2017 (Parcelas Agrícolas)" data-rlbl="Autovía del Duero A-11 en 2026 (Doble Calzada) ▶">
             4. Autovía A-11: Campos 2017 ↔ Autovía 2026
           </button>
         </div>
 
         <!-- Giant Interactive Split-Curtain -->
         <div class="curtain-stage" id="hero-curtain">
-          <img id="hero-img-right" src="data/st3lla_sr/tiles/fcn_sr_refsr_may2025.jpg" alt="After / Super-Resolution">
+          <img id="hero-img-right" src="data/st3lla_sr/tiles/fcn_fusion_may2025.jpg" alt="After / Super-Resolution">
           <img id="hero-img-left" src="data/st3lla_sr/tiles/fcn_s2_raw_may2025.png" alt="Before / Sentinel-2 10m" class="curtain-left-clip">
           <div class="curtain-divider" id="hero-divider">
             <div class="curtain-handle"><i class="fa-solid fa-arrows-left-right text-sm"></i></div>
@@ -208,7 +208,7 @@
             ◀ Sentinel-2 True-Color Crudo 10m (Mayo 2025)
           </div>
           <div id="hero-lbl-right" class="absolute bottom-4 right-4 px-3 py-1.5 rounded-lg bg-slate-950/85 border border-[#B9995D]/60 text-xs font-mono text-[#B9995D] font-bold z-10 pointer-events-none">
-            ST3LLA Super-Resolución Correlacionada (Mayo 2025) ▶
+            Fusión PNOA anterior + Sentinel-2 (Mayo 2025) ▶
           </div>
         </div>
 
@@ -241,7 +241,7 @@
             </p>
           </div>
           <div class="pt-4 border-t border-white/10 font-mono text-xs text-blue-300">
-            PSNR: 16.71 dB → 17.61 dB · Límite Nyquist ~2.5 m
+            Medido (21 casos): res. efectiva 10,6 m · 17,07 dB vs 17,55 dB de la bicúbica
           </div>
         </div>
 
@@ -254,20 +254,20 @@
             </p>
           </div>
           <div class="pt-4 border-t border-white/10 font-mono text-xs text-emerald-300">
-            8 escenas reales 30TVM fusionadas · Cero alucinación
+            Medido (21 casos): 16 órbitas · res. efectiva 10,8 m · no supera a la bicúbica
           </div>
         </div>
 
         <div class="st-card rounded-2xl p-7 flex flex-col justify-between">
           <div>
-            <span class="px-2.5 py-1 rounded bg-[#B9995D]/20 text-[#B9995D] border border-[#B9995D]/40 font-mono text-xs font-bold">NIVEL 3 · CORRELACIÓN GUIADA (RefSR)</span>
-            <h3 class="text-xl font-bold text-white mt-4 mb-2" data-i18n="l3_t">Transferencia Estructural con Puerta de Cambio</h3>
+            <span class="px-2.5 py-1 rounded bg-[#B9995D]/20 text-[#B9995D] border border-[#B9995D]/40 font-mono text-xs font-bold">NIVEL 3 · FUSIÓN CON PUERTA DE CAMBIO</span>
+            <h3 class="text-xl font-bold text-white mt-4 mb-2" data-i18n="l3_t">PNOA anterior + Sentinel-2 donde hay cambio</h3>
             <p class="text-slate-300 text-sm leading-relaxed mb-4" data-i18n="l3_d">
-              Usa una foto real conocida del Día Ancla ($t_0$) para inyectar detalle submétrico (tejados, bodegas, cepas) en las fechas futuras de Sentinel-2 (ej. <strong>Primavera Mayo 2025</strong> o <strong>Septiembre 2026</strong>), pero <strong>desconecta automáticamente la referencia</strong> allí donde detecta obras o cambios reales.
+              Toma la última ortofoto PNOA anterior a la captura y la mantiene donde Sentinel-2 dice que el terreno no ha cambiado; donde sí ha cambiado (obras, cultivo nuevo) muestra Sentinel-2 a 10 m. Una regresión logística entrenada en otros pueblos decide cada píxel. No inventa detalle: lo que es nuevo se ve a 10 m.
             </p>
           </div>
           <div class="pt-4 border-t border-white/10 font-mono text-xs text-[#B9995D]">
-            SSIM: 0.250 → 0.878 · Exportable a cualquier fecha S2
+            Medido (21 casos, pueblo no visto): 18,54 dB vs 18,18 dB de la PNOA sola · mejor en 19/21
           </div>
         </div>
       </div>
@@ -289,11 +289,11 @@
           <div class="st-card rounded-3xl overflow-hidden flex flex-col justify-between">
             <div class="grid grid-cols-2 h-56 border-b border-white/10">
               <div class="relative">
-                <img src="data/st3lla_sr/tiles/madring_mar2025_hybrid.jpg" alt="Madring Marzo 2025" class="w-full h-full object-cover border-r border-black/50">
+                <img src="data/st3lla_sr/tiles/madring_mar2025_raw10m.png" alt="Madring Marzo 2025" class="w-full h-full object-cover border-r border-black/50">
                 <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-slate-200">Marzo 2025 (Pre-Obras)</span>
               </div>
               <div class="relative">
-                <img src="data/st3lla_sr/tiles/madring_sep2026_hybrid.jpg" alt="Madring Septiembre 2026" class="w-full h-full object-cover">
+                <img src="data/st3lla_sr/tiles/madring_sep2026_raw10m.png" alt="Madring Septiembre 2026" class="w-full h-full object-cover">
                 <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-[#B9995D] font-bold">Sept 2026 (GP España F1)</span>
               </div>
             </div>
@@ -301,7 +301,7 @@
               <div class="text-xs font-mono text-[#B9995D] font-bold mb-1">OBRA RÉCORD EN 16 MESES · IFEMA – VALDEBEBAS</div>
               <h3 class="text-2xl font-bold text-white mb-2" data-i18n="mad_t">🏎️ Circuito de Fórmula 1 «Madring» (2025–2026)</h3>
               <p class="text-slate-300 text-sm leading-relaxed mb-5" data-i18n="mad_d">
-                Iniciado el 25 de abril de 2025 e inaugurado en el GP de España del 11–13 de septiembre de 2026. Nuestra Puerta de Cambio mantiene la nitidez submétrica de los pabellones de IFEMA y Valdebebas mientras la red neuronal <code>RRDB-SRNet8x</code> reconstruye desde Sentinel-2 el nuevo trazado asfaltado de 12 m de ancho y la curva peraltada <strong>La Monumental</strong> (550 m, 24% de peralte).
+                Iniciado el 25 de abril de 2025 e inaugurado en el GP de España del 11–13 de septiembre de 2026. Cada fotograma usa la ortofoto PNOA anterior donde nada ha cambiado (pabellones de IFEMA, Valdebebas) y Sentinel-2 a 10 m donde está la obra: el trazado nuevo se ve a la resolución real del satélite, sin detalle inventado.
               </p>
               <a href="app.html?tab=madring" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#B9995D] text-slate-950 font-mono text-xs font-extrabold hover:brightness-110 transition">
                 <i class="fa-solid fa-sliders"></i> <span data-i18n="mad_btn">Abrir Cortinilla de las 4 Fases de Madring →</span>
@@ -313,11 +313,11 @@
           <div class="st-card rounded-3xl overflow-hidden flex flex-col justify-between">
             <div class="grid grid-cols-2 h-56 border-b border-white/10">
               <div class="relative">
-                <img src="data/st3lla_sr/tiles/a11_2017_hybrid.jpg" alt="A-11 2017" class="w-full h-full object-cover border-r border-black/50">
+                <img src="data/st3lla_sr/tiles/a11_2017_raw10m.png" alt="A-11 2017" class="w-full h-full object-cover border-r border-black/50">
                 <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-slate-200">2017 (Parcelas Previas)</span>
               </div>
               <div class="relative">
-                <img src="data/st3lla_sr/tiles/a11_2026_hybrid.jpg" alt="A-11 2026" class="w-full h-full object-cover">
+                <img src="data/st3lla_sr/tiles/a11_2026_raw10m.png" alt="A-11 2026" class="w-full h-full object-cover">
                 <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-blue-300 font-bold">2026 (Autovía A-11 Abierta)</span>
               </div>
             </div>
@@ -325,7 +325,7 @@
               <div class="text-xs font-mono text-blue-300 font-bold mb-1">INFRAESTRUCTURA LINEAL · RIBERA DEL DUERO</div>
               <h3 class="text-2xl font-bold text-white mb-2" data-i18n="a11_t">🛣️ Construcción de la Autovía del Duero (A-11)</h3>
               <p class="text-slate-300 text-sm leading-relaxed mb-5" data-i18n="a11_d">
-                Seguimiento continuo en Super-Resolución True-Color (2017 → 2019 → 2023 → 2026) viendo cómo los viñedos y tierras de labor dan paso a los grandes desmontes calizos (43.3% de superficie alterada en 2019), rotondas de enlace con la N-122 y extendido final de la doble calzada bituminosa.
+                Serie 2017 → 2026 con Sentinel-2: los viñedos y tierras de labor dan paso a los desmontes, los enlaces con la N-122 y el firme de la doble calzada. Lo que no ha cambiado se muestra con la PNOA anterior; la obra, a 10 m.
               </p>
               <a href="app.html?tab=a11" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#738AAD]/30 hover:bg-[#738AAD]/45 text-white border border-[#738AAD]/60 font-mono text-xs font-extrabold transition">
                 <i class="fa-solid fa-road"></i> <span data-i18n="a11_btn">Abrir Cortinilla Temporal de la A-11 →</span>
@@ -517,7 +517,7 @@
         btn_open_studio: "Open Curtain Studio",
         hero_badge: "Deep Learning on Apple Silicon GPU (PyTorch MPS) · Copernicus Sentinel-2 True-Color",
         hero_title: "Pushing AI to its Physical Limit: From 10-Meter Sentinel-2 Satellite Pixels to Super-Resolved True-Color Photography.",
-        hero_desc: "Using <strong>Fuentecén (Ribera del Duero)</strong> as our calibration site, ST3LLA trains deep neural networks (<code>RRDB-SRNet8x</code>) and change-gated correlation algorithms to transform blurry 10m Copernicus True-Color captures (every 5 days) into crisp high-definition imagery—tracking fast-changing works lacking Google Maps updates (<strong>A-11 Highway</strong> & <strong>Madring F1 Circuit</strong>) and <strong>official grape harvests (2017–2026)</strong>.",
+        hero_desc: "Using <strong>Fuentecén (Ribera del Duero)</strong> as our calibration site, ST3LLA trains deep neural networks (<code>RRDB-SRNet8x</code>) and change-gated correlation algorithms and measures, without tricks, how much real detail Copernicus (every 5 days) can give: about 10 m from Sentinel-2 alone, 25 cm from a previous PNOA orthophoto wherever the ground has not changed—applied to fast-changing works lacking Google Maps updates (<strong>A-11 Highway</strong> & <strong>Madring F1 Circuit</strong>) and <strong>official grape harvests (2017–2026)</strong>.",
         cta_studio: "Enter Full Split-Curtain Studio + 3× Pixel Loupe + Interactive Map →",
         s1_tag: "Core Benchmark · Burgos Calibration Laboratory",
         s1_title: "1. Fuentecén: Correlating Real High-Res Imagery with Sentinel-2 (and Finding AI's Wall)",
@@ -526,16 +526,16 @@
         l1_d: "Trained on thousands of real <code>Sentinel-2 ↔ PNOA</code> patches from neighboring towns <strong>without ever seeing Fuentecén</strong>. Takes the 4 native 10m bands (R, G, B + NIR) and upscales 8× (64 sub-pixels per original pixel).",
         l2_t: "8-Pass Sub-Pixel Multi-Temporal Fusion",
         l2_d: "Because Fuentecén's town layout is stable while Sentinel-2 exhibits sub-pixel orbital jitter (±0.3 px) every 5 days, we align <strong>8 cloud-free orbits</strong> via FFT phase correlation before neural enhancement.",
-        l3_t: "Change-Gated Reference Super-Resolution",
-        l3_d: "Transfers sub-metric structural detail from a known Anchor Day ($t_0$) onto new Sentinel-2 passes (e.g., <strong>May 2025 Spring</strong> or <strong>Sept 2026</strong>), automatically disabling the reference wherever spectral change is detected.",
+        l3_t: "Previous PNOA + Sentinel-2 where things changed",
+        l3_d: "Keeps the latest PNOA orthophoto taken before the capture wherever Sentinel-2 sees no change, and shows Sentinel-2 at 10 m where it does (works, new crops). A logistic model trained on other towns decides each pixel. No detail is invented: what is new is shown at 10 m.",
         s2_tag: "Second Use Case · Where Google Maps Lacks History",
         s2_title: "2. Fast-Moving Civil Works: Duero Highway (A-11) & Madring F1 Circuit",
         s2_desc: "Aerial orthophotos and Google Maps update only every few years. With Sentinel-2 passing every 5 days, our True-Color Super-Resolution tracks rapid infrastructure construction:",
         mad_t: "🏎️ «Madring» Formula 1 Circuit (2025–2026)",
-        mad_d: "Built in 16 months (April 25, 2025 kick-off to the Sept 11–13, 2026 Spanish GP). Our Change-Gate preserves sharp IFEMA pavilions while <code>RRDB-SRNet8x</code> reconstructs the brand-new 12m F1 asphalt track and the banked <strong>La Monumental</strong> curve (550m, 24% banking).",
+        mad_d: "Built in 16 months (April 25, 2025 kick-off to the Sept 11–13, 2026 Spanish GP). Each frame keeps the previous PNOA orthophoto where nothing changed (IFEMA, Valdebebas) and shows Sentinel-2 at 10 m where the works are: the new track appears at the satellite's real resolution, with no invented detail.",
         mad_btn: "Open 4-Stage Madring Split-Curtain →",
         a11_t: "🛣️ Duero Highway (A-11) Construction",
-        a11_d: "Continuous True-Color Super-Resolution tracking (2017 → 2019 → 2023 → 2026) capturing agricultural plots giving way to bright calcareous earthworks (43.3% altered area in 2019), N-122 roundabouts, and dual carriageway paving.",
+        a11_d: "Sentinel-2 series 2017 → 2026: farmland giving way to earthworks, N-122 interchanges and dual carriageway paving. Unchanged areas use the previous PNOA; the works are shown at 10 m.",
         a11_btn: "Open A-11 Temporal Split-Curtain →",
         s3_tag: "Third Use Case · Official Consejo Regulador Harvests (2017–2026)",
         s3_title: "3. Can Copernicus Predict Official Grape Harvest Kilos Year by Year?",

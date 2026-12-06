@@ -71,6 +71,7 @@ from fix_colors_and_center_madring import (
     BBOX_MADRING_CENTERED, read_s2_band_clean, fetch_clean_4band,
     natural_daylight_rgb, structural_refsr
 )
+from fusion_runtime import fuse_capture, gate_overlay, load_gate_model  # B-22: fusión validada (PNOA ancla + S2)
 
 REPORTS_DIR = os.path.join(DATA_DIR, "reports")
 CACHE_DIR = os.path.join(DATA_DIR, "train_cache")
@@ -975,6 +976,7 @@ A11_DENSE_MILESTONES = [
 
 
 def build_dense_infra_series(model, prefix, bbox, milestones, hist_layer=None):
+    gate_model = load_gate_model()
     pnoa_ref = fetch_pnoa_rgb(bbox, size=1024, historic_layer=hist_layer)
     save_rgb_img(pnoa_ref, f"{prefix}_pnoa_ref.jpg")
     pnoa_128 = np.array(Image.fromarray((pnoa_ref * 255).astype(np.uint8)).resize((128, 128), Image.BICUBIC)) / 255.0
@@ -1001,16 +1003,14 @@ def build_dense_infra_series(model, prefix, bbox, milestones, hist_layer=None):
             anchor_tc = tc_128.copy()
 
         sisr_im = infer_sisr(model, tc_128, s_128[..., 3], crisp_boost=0.22)
-        hyb_im, chg_pct = nir_edge_guided_refsr(tc_128, s_128[..., 3], anchor_tc, pnoa_ref, sisr_im, allow_seasonal_recolor=False)
+        # B-22: la antigua mezcla "hybrid" (nir_edge_guided_refsr) se sustituye por la fusión validada en B-21/B-23.
+        fus = fuse_capture(bbox, sc, sdate, model=gate_model, s2_new=s_128, stack_scenes=scs)
 
         f_raw = f"{prefix}_{key}_raw10m.png"
         f_sisr = f"{prefix}_{key}_sisr.jpg"
-        f_hyb = f"{prefix}_{key}_hybrid.jpg"
         save_rgb_img(raw_1024, f_raw)
         save_rgb_img(sisr_im, f_sisr)
-        save_rgb_img(hyb_im, f_hyb)
-
-        built_frames.append({
+        frame = {
             "key": key,
             "label_es": lbl_es,
             "label_en": lbl_en,
@@ -1019,12 +1019,24 @@ def build_dense_infra_series(model, prefix, bbox, milestones, hist_layer=None):
             "scene_id": sc["id"],
             "date": sdate,
             "cloud_pct": cloud,
-            "changed_area_pct": round(chg_pct, 1),
             "raw_10m": f"data/st3lla_sr/tiles/{f_raw}",
             "ai_sisr": f"data/st3lla_sr/tiles/{f_sisr}",
-            "ai_hybrid": f"data/st3lla_sr/tiles/{f_hyb}",
-        })
-        log(f"   ✓ [{prefix.upper()} {key}] {sdate} ({sc['id']}) · Nubes {cloud}% · Cambio estructural {chg_pct:.1f}%")
+        }
+        if fus is not None:
+            f_fus, f_gate = f"{prefix}_{key}_fusion.jpg", f"{prefix}_{key}_fusion_gate.jpg"
+            save_rgb_img(fus["imagen"], f_fus)
+            save_rgb_img(gate_overlay(fus["imagen"], fus["puerta"]), f_gate)
+            frame.update({
+                "ai_fusion": f"data/st3lla_sr/tiles/{f_fus}",
+                "fusion_gate": f"data/st3lla_sr/tiles/{f_gate}",
+                "changed_area_pct": fus["cambio_pct"],
+                "fusion": {k: fus[k] for k in ("pnoa_ancla_año", "ancla_posterior", "s2_ancla_id", "modelo", "temporal")},
+            })
+            log(f"   ✓ [{prefix.upper()} {key}] {sdate} ({sc['id']}) · Nubes {cloud}% · PNOA ancla {fus['pnoa_ancla_año']}"
+                f"{' (posterior)' if fus['ancla_posterior'] else ''} · Cambio detectado {fus['cambio_pct']:.1f}%")
+        else:
+            log(f"   ✓ [{prefix.upper()} {key}] {sdate} ({sc['id']}) · Nubes {cloud}% · sin PNOA ancla: solo Sentinel-2")
+        built_frames.append(frame)
 
     return built_frames
 
@@ -1381,6 +1393,7 @@ def run_custom_coords(lat, lon, date1, date2, name="custom_site"):
 
     log(f"📍 Generando Super-Resolución a la carta para '{name}' ({lat}, {lon}) -> BBOX {bbox} ({epsg})...")
     model, _ = load_best_sisr_model()
+    gate_model = load_gate_model()
 
     results = []
     for tag, dt in [("t1", date1), ("t2", date2)]:
@@ -1402,8 +1415,18 @@ def run_custom_coords(lat, lon, date1, date2, name="custom_site"):
         f_sr = f"custom_{slug}_{tag}_sr.jpg"
         save_rgb_img(raw_1024, f_raw)
         save_rgb_img(sr_1024, f_sr)
-        results.append({"tag": tag, "date": sdate, "scene_id": sc["id"], "raw": f"data/st3lla_sr/tiles/{f_raw}", "sr": f"data/st3lla_sr/tiles/{f_sr}"})
-        log(f"   ✓ [{tag.upper()}] {sdate} ({sc['id']}) -> {f_sr}")
+        cap = {"tag": tag, "date": sdate, "scene_id": sc["id"], "raw": f"data/st3lla_sr/tiles/{f_raw}", "sr": f"data/st3lla_sr/tiles/{f_sr}"}
+        # B-22: fusión PNOA ancla + Sentinel-2 (solo donde hay PNOA, es decir, España)
+        fus = fuse_capture(bbox, sc, sdate, model=gate_model, epsg=epsg, s2_new=s_128, stack_scenes=scs)
+        if fus is not None:
+            f_fus, f_gate = f"custom_{slug}_{tag}_fusion.jpg", f"custom_{slug}_{tag}_fusion_gate.jpg"
+            save_rgb_img(fus["imagen"], f_fus)
+            save_rgb_img(gate_overlay(fus["imagen"], fus["puerta"]), f_gate)
+            cap.update({"fusion": f"data/st3lla_sr/tiles/{f_fus}", "fusion_gate": f"data/st3lla_sr/tiles/{f_gate}",
+                        "changed_area_pct": fus["cambio_pct"],
+                        "fusion_meta": {k: fus[k] for k in ("pnoa_ancla_año", "ancla_posterior", "s2_ancla_id", "modelo", "temporal")}})
+        results.append(cap)
+        log(f"   ✓ [{tag.upper()}] {sdate} ({sc['id']}) -> {f_sr}" + (f" + fusión PNOA{fus['pnoa_ancla_año']}" if fus else ""))
 
     master = load_master_json()
     custom_list = master.setdefault("custom_explorations", [])

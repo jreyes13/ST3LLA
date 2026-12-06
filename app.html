@@ -347,7 +347,7 @@
     </div>
 
     <nav class="tabs-bar" id="main-tabs">
-      <button class="tab-btn active" data-tab="fuentecen"><i class="fa-solid fa-sliders"></i> 1. Fuentecén (Super-Resolución IA)</button>
+      <button class="tab-btn active" data-tab="fuentecen"><i class="fa-solid fa-sliders"></i> 1. Fuentecén (límite de la IA)</button>
       <button class="tab-btn" data-tab="madring"><i class="fa-solid fa-flag-checkered"></i> 2A. Circuito F1 Madring</button>
       <button class="tab-btn" data-tab="a11"><i class="fa-solid fa-road"></i> 2B. Autovía A-11</button>
       <button class="tab-btn" data-tab="harvests"><i class="fa-solid fa-chart-line"></i> 3. Vendimias Reales (2017–2026)</button>
@@ -371,11 +371,11 @@
       <section class="tab-section active" id="sec-fuentecen">
         <div class="card">
           <div class="card-hd">
-            <div class="card-title"><i class="fa-solid fa-microscope" style="color:var(--gold)"></i> Laboratorio Fuentecén (True-Color SR)</div>
-            <span class="badge">PyTorch MPS · 8×</span>
+            <div class="card-title"><i class="fa-solid fa-microscope" style="color:var(--gold)"></i> Laboratorio Fuentecén: ¿hasta dónde llega la IA?</div>
+            <span class="badge">Evaluación honesta</span>
           </div>
           <p class="desc">
-            Elige libremente qué imagen poner a cada lado de la <strong>Cortinilla</strong> para comprobar cómo la IA reconstruye Fuentecén a partir de los píxeles de 10 m de Sentinel-2 y cómo exporta la correlación a otras fechas (Primavera 2025 o Septiembre 2026).
+            Elige qué imagen poner a cada lado de la <strong>Cortinilla</strong>. Medido contra ortofotos PNOA independientes: con Sentinel-2 solo, la IA no baja de una resolución efectiva de ~10 m. El detalle de 25 cm solo puede venir de una ortofoto PNOA anterior, y solo vale donde el terreno no ha cambiado. Por eso la <strong>Fusión</strong> usa la PNOA donde Sentinel-2 dice que nada cambió y Sentinel-2 (10 m) donde sí. La capa <em>Puerta</em> muestra esa decisión en magenta.
           </p>
 
           <div>
@@ -383,24 +383,25 @@
             <select id="fcn-left-sel" class="st-select"></select>
           </div>
           <div>
-            <div class="sel-label">Lado Derecho de la Cortinilla (Después / Super-Resolución) ▶</div>
+            <div class="sel-label">Lado Derecho de la Cortinilla (Después) ▶</div>
             <select id="fcn-right-sel" class="st-select"></select>
           </div>
 
           <div class="step-chips">
-            <button class="step-chip active" onclick="applyFcnPreset(0, this)">⚡ Mayo 2025: S2 10m ↔ RefSR</button>
-            <button class="step-chip" onclick="applyFcnPreset(1, this)">🧠 Ciego: S2 10m ↔ CleanRRDB-8B</button>
-            <button class="step-chip" onclick="applyFcnPreset(2, this)">🛰️ 16 Órbitas DeepMISR ↔ Foto Real</button>
-            <button class="step-chip" onclick="applyFcnPreset(3, this)">🍇 Sept 2026: S2 10m ↔ RefSR</button>
-            <button class="step-chip" onclick="applyFcnPreset(4, this)">⚠️ Paradoja GAN: IA Física ↔ Artefactos PatchGAN</button>
+            <button class="step-chip active" onclick="applyFcnPreset(0, this)">⚡ Mayo 2025: S2 10 m ↔ Fusión</button>
+            <button class="step-chip" onclick="applyFcnPreset(1, this)">🎯 Mayo 2025: Fusión ↔ Puerta de cambio</button>
+            <button class="step-chip" onclick="applyFcnPreset(2, this)">🍇 Sept 2026: S2 10 m ↔ Fusión</button>
+            <button class="step-chip" onclick="applyFcnPreset(3, this)">🧠 IA ciega: S2 10 m ↔ SISR</button>
+            <button class="step-chip" onclick="applyFcnPreset(4, this)">🛰️ 16 órbitas MISR ↔ Foto real</button>
           </div>
         </div>
 
         <div class="card">
           <div class="card-hd">
-            <div class="card-title"><i class="fa-solid fa-gauge-high" style="color:var(--primary)"></i> Métricas Reales frente a Ortofoto PNOA</div>
-            <span class="badge">Test Ciego</span>
+            <div class="card-title"><i class="fa-solid fa-gauge-high" style="color:var(--primary)"></i> Métricas medidas frente a PNOA independiente</div>
+            <span class="badge">Sitios no vistos</span>
           </div>
+          <p class="desc" id="fcn-metrics-note" style="font-size:0.72rem;"></p>
           <table class="st-table" id="fcn-metrics-table"></table>
         </div>
       </section>
@@ -413,13 +414,14 @@
             <span class="badge">Abr 2025 → Sep 2026</span>
           </div>
           <p class="desc">
-            Construido en tiempo récord (16 meses) para el GP de España del 11–13 de septiembre de 2026. Compara con la cortinilla el <strong>antes vs. después</strong> o cómo nuestra red <code>RRDB-SRNet8x</code> mejora el píxel crudo de 10 m de Sentinel-2 sobre el trazado y <strong>La Monumental</strong>.
+            Construido en tiempo récord (16 meses) para el GP de España del 11–13 de septiembre de 2026. Compara con la cortinilla el <strong>antes vs. después</strong>. Cada fotograma es una <strong>Fusión</strong>: ortofoto PNOA anterior a la captura donde Sentinel-2 no ve cambio y Sentinel-2 a 10 m donde sí (la obra). La obra, por tanto, se ve a 10 m: no hay detalle inventado. El modo <em>Puerta</em> marca en magenta lo que viene de Sentinel-2.
           </p>
 
           <div class="sel-label">Modo de Cortinilla en Madring:</div>
           <div class="step-chips">
-            <button class="step-chip active" id="mad-mode-time" onclick="setInfraCurtainMode('madring', 'time')">⏱️ Evolución Temporal (Mar 2025 ↔ Fase Activa)</button>
-            <button class="step-chip" id="mad-mode-sr" onclick="setInfraCurtainMode('madring', 'sr')">🔬 Potencia IA (S2 10m Crudo ↔ Super-Resolución)</button>
+            <button class="step-chip active" id="mad-mode-time" onclick="setInfraCurtainMode('madring', 'time')">⏱️ Evolución S2 10 m (Mar 2025 ↔ Hito)</button>
+            <button class="step-chip" id="mad-mode-sr" onclick="setInfraCurtainMode('madring', 'sr')">🔬 S2 10 m crudo ↔ Fusión</button>
+            <button class="step-chip" id="mad-mode-gate" onclick="setInfraCurtainMode('madring', 'gate')">🎯 Fusión ↔ Puerta de cambio</button>
           </div>
 
           <div class="sel-label" style="margin-top:4px;">Selecciona Hito de Construcción (Sentinel-2 L2A Real):</div>
@@ -435,13 +437,14 @@
             <span class="badge">2017 → 2026</span>
           </div>
           <p class="desc">
-            Seguimiento del corredor de la A-11 en la Ribera del Duero viendo aparecer los desmontes sobre las tierras de cultivo y el asfaltado final de la doble calzada.
+            Seguimiento del corredor de la A-11 en la Ribera del Duero. Cada fotograma es una <strong>Fusión</strong> con la ortofoto PNOA anterior a la captura: lo que Sentinel-2 detecta como cambio (desmontes, asfalto) se muestra a 10 m.
           </p>
 
           <div class="sel-label">Modo de Cortinilla en la A-11:</div>
           <div class="step-chips">
-            <button class="step-chip active" id="a11-mode-time" onclick="setInfraCurtainMode('a11', 'time')">⏱️ Evolución (2017 Campos ↔ Año Seleccionado)</button>
-            <button class="step-chip" id="a11-mode-sr" onclick="setInfraCurtainMode('a11', 'sr')">🔬 Potencia IA (S2 10m Crudo ↔ Super-Resolución)</button>
+            <button class="step-chip active" id="a11-mode-time" onclick="setInfraCurtainMode('a11', 'time')">⏱️ Evolución S2 10 m (2017 ↔ Año)</button>
+            <button class="step-chip" id="a11-mode-sr" onclick="setInfraCurtainMode('a11', 'sr')">🔬 S2 10 m crudo ↔ Fusión</button>
+            <button class="step-chip" id="a11-mode-gate" onclick="setInfraCurtainMode('a11', 'gate')">🎯 Fusión ↔ Puerta de cambio</button>
           </div>
 
           <div class="sel-label" style="margin-top:4px;">Selecciona Año de Paso de Sentinel-2:</div>
@@ -477,12 +480,12 @@
             <span class="badge">S2 True-Color + S1 SAR</span>
           </div>
           <p class="desc">
-            Compara con la cortinilla el píxel óptico crudo de 10 m o la polarimetría de <strong>Radar Copernicus Sentinel-1 (VV/VH + RVI)</strong> frente a la reconstrucción en Super-Resolución True-Color.
+            Compara con la cortinilla el píxel óptico crudo de 10 m o la polarimetría de <strong>Radar Copernicus Sentinel-1 (VV/VH + RVI)</strong> frente a la reconstrucción SISR. <em>Aviso:</em> aquí no hay ortofoto de verdad para medir; en la Ribera, la misma red no pasa de una resolución efectiva de ~10 m, así que la imagen SISR es ilustrativa.
           </p>
           <div class="sel-label">Modo de Cortinilla en Fronteras Cafetaleras:</div>
           <div class="step-chips">
-            <button class="step-chip active" id="coffee-mode-opt" onclick="setCoffeeCurtainMode('opt')">🔬 Óptico (Sentinel-2 10m ↔ Super-Resolución True-Color)</button>
-            <button class="step-chip" id="coffee-mode-sar" onclick="setCoffeeCurtainMode('sar')">📡 Fusión Radar (Sentinel-1 C-SAR VV/VH ↔ Super-Resolución True-Color)</button>
+            <button class="step-chip active" id="coffee-mode-opt" onclick="setCoffeeCurtainMode('opt')">🔬 Óptico (Sentinel-2 10 m ↔ SISR ilustrativa)</button>
+            <button class="step-chip" id="coffee-mode-sar" onclick="setCoffeeCurtainMode('sar')">📡 Radar (Sentinel-1 VV/VH ↔ SISR ilustrativa)</button>
           </div>
           <div class="sel-label" style="margin-top:4px;">Selecciona País Productor:</div>
           <div id="coffee-cards" style="display:flex;flex-direction:column;gap:8px;"></div>
@@ -517,7 +520,7 @@
     <main class="stage-pane">
       <div class="stage-mode-bar">
         <button class="stage-mode-btn active" id="btn-stage-curtain" onclick="switchStageMode('curtain')">
-          <i class="fa-solid fa-sliders"></i> Visor Cortinilla Super-Resolución
+          <i class="fa-solid fa-sliders"></i> Visor Cortinilla
         </button>
         <button class="stage-mode-btn" id="btn-stage-map" onclick="switchStageMode('map')">
           <i class="fa-solid fa-map-location-dot"></i> Mapa Satelital &amp; SIGPAC
@@ -527,11 +530,11 @@
       <!-- 1. PRECISION SPLIT-CURTAIN VIEWPORT -->
       <div id="curtain-viewport">
         <div class="master-curtain" id="master-curtain">
-          <img id="mc-right-img" src="data/st3lla_sr/tiles/fcn_sr_refsr_may2025.jpg" alt="Right Comparison Layer">
+          <img id="mc-right-img" src="data/st3lla_sr/tiles/fcn_fusion_may2025.jpg" alt="Right Comparison Layer">
           <img id="mc-left-img" src="data/st3lla_sr/tiles/fcn_s2_raw_may2025.png" alt="Left Comparison Layer">
           <div id="mc-divider"><div class="mc-knob"><i class="fa-solid fa-arrows-left-right"></i></div></div>
           <div class="mc-badge-l" id="mc-lbl-left">◀ S2 True-Color Crudo 10m (Mayo 2025)</div>
-          <div class="mc-badge-r" id="mc-lbl-right">RefSR Super-Resolución (Mayo 2025) ▶</div>
+          <div class="mc-badge-r" id="mc-lbl-right">Fusión PNOA + Sentinel-2 (Mayo 2025) ▶</div>
         </div>
       </div>
 
@@ -635,25 +638,30 @@
     /* ================= 1. FUENTECÉN CONTROLS ================= */
     const fcnFiles = (SR.fuentecen_sr && SR.fuentecen_sr.files) || {};
     const FCN_LAYERS = [
-      { key: 'raw_may25', src: fcnFiles.raw_may25, lbl: 'Sentinel-2 Crudo 10m (Primavera Mayo 2025)' },
-      { key: 'refsr_may25', src: fcnFiles.refsr_may25, lbl: 'ST3LLA RefSR Super-Resolución (Mayo 2025)' },
-      { key: 'raw_10m', src: fcnFiles.raw_10m, lbl: 'Sentinel-2 Crudo 10m (Verano 2024 - Bloques)' },
-      { key: 'bicubic', src: fcnFiles.bicubic, lbl: 'Interpolación Bicúbica Clásica (Borrosa)' },
-      { key: 'sisr_blind', src: fcnFiles.sisr_blind, lbl: 'IA Física Calibrada CleanRRDB-8B (52 Sectores, Sin Grano)' },
-      { key: 'misr_8pass', src: fcnFiles.misr_8pass, lbl: 'Deep MISR 16 Órbitas Estivales Reales (Sin Foto Previa)' },
-      { key: 'raw_sep26', src: fcnFiles.raw_sep26, lbl: 'Sentinel-2 Crudo 10m (Vendimia Sept 2026)' },
-      { key: 'refsr_sep26', src: fcnFiles.refsr_sep26, lbl: 'ST3LLA RefSR Exportado a Septiembre 2026' },
-      { key: 'gt_pnoa', src: fcnFiles.gt_pnoa, lbl: 'Ortofoto Aérea Real PNOA (0.25m Ground-Truth)' },
-      { key: 'gan_limit', src: fcnFiles.gan_limit || fcnFiles.sisr_blind, lbl: '⚠️ Experimento Límite: Sobreenfoque Adversarial PatchGAN (Grano Nyquist)' }
-    ];
+      { key: 'raw_may25', src: fcnFiles.raw_may25, lbl: 'Sentinel-2 crudo 10 m (Mayo 2025)' },
+      { key: 'fusion_may25', src: fcnFiles.fusion_may25, lbl: 'Fusión PNOA anterior + Sentinel-2 (Mayo 2025)' },
+      { key: 'gate_may25', src: fcnFiles.gate_may25, lbl: 'Puerta de cambio (magenta = Sentinel-2 10 m) · Mayo 2025' },
+      { key: 'raw_sep26', src: fcnFiles.raw_sep26, lbl: 'Sentinel-2 crudo 10 m (Vendimia Sept 2026)' },
+      { key: 'fusion_sep26', src: fcnFiles.fusion_sep26, lbl: 'Fusión PNOA anterior + Sentinel-2 (Sept 2026)' },
+      { key: 'gate_sep26', src: fcnFiles.gate_sep26, lbl: 'Puerta de cambio (magenta = Sentinel-2 10 m) · Sept 2026' },
+      { key: 'raw_10m', src: fcnFiles.raw_10m, lbl: 'Sentinel-2 crudo 10 m (Verano 2024)' },
+      { key: 'bicubic', src: fcnFiles.bicubic, lbl: 'Interpolación bicúbica (referencia)' },
+      { key: 'sisr_blind', src: fcnFiles.sisr_blind, lbl: 'IA de 1 imagen (SISR) · resolución efectiva medida ≈ 10 m' },
+      { key: 'misr_8pass', src: fcnFiles.misr_8pass, lbl: 'IA de 16 órbitas (MISR) · resolución efectiva medida ≈ 10 m' },
+      { key: 'gt_pnoa', src: fcnFiles.gt_pnoa, lbl: 'Ortofoto aérea real PNOA (0,25 m)' },
+      { key: 'refsr_may25', src: fcnFiles.refsr_may25, lbl: '⚠️ Legado: «RefSR» antigua (Mayo 2025, sin validar)' },
+      { key: 'refsr_sep26', src: fcnFiles.refsr_sep26, lbl: '⚠️ Legado: «RefSR» antigua (Sept 2026, sin validar)' },
+      { key: 'gan_limit', src: fcnFiles.gan_limit, lbl: '⚠️ Experimento: sobreenfoque PatchGAN (detalle inventado)' }
+    ].filter(l => l.src);
+    const fcnIdx = (key) => Math.max(0, FCN_LAYERS.findIndex(l => l.key === key));
 
     function initFuentecenTab() {
       const selL = document.getElementById('fcn-left-sel');
       const selR = document.getElementById('fcn-right-sel');
       selL.innerHTML = FCN_LAYERS.map((l, i) => `<option value="${i}">${l.lbl}</option>`).join('');
       selR.innerHTML = FCN_LAYERS.map((l, i) => `<option value="${i}">${l.lbl}</option>`).join('');
-      selL.value = 0;
-      selR.value = 1;
+      selL.value = fcnIdx('raw_may25');
+      selR.value = fcnIdx(fcnFiles.fusion_may25 ? 'fusion_may25' : 'refsr_may25');
 
       const syncFcn = () => {
         const L0 = FCN_LAYERS[parseInt(selL.value, 10)];
@@ -664,29 +672,39 @@
       selR.onchange = syncFcn;
       syncFcn();
 
-      const bench = (SR.fuentecen_sr && SR.fuentecen_sr.levels_benchmark) || [];
-      document.getElementById('fcn-metrics-table').innerHTML = `
-        <thead><tr><th>Método / Nivel IA</th><th>PSNR</th><th>SSIM</th><th>Res. Ef.</th></tr></thead>
-        <tbody>
-          ${bench.map(b => `
-            <tr>
-              <td style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;">${b.name_es}</td>
-              <td>${b.psnr_db} dB</td>
-              <td style="color:var(--gold);font-weight:700;">${b.ssim}</td>
-              <td>${b.eff_res_m} m</td>
-            </tr>
-          `).join('')}
-        </tbody>
-      `;
+      const ev = SR.fuentecen_sr && SR.fuentecen_sr.honest_eval;
+      const note = document.getElementById('fcn-metrics-note');
+      const table = document.getElementById('fcn-metrics-table');
+      if (ev && ev.rows) {
+        note.innerHTML = ev.note_es;
+        table.innerHTML = `
+          <thead><tr><th>Método</th><th>PSNR-Y</th><th>SSIM-Y</th><th>PSNR zona con cambio</th><th>Res. efectiva</th></tr></thead>
+          <tbody>
+            ${ev.rows.map(b => `
+              <tr>
+                <td style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;">${b.name_es}</td>
+                <td>${b.psnr_y} dB</td>
+                <td style="color:var(--gold);font-weight:700;">${b.ssim_y}</td>
+                <td>${b.psnr_y_cambio} dB</td>
+                <td>${b.eff_res_es}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        `;
+      } else {
+        note.innerHTML = '⚠️ Aún no se han publicado métricas de la evaluación honesta. Las cifras antiguas se retiraron porque se medían contra la misma ortofoto que usaba el método (medición circular).';
+        table.innerHTML = '';
+      }
     }
 
     window.applyFcnPreset = function(idx, btn) {
       btn.parentElement.querySelectorAll('.step-chip').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      const pairs = [[0, 1], [2, 4], [5, 8], [6, 7], [4, 9]];
-      const [li, ri] = pairs[idx];
-      document.getElementById('fcn-left-sel').value = li;
-      document.getElementById('fcn-right-sel').value = ri;
+      const pairs = [['raw_may25', 'fusion_may25'], ['fusion_may25', 'gate_may25'], ['raw_sep26', 'fusion_sep26'],
+                     ['raw_10m', 'sisr_blind'], ['misr_8pass', 'gt_pnoa']];
+      const [lk, rk] = pairs[idx];
+      document.getElementById('fcn-left-sel').value = fcnIdx(lk);
+      document.getElementById('fcn-right-sel').value = fcnIdx(rk);
       document.getElementById('fcn-left-sel').dispatchEvent(new Event('change'));
     };
 
@@ -702,7 +720,7 @@
             <span><strong>${fr.label_es}</strong></span>
             <span class="badge">${fr.date}</span>
           </div>
-          <div style="font-size:0.69rem;color:var(--text-muted);font-weight:400;margin-top:3px;">${fr.desc_es} (Cambio detectado: ${fr.changed_area_pct}%)</div>
+          <div style="font-size:0.69rem;color:var(--text-muted);font-weight:400;margin-top:3px;">${fr.desc_es} (${fr.ai_fusion ? 'Sentinel-2 ve cambio en' : 'cambio estimado (método antiguo)'} ${fr.changed_area_pct}%)</div>
         </button>
       `).join('');
     }
@@ -714,20 +732,17 @@
       const cur = frames[infraIdx[siteKey]] || frames[frames.length - 1];
       const first = frames[0];
 
+      const img = (f) => f.ai_fusion || f.ai_hybrid;
+      const lbl = (f) => f.ai_fusion
+        ? `Fusión PNOA ${f.fusion.pnoa_ancla_año}${f.fusion.ancla_posterior ? ' (posterior)' : ''} + Sentinel-2`
+        : '⚠️ Mezcla antigua sin validar';
       if (infraModes[siteKey] === 'time') {
-        setCurtainImages(
-          first.ai_hybrid,
-          `◀ ${first.label_es} (${first.date})`,
-          cur.ai_hybrid,
-          `${cur.label_es} (${cur.date}) ▶`
-        );
+        // Evolución con Sentinel-2 real a ambos lados: la fusión puede ocultar obras que la puerta no detecta (H-14)
+        setCurtainImages(first.raw_10m, `◀ ${first.label_es} (${first.date}) · Sentinel-2 10 m`, cur.raw_10m, `${cur.label_es} (${cur.date}) · Sentinel-2 10 m ▶`);
+      } else if (infraModes[siteKey] === 'gate' && cur.fusion_gate) {
+        setCurtainImages(img(cur), `◀ ${lbl(cur)} (${cur.date})`, cur.fusion_gate, `Puerta: magenta = Sentinel-2 10 m (${cur.changed_area_pct}% del área) ▶`);
       } else {
-        setCurtainImages(
-          cur.raw_10m,
-          `◀ Sentinel-2 10m Crudo (${cur.date})`,
-          cur.ai_hybrid,
-          `ST3LLA Super-Resolución True-Color (${cur.date}) ▶`
-        );
+        setCurtainImages(cur.raw_10m, `◀ Sentinel-2 10 m crudo (${cur.date})`, img(cur), `${lbl(cur)} (${cur.date}) ▶`);
       }
     }
 
@@ -742,6 +757,7 @@
       const prefix = siteKey === 'madring' ? 'mad' : 'a11';
       document.getElementById(`${prefix}-mode-time`).classList.toggle('active', mode === 'time');
       document.getElementById(`${prefix}-mode-sr`).classList.toggle('active', mode === 'sr');
+      document.getElementById(`${prefix}-mode-gate`).classList.toggle('active', mode === 'gate');
       updateInfraCurtain(siteKey);
     };
 
@@ -826,9 +842,9 @@
       switchStageMode('curtain');
       if (coffeeMode === 'sar' && (c.s1_sar_tile || c.existing_sar)) {
         const sarSrc = c.s1_sar_tile || c.existing_sar;
-        setCurtainImages(sarSrc, `◀ ${c.code} Radar Sentinel-1 Dual-Pol VV/VH + RVI`, c.sr_truecolor, `${c.code} Super-Resolución True-Color UltraRRDB ▶`);
+        setCurtainImages(sarSrc, `◀ ${c.code} Radar Sentinel-1 Dual-Pol VV/VH + RVI`, c.sr_truecolor, `${c.code} SISR ilustrativa (sin verdad local) ▶`);
       } else {
-        setCurtainImages(c.raw_10m, `◀ ${c.code} Sentinel-2 10m Crudo (${c.date})`, c.sr_truecolor, `${c.code} Super-Resolución True-Color UltraRRDB ▶`);
+        setCurtainImages(c.raw_10m, `◀ ${c.code} Sentinel-2 10m Crudo (${c.date})`, c.sr_truecolor, `${c.code} SISR ilustrativa (sin verdad local) ▶`);
       }
     }
 
@@ -872,11 +888,11 @@
 
     /* ================= TAB ROUTING & LOCAL LM STUDIO ================= */
     const STATIC_NOTES = {
-      fuentecen: "🔬 [Fuentecén Super-Resolución True-Color]:\nLa red RRDB-SRNet8x entrenada en pueblos vecinos sin ver Fuentecén sube el PSNR de 16.71 dB a 17.61 dB pero muestra el límite físico de Nyquist (~2.5 m) en tejados pequeños. Al activar la correlación guiada con puerta de cambio (RefSR), el SSIM sube de 0.250 a 0.878 permitiendo exportar la estructura submétrica a nuevas capturas de Mayo 2025 y Septiembre 2026.",
-      madring: "🏎️ [Circuito F1 Madring · IFEMA – Valdebebas]:\nEntre el 31 de marzo de 2025 (pre-obras) y el 21 de septiembre de 2026 (GP de España inaugural), Sentinel-2 detecta una transformación estructural del 18.4% al 24.1% del sector. La puerta de cambio mantiene intactos los pabellones de IFEMA mientras reconstruye con RRDB-SRNet8x las curvas de Valdebebas y el peralte de La Monumental.",
-      a11: "🛣️ [Autovía del Duero A-11]:\nLa serie 2017–2026 documenta la apertura completa de la traza sobre tierras de labor y viñedo sin depender de actualizaciones de Google Maps.",
+      fuentecen: (SR.fuentecen_sr && SR.fuentecen_sr.honest_eval && SR.fuentecen_sr.honest_eval.summary_es) || "🔬 [Fuentecén · límite medido]:\nCon Sentinel-2 solo (bicúbica, SISR o MISR de 16 órbitas) la resolución efectiva medida contra PNOA independiente se queda en ~10 m. El detalle de 25 cm solo llega de una ortofoto PNOA anterior, y solo donde el terreno no ha cambiado: eso hace la Fusión con puerta de cambio.",
+      madring: "🏎️ [Circuito F1 Madring · IFEMA – Valdebebas]:\n⚠️ Limitación medida: la puerta de cambio, entrenada en pueblos de la Ribera, no detecta bien el paso de suelo claro a asfalto/hormigón claro. En la fusión de 2026 parte del circuito queda tapado por la PNOA 2023 (antes de las obras). Para ver la obra, usa el modo Sentinel-2 10 m. Cada fotograma combina la ortofoto PNOA anterior a la captura (zonas sin cambio) con Sentinel-2 a 10 m (zonas en obra). El % de cada hito es el área que la puerta aprendida marca como cambio; no se ha validado con verdad de campo en Madrid. Nota: las capturas de invierno se comparan con un verano del año del ancla y pueden marcar más cambio estacional.",
+      a11: "🛣️ [Autovía del Duero A-11]:\nSerie 2017–2026 con la ortofoto PNOA anterior a cada captura y Sentinel-2 a 10 m donde la puerta detecta cambio (desmontes, firme). Las etiquetas de cada fase están escritas a mano, no las detecta el algoritmo.",
       harvests: "🍇 [Vendimias Oficiales D.O. Ribera del Duero 2017–2026]:\nLas 3 ventanas fenológicas de Sentinel-2 explican el 64.2% de la varianza interanual de kilos cosechados (R² = 0.642, error ciego LOOCV = ±16.64 M kg), capturando tanto la helada de 2017 (55.26 M kg) como el récord de 2025 (129.56 M kg).",
-      coffee: "☕ [Anexo Cafetalero · Brasil, Vietnam y Honduras]:\nLa super-resolución True-Color separa la retícula geométrica de parcelas de Robusta en Đắk Lắk (Vietnam) y las fincas mecanizadas de Brasil frente a la matriz montañosa de café de sombra en Honduras."
+      coffee: "☕ [Anexo Cafetalero · Brasil, Vietnam y Honduras]:\nAquí no hay ortofoto de referencia: las imágenes SISR son ilustrativas (en la Ribera, la misma red no baja de ~10 m de resolución efectiva). El caso se abordará con detección de cambio sobre Sentinel-2/Sentinel-1 a su resolución nativa.",
     };
 
     function activateTab(tabKey) {
@@ -896,7 +912,7 @@
         updateInfraCurtain('a11');
       } else if (tabKey === 'harvests') {
         switchStageMode('curtain');
-        setCurtainImages(fcnFiles.raw_sep26, '◀ Viñedos Fuentecén S2 10m (Vendimia 2026)', fcnFiles.refsr_sep26, 'Viñedos Fuentecén Super-Resolución True-Color (2026) ▶');
+        setCurtainImages(fcnFiles.raw_sep26, '◀ Viñedos Fuentecén S2 10m (Vendimia 2026)', fcnFiles.fusion_sep26 || fcnFiles.refsr_sep26, fcnFiles.fusion_sep26 ? 'Fusión PNOA + Sentinel-2 (Vendimia 2026) ▶' : 'Composición antigua sin validar (2026) ▶');
       } else if (tabKey === 'coffee') {
         selectCoffeeCountry(0);
       } else if (tabKey === 'camino') {
@@ -924,7 +940,7 @@
         } catch (_) {}
 
         let payload = {};
-        if (activeTab === 'fuentecen') payload = SR.fuentecen_sr.levels_benchmark;
+        if (activeTab === 'fuentecen') payload = (SR.fuentecen_sr.honest_eval || {}).rows;
         else if (activeTab === 'madring') payload = SR.madring_evolution.frames;
         else if (activeTab === 'a11') payload = SR.a11_evolution.frames;
         else if (activeTab === 'harvests') payload = SR.ribera_harvest_correlation;
