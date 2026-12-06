@@ -1,0 +1,176 @@
+{
+  "generado": "2026-12-06 13:41:32",
+  "codigo_git": "2e7c196",
+  "calibrado_en": "fuentecen 2023/ancla 2020",
+  "objetivo": "media PSNR-Y (cPSNR) sobre los casos de calibración",
+  "parametros": {
+    "modo": "composite",
+    "w_pnoa": 0.0,
+    "umbral": 0.5,
+    "rampa": 0.8,
+    "alfa": 1.0,
+    "sigma_puerta": 0.8
+  },
+  "metricas_calibracion": {
+    "psnr_y": 19.85,
+    "ssim_y": 0.5731,
+    "psnr_y_estable": 19.85,
+    "psnr_y_cambio": 19.83
+  },
+  "top10": [
+    {
+      "parametros": {
+        "modo": "composite",
+        "w_pnoa": 0.0,
+        "umbral": 0.5,
+        "rampa": 0.8,
+        "alfa": 1.0,
+        "sigma_puerta": 0.8
+      },
+      "psnr_y": 19.85,
+      "ssim_y": 0.5731,
+      "psnr_y_estable": 19.85,
+      "psnr_y_cambio": 19.83
+    },
+    {
+      "parametros": {
+        "modo": "composite",
+        "w_pnoa": 0.5,
+        "umbral": 0.5,
+        "rampa": 0.8,
+        "alfa": 1.0,
+        "sigma_puerta": 0.8
+      },
+      "psnr_y": 19.78,
+      "ssim_y": 0.5695,
+      "psnr_y_estable": 19.75,
+      "psnr_y_cambio": 19.96
+    },
+    {
+      "parametros": {
+        "modo": "composite",
+        "w_pnoa": 0.0,
+        "umbral": 0.75,
+        "rampa": 0.3,
+        "alfa": 1.0,
+        "sigma_puerta": 0.8
+      },
+      "psnr_y": 19.77,
+      "ssim_y": 0.5712,
+      "psnr_y_estable": 19.78,
+      "psnr_y_cambio": 19.74
+    },
+    {
+      "parametros": {
+        "modo": "composite",
+        "w_pnoa": 0.0,
+        "umbral": 0.5,
+        "rampa": 0.3,
+        "alfa": 1.0,
+        "sigma_puerta": 0.8
+      },
+      "psnr_y": 19.75,
+      "ssim_y": 0.5507,
+      "psnr_y_estable": 19.69,
+      "psnr_y_cambio": 20.13
+    },
+    {
+      "parametros": {
+        "modo": "composite",
+        "w_pnoa": 0.0,
+        "umbral": 0.75,
+        "rampa": 0.8,
+        "alfa": 1.0,
+        "sigma_puerta": 0.8
+      },
+      "psnr_y": 19.73,
+      "ssim_y": 0.5766,
+      "psnr_y_estable": 19.81,
+      "psnr_y_cambio": 19.23
+    },
+    {
+      "parametros": {
+        "modo": "composite",
+        "w_pnoa": 0.5,
+        "umbral": 0.75,
+        "rampa": 0.8,
+        "alfa": 1.0,
+        "sigma_puerta": 0.8
+      },
+      "psnr_y": 19.72,
+      "ssim_y": 0.5744,
+      "psnr_y_estable": 19.76,
+      "psnr_y_cambio": 19.46
+    },
+    {
+      "parametros": {
+        "modo": "composite",
+        "w_pnoa": 0.5,
+        "umbral": 0.75,
+        "rampa": 0.3,
+        "alfa": 1.0,
+        "sigma_puerta": 0.8
+      },
+      "psnr_y": 19.69,
+      "ssim_y": 0.5681,
+      "psnr_y_estable": 19.67,
+      "psnr_y_cambio": 19.87
+    },
+    {
+      "parametros": {
+        "modo": "composite",
+        "w_pnoa": 0.0,
+        "umbral": 1.0,
+        "rampa": 0.3,
+        "alfa": 1.0,
+        "sigma_puerta": 0.8
+      },
+      "psnr_y": 19.68,
+      "ssim_y": 0.5755,
+      "psnr_y_estable": 19.77,
+      "psnr_y_cambio": 19.13
+    },
+    {
+      "parametros": {
+        "modo": "composite",
+        "w_pnoa": 1.0,
+        "umbral": 0.5,
+        "rampa": 0.8,
+        "alfa": 1.0,
+        "sigma_puerta": 0.8
+      },
+      "psnr_y": 19.67,
+      "ssim_y": 0.5587,
+      "psnr_y_estable": 19.63,
+      "psnr_y_cambio": 19.92
+    },
+    {
+      "parametros": {
+        "modo": "composite",
+        "w_pnoa": 0.5,
+        "umbral": 1.0,
+        "rampa": 0.3,
+        "alfa": 1.0,
+        "sigma_puerta": 0.8
+      },
+      "psnr_y": 19.66,
+      "ssim_y": 0.5733,
+      "psnr_y_estable": 19.71,
+      "psnr_y_cambio": 19.39
+    }
+  ],
+  "sin_puerta_mejor": {
+    "parametros": {
+      "modo": "hp",
+      "w_pnoa": 0.0,
+      "umbral": 99.0,
+      "rampa": 0.3,
+      "alfa": 0.75,
+      "sigma_puerta": 0.8
+    },
+    "psnr_y": 19.43,
+    "ssim_y": 0.5542,
+    "psnr_y_estable": 19.26,
+    "psnr_y_cambio": 20.75
+  }
+}

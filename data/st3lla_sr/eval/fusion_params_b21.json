@@ -1,0 +1,7 @@
+{
+  "generado": "2026-12-06",
+  "calibrado_en": "fuentecen 2023/ancla 2020, fuentecen 2020/ancla 2017",
+  "regla_seleccion": "entre 4 puertas (B-18 umbral, umbral S2-vs-PNOA, prob. 1 rasgo, prob. 19 rasgos), la de mejor PSNR-Y medio en validación cruzada entre los dos pares de Fuentecén (fijada antes de probar en los pueblos)",
+  "validacion_cruzada_fuentecen": {"B-18 umbral": 18.225, "umbral S2-vs-PNOA": 18.140, "prob 1 rasgo": 18.255, "prob 19 rasgos": 18.320},
+  "parametros": {"modo": "composite", "puerta": "prob", "modelo": "data/st3lla_sr/eval/change_gate_full_todo.json", "sigma_puerta": 0.8}
+}

@@ -1,0 +1,9 @@
+{
+  "calibrado_en": "leave-one-site-out 7 sitios; producción con todos",
+  "parametros": {
+    "modo": "composite",
+    "puerta": "prob",
+    "modelo": "data/st3lla_sr/models/change_gate_prod.json",
+    "sigma_puerta": 0.8
+  }
+}

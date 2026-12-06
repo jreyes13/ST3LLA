@@ -1,0 +1,23 @@
+{
+  "media": [
+    0.6433731317520142
+  ],
+  "desv": [
+    0.36193767189979553
+  ],
+  "coef": [
+    1.8159263078383825
+  ],
+  "intercepto": -2.836978868020194,
+  "indices": [
+    18
+  ],
+  "rasgos": [
+    "dp_pnoa_rms_s2"
+  ],
+  "calibrada": true,
+  "entrenado_en": "uni_todo",
+  "generado": "2026-12-06 14:43:02",
+  "codigo_git": "2e7c196",
+  "etiqueta": "cambio PNOA ancla→verdad a 10 m (máscara de evaluación), solo sitios de calibración"
+}

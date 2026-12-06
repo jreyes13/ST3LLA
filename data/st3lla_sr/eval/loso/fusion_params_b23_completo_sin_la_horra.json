@@ -1,0 +1,9 @@
+{
+  "calibrado_en": "leave-one-site-out: entrenado en todos los sitios menos la_horra",
+  "parametros": {
+    "modo": "composite",
+    "puerta": "prob",
+    "modelo": "data/st3lla_sr/eval/loso/change_gate_completo_sin_la_horra.json",
+    "sigma_puerta": 0.8
+  }
+}

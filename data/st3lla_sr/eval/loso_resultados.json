@@ -1,0 +1,1043 @@
+{
+  "medias": {
+    "bicubica": {
+      "psnr_y": 17.551,
+      "ssim_y": 0.248,
+      "psnr_y_estable": 17.449,
+      "psnr_y_cambio": 18.217
+    },
+    "pnoa_ancla": {
+      "psnr_y": 18.179,
+      "ssim_y": 0.435,
+      "psnr_y_estable": 18.667,
+      "psnr_y_cambio": 15.702
+    },
+    "b18": {
+      "psnr_y": 18.45,
+      "ssim_y": 0.439,
+      "psnr_y_estable": 18.637,
+      "psnr_y_cambio": 17.094
+    },
+    "b21": {
+      "psnr_y": 18.536,
+      "ssim_y": 0.438,
+      "psnr_y_estable": 18.64,
+      "psnr_y_cambio": 17.651
+    },
+    "b23_completo": {
+      "psnr_y": 18.54,
+      "ssim_y": 0.438,
+      "psnr_y_estable": 18.633,
+      "psnr_y_cambio": 17.715
+    },
+    "b23_sin_temporal": {
+      "psnr_y": 18.542,
+      "ssim_y": 0.438,
+      "psnr_y_estable": 18.633,
+      "psnr_y_cambio": 17.721
+    }
+  },
+  "auc": {
+    "completo": 0.919,
+    "sin_temporal": 0.92
+  },
+  "ap": {
+    "completo": 0.707,
+    "sin_temporal": 0.711
+  },
+  "elegida": "sin_temporal",
+  "por_par": {
+    "2023/2020": {
+      "bicubica": 17.803,
+      "pnoa_ancla": 18.426,
+      "b18": 18.809,
+      "b21": 18.936,
+      "b23_completo": 18.94,
+      "b23_sin_temporal": 18.94
+    },
+    "2020/2017": {
+      "bicubica": 17.05,
+      "pnoa_ancla": 18.113,
+      "b18": 18.337,
+      "b21": 18.351,
+      "b23_completo": 18.353,
+      "b23_sin_temporal": 18.354
+    },
+    "2023/2017": {
+      "bicubica": 17.801,
+      "pnoa_ancla": 17.999,
+      "b18": 18.204,
+      "b21": 18.32,
+      "b23_completo": 18.329,
+      "b23_sin_temporal": 18.331
+    }
+  },
+  "casos": [
+    {
+      "sitio": "castrillo_vega",
+      "verdad": 2023,
+      "ancla": 2020,
+      "cambio_pct": 22.5,
+      "auc_completo": 0.949,
+      "ap_completo": 0.876,
+      "auc_sin_temporal": 0.95,
+      "ap_sin_temporal": 0.879,
+      "bicubica": {
+        "psnr_y": 17.39,
+        "ssim_y": 0.2831,
+        "psnr_y_estable": 16.81,
+        "psnr_y_cambio": 20.33
+      },
+      "pnoa_ancla": {
+        "psnr_y": 18.3,
+        "ssim_y": 0.5378,
+        "psnr_y_estable": 18.9,
+        "psnr_y_cambio": 16.68
+      },
+      "b18": {
+        "psnr_y": 19.04,
+        "ssim_y": 0.5542,
+        "psnr_y_estable": 19.05,
+        "psnr_y_cambio": 19.03
+      },
+      "b21": {
+        "psnr_y": 19.37,
+        "ssim_y": 0.5585,
+        "psnr_y_estable": 19.16,
+        "psnr_y_cambio": 20.17
+      },
+      "b23_completo": {
+        "psnr_y": 19.4,
+        "ssim_y": 0.5577,
+        "psnr_y_estable": 19.16,
+        "psnr_y_cambio": 20.33
+      },
+      "b23_sin_temporal": {
+        "psnr_y": 19.4,
+        "ssim_y": 0.5577,
+        "psnr_y_estable": 19.16,
+        "psnr_y_cambio": 20.33
+      }
+    },
+    {
+      "sitio": "castrillo_vega",
+      "verdad": 2020,
+      "ancla": 2017,
+      "cambio_pct": 14.4,
+      "auc_completo": 0.899,
+      "ap_completo": 0.721,
+      "auc_sin_temporal": 0.898,
+      "ap_sin_temporal": 0.722,
+      "bicubica": {
+        "psnr_y": 16.44,
+        "ssim_y": 0.2399,
+        "psnr_y_estable": 16.34,
+        "psnr_y_cambio": 17.1
+      },
+      "pnoa_ancla": {
+        "psnr_y": 16.72,
+        "ssim_y": 0.3659,
+        "psnr_y_estable": 17.03,
+        "psnr_y_cambio": 15.21
+      },
+      "b18": {
+        "psnr_y": 17.0,
+        "ssim_y": 0.3662,
+        "psnr_y_estable": 17.06,
+        "psnr_y_cambio": 16.66
+      },
+      "b21": {
+        "psnr_y": 17.0,
+        "ssim_y": 0.3645,
+        "psnr_y_estable": 17.05,
+        "psnr_y_cambio": 16.74
+      },
+      "b23_completo": {
+        "psnr_y": 17.0,
+        "ssim_y": 0.3643,
+        "psnr_y_estable": 17.04,
+        "psnr_y_cambio": 16.76
+      },
+      "b23_sin_temporal": {
+        "psnr_y": 17.0,
+        "ssim_y": 0.3641,
+        "psnr_y_estable": 17.04,
+        "psnr_y_cambio": 16.76
+      }
+    },
+    {
+      "sitio": "castrillo_vega",
+      "verdad": 2023,
+      "ancla": 2017,
+      "cambio_pct": 21.0,
+      "auc_completo": 0.912,
+      "ap_completo": 0.801,
+      "auc_sin_temporal": 0.914,
+      "ap_sin_temporal": 0.806,
+      "bicubica": {
+        "psnr_y": 17.31,
+        "ssim_y": 0.2822,
+        "psnr_y_estable": 16.99,
+        "psnr_y_cambio": 18.78
+      },
+      "pnoa_ancla": {
+        "psnr_y": 17.22,
+        "ssim_y": 0.3877,
+        "psnr_y_estable": 17.58,
+        "psnr_y_cambio": 16.1
+      },
+      "b18": {
+        "psnr_y": 17.52,
+        "ssim_y": 0.3846,
+        "psnr_y_estable": 17.52,
+        "psnr_y_cambio": 17.51
+      },
+      "b21": {
+        "psnr_y": 17.66,
+        "ssim_y": 0.3866,
+        "psnr_y_estable": 17.56,
+        "psnr_y_cambio": 18.05
+      },
+      "b23_completo": {
+        "psnr_y": 17.66,
+        "ssim_y": 0.3859,
+        "psnr_y_estable": 17.55,
+        "psnr_y_cambio": 18.11
+      },
+      "b23_sin_temporal": {
+        "psnr_y": 17.66,
+        "ssim_y": 0.386,
+        "psnr_y_estable": 17.55,
+        "psnr_y_cambio": 18.11
+      }
+    },
+    {
+      "sitio": "fuentecen",
+      "verdad": 2023,
+      "ancla": 2020,
+      "cambio_pct": 13.5,
+      "auc_completo": 0.939,
+      "ap_completo": 0.749,
+      "auc_sin_temporal": 0.939,
+      "ap_sin_temporal": 0.75,
+      "bicubica": {
+        "psnr_y": 17.31,
+        "ssim_y": 0.2325,
+        "psnr_y_estable": 17.08,
+        "psnr_y_cambio": 19.14
+      },
+      "pnoa_ancla": {
+        "psnr_y": 18.98,
+        "ssim_y": 0.5678,
+        "psnr_y_estable": 19.73,
+        "psnr_y_cambio": 15.91
+      },
+      "b18": {
+        "psnr_y": 19.57,
+        "ssim_y": 0.5752,
+        "psnr_y_estable": 19.77,
+        "psnr_y_cambio": 18.45
+      },
+      "b21": {
+        "psnr_y": 19.78,
+        "ssim_y": 0.5762,
+        "psnr_y_estable": 19.85,
+        "psnr_y_cambio": 19.3
+      },
+      "b23_completo": {
+        "psnr_y": 19.75,
+        "ssim_y": 0.5766,
+        "psnr_y_estable": 19.83,
+        "psnr_y_cambio": 19.25
+      },
+      "b23_sin_temporal": {
+        "psnr_y": 19.75,
+        "ssim_y": 0.5765,
+        "psnr_y_estable": 19.83,
+        "psnr_y_cambio": 19.27
+      }
+    },
+    {
+      "sitio": "fuentecen",
+      "verdad": 2020,
+      "ancla": 2017,
+      "cambio_pct": 10.9,
+      "auc_completo": 0.927,
+      "ap_completo": 0.695,
+      "auc_sin_temporal": 0.928,
+      "ap_sin_temporal": 0.699,
+      "bicubica": {
+        "psnr_y": 16.27,
+        "ssim_y": 0.215,
+        "psnr_y_estable": 16.31,
+        "psnr_y_cambio": 15.97
+      },
+      "pnoa_ancla": {
+        "psnr_y": 16.77,
+        "ssim_y": 0.3904,
+        "psnr_y_estable": 17.25,
+        "psnr_y_cambio": 14.09
+      },
+      "b18": {
+        "psnr_y": 17.05,
+        "ssim_y": 0.3981,
+        "psnr_y_estable": 17.29,
+        "psnr_y_cambio": 15.45
+      },
+      "b21": {
+        "psnr_y": 16.87,
+        "ssim_y": 0.3581,
+        "psnr_y_estable": 17.03,
+        "psnr_y_cambio": 15.75
+      },
+      "b23_completo": {
+        "psnr_y": 16.87,
+        "ssim_y": 0.358,
+        "psnr_y_estable": 17.03,
+        "psnr_y_cambio": 15.75
+      },
+      "b23_sin_temporal": {
+        "psnr_y": 16.87,
+        "ssim_y": 0.3579,
+        "psnr_y_estable": 17.02,
+        "psnr_y_cambio": 15.76
+      }
+    },
+    {
+      "sitio": "fuentecen",
+      "verdad": 2023,
+      "ancla": 2017,
+      "cambio_pct": 17.7,
+      "auc_completo": 0.927,
+      "ap_completo": 0.796,
+      "auc_sin_temporal": 0.927,
+      "ap_sin_temporal": 0.798,
+      "bicubica": {
+        "psnr_y": 17.25,
+        "ssim_y": 0.232,
+        "psnr_y_estable": 17.13,
+        "psnr_y_cambio": 17.87
+      },
+      "pnoa_ancla": {
+        "psnr_y": 17.26,
+        "ssim_y": 0.371,
+        "psnr_y_estable": 17.76,
+        "psnr_y_cambio": 15.49
+      },
+      "b18": {
+        "psnr_y": 17.57,
+        "ssim_y": 0.367,
+        "psnr_y_estable": 17.76,
+        "psnr_y_cambio": 16.78
+      },
+      "b21": {
+        "psnr_y": 17.71,
+        "ssim_y": 0.3659,
+        "psnr_y_estable": 17.78,
+        "psnr_y_cambio": 17.42
+      },
+      "b23_completo": {
+        "psnr_y": 17.7,
+        "ssim_y": 0.3661,
+        "psnr_y_estable": 17.77,
+        "psnr_y_cambio": 17.42
+      },
+      "b23_sin_temporal": {
+        "psnr_y": 17.71,
+        "ssim_y": 0.3659,
+        "psnr_y_estable": 17.77,
+        "psnr_y_cambio": 17.44
+      }
+    },
+    {
+      "sitio": "fuentelisendo",
+      "verdad": 2023,
+      "ancla": 2020,
+      "cambio_pct": 2.6,
+      "auc_completo": 0.982,
+      "ap_completo": 0.638,
+      "auc_sin_temporal": 0.98,
+      "ap_sin_temporal": 0.627,
+      "bicubica": {
+        "psnr_y": 20.22,
+        "ssim_y": 0.1799,
+        "psnr_y_estable": 20.32,
+        "psnr_y_cambio": 17.64
+      },
+      "pnoa_ancla": {
+        "psnr_y": 21.32,
+        "ssim_y": 0.4597,
+        "psnr_y_estable": 21.55,
+        "psnr_y_cambio": 16.6
+      },
+      "b18": {
+        "psnr_y": 21.32,
+        "ssim_y": 0.4602,
+        "psnr_y_estable": 21.55,
+        "psnr_y_cambio": 16.66
+      },
+      "b21": {
+        "psnr_y": 21.43,
+        "ssim_y": 0.4624,
+        "psnr_y_estable": 21.57,
+        "psnr_y_cambio": 18.07
+      },
+      "b23_completo": {
+        "psnr_y": 21.43,
+        "ssim_y": 0.4629,
+        "psnr_y_estable": 21.56,
+        "psnr_y_cambio": 18.17
+      },
+      "b23_sin_temporal": {
+        "psnr_y": 21.43,
+        "ssim_y": 0.4629,
+        "psnr_y_estable": 21.56,
+        "psnr_y_cambio": 18.16
+      }
+    },
+    {
+      "sitio": "fuentelisendo",
+      "verdad": 2020,
+      "ancla": 2017,
+      "cambio_pct": 4.4,
+      "auc_completo": 0.919,
+      "ap_completo": 0.308,
+      "auc_sin_temporal": 0.921,
+      "ap_sin_temporal": 0.316,
+      "bicubica": {
+        "psnr_y": 19.31,
+        "ssim_y": 0.1508,
+        "psnr_y_estable": 19.25,
+        "psnr_y_cambio": 21.01
+      },
+      "pnoa_ancla": {
+        "psnr_y": 22.53,
+        "ssim_y": 0.6438,
+        "psnr_y_estable": 22.63,
+        "psnr_y_cambio": 20.8
+      },
+      "b18": {
+        "psnr_y": 22.54,
+        "ssim_y": 0.644,
+        "psnr_y_estable": 22.63,
+        "psnr_y_cambio": 20.92
+      },
+      "b21": {
+        "psnr_y": 22.55,
+        "ssim_y": 0.645,
+        "psnr_y_estable": 22.63,
+        "psnr_y_cambio": 21.19
+      },
+      "b23_completo": {
+        "psnr_y": 22.51,
+        "ssim_y": 0.6443,
+        "psnr_y_estable": 22.59,
+        "psnr_y_cambio": 21.04
+      },
+      "b23_sin_temporal": {
+        "psnr_y": 22.51,
+        "ssim_y": 0.6443,
+        "psnr_y_estable": 22.59,
+        "psnr_y_cambio": 21.06
+      }
+    },
+    {
+      "sitio": "fuentelisendo",
+      "verdad": 2023,
+      "ancla": 2017,
+      "cambio_pct": 8.7,
+      "auc_completo": 0.977,
+      "ap_completo": 0.772,
+      "auc_sin_temporal": 0.978,
+      "ap_sin_temporal": 0.78,
+      "bicubica": {
+        "psnr_y": 20.19,
+        "ssim_y": 0.1795,
+        "psnr_y_estable": 20.2,
+        "psnr_y_cambio": 20.08
+      },
+      "pnoa_ancla": {
+        "psnr_y": 21.21,
+        "ssim_y": 0.451,
+        "psnr_y_estable": 21.5,
+        "psnr_y_cambio": 18.99
+      },
+      "b18": {
+        "psnr_y": 21.23,
+        "ssim_y": 0.4527,
+        "psnr_y_estable": 21.49,
+        "psnr_y_cambio": 19.16
+      },
+      "b21": {
+        "psnr_y": 21.4,
+        "ssim_y": 0.4598,
+        "psnr_y_estable": 21.51,
+        "psnr_y_cambio": 20.37
+      },
+      "b23_completo": {
+        "psnr_y": 21.41,
+        "ssim_y": 0.4606,
+        "psnr_y_estable": 21.5,
+        "psnr_y_cambio": 20.56
+      },
+      "b23_sin_temporal": {
+        "psnr_y": 21.42,
+        "ssim_y": 0.4608,
+        "psnr_y_estable": 21.5,
+        "psnr_y_cambio": 20.62
+      }
+    },
+    {
+      "sitio": "haza_hillside",
+      "verdad": 2023,
+      "ancla": 2020,
+      "cambio_pct": 11.2,
+      "auc_completo": 0.958,
+      "ap_completo": 0.835,
+      "auc_sin_temporal": 0.958,
+      "ap_sin_temporal": 0.83,
+      "bicubica": {
+        "psnr_y": 17.32,
+        "ssim_y": 0.411,
+        "psnr_y_estable": 17.54,
+        "psnr_y_cambio": 15.87
+      },
+      "pnoa_ancla": {
+        "psnr_y": 17.35,
+        "ssim_y": 0.5517,
+        "psnr_y_estable": 18.48,
+        "psnr_y_cambio": 12.85
+      },
+      "b18": {
+        "psnr_y": 17.94,
+        "ssim_y": 0.5602,
+        "psnr_y_estable": 18.58,
+        "psnr_y_cambio": 14.75
+      },
+      "b21": {
+        "psnr_y": 17.94,
+        "ssim_y": 0.5612,
+        "psnr_y_estable": 18.45,
+        "psnr_y_cambio": 15.19
+      },
+      "b23_completo": {
+        "psnr_y": 17.91,
+        "ssim_y": 0.561,
+        "psnr_y_estable": 18.4,
+        "psnr_y_cambio": 15.26
+      },
+      "b23_sin_temporal": {
+        "psnr_y": 17.91,
+        "ssim_y": 0.5609,
+        "psnr_y_estable": 18.39,
+        "psnr_y_cambio": 15.26
+      }
+    },
+    {
+      "sitio": "haza_hillside",
+      "verdad": 2020,
+      "ancla": 2017,
+      "cambio_pct": 9.8,
+      "auc_completo": 0.897,
+      "ap_completo": 0.728,
+      "auc_sin_temporal": 0.897,
+      "ap_sin_temporal": 0.727,
+      "bicubica": {
+        "psnr_y": 19.05,
+        "ssim_y": 0.4108,
+        "psnr_y_estable": 19.07,
+        "psnr_y_cambio": 18.87
+      },
+      "pnoa_ancla": {
+        "psnr_y": 19.34,
+        "ssim_y": 0.4922,
+        "psnr_y_estable": 20.36,
+        "psnr_y_cambio": 14.71
+      },
+      "b18": {
+        "psnr_y": 19.7,
+        "ssim_y": 0.4963,
+        "psnr_y_estable": 20.02,
+        "psnr_y_cambio": 17.51
+      },
+      "b21": {
+        "psnr_y": 19.76,
+        "ssim_y": 0.4962,
+        "psnr_y_estable": 20.02,
+        "psnr_y_cambio": 17.92
+      },
+      "b23_completo": {
+        "psnr_y": 19.78,
+        "ssim_y": 0.4963,
+        "psnr_y_estable": 20.02,
+        "psnr_y_cambio": 18.07
+      },
+      "b23_sin_temporal": {
+        "psnr_y": 19.78,
+        "ssim_y": 0.4962,
+        "psnr_y_estable": 20.02,
+        "psnr_y_cambio": 18.07
+      }
+    },
+    {
+      "sitio": "haza_hillside",
+      "verdad": 2023,
+      "ancla": 2017,
+      "cambio_pct": 11.8,
+      "auc_completo": 0.917,
+      "ap_completo": 0.742,
+      "auc_sin_temporal": 0.918,
+      "ap_sin_temporal": 0.743,
+      "bicubica": {
+        "psnr_y": 17.8,
+        "ssim_y": 0.4131,
+        "psnr_y_estable": 17.69,
+        "psnr_y_cambio": 18.73
+      },
+      "pnoa_ancla": {
+        "psnr_y": 17.9,
+        "ssim_y": 0.4699,
+        "psnr_y_estable": 18.88,
+        "psnr_y_cambio": 13.92
+      },
+      "b18": {
+        "psnr_y": 17.66,
+        "ssim_y": 0.4843,
+        "psnr_y_estable": 17.88,
+        "psnr_y_cambio": 16.27
+      },
+      "b21": {
+        "psnr_y": 17.89,
+        "ssim_y": 0.488,
+        "psnr_y_estable": 17.99,
+        "psnr_y_cambio": 17.19
+      },
+      "b23_completo": {
+        "psnr_y": 17.87,
+        "ssim_y": 0.4878,
+        "psnr_y_estable": 17.98,
+        "psnr_y_cambio": 17.18
+      },
+      "b23_sin_temporal": {
+        "psnr_y": 17.88,
+        "ssim_y": 0.4878,
+        "psnr_y_estable": 17.98,
+        "psnr_y_cambio": 17.2
+      }
+    },
+    {
+      "sitio": "la_horra",
+      "verdad": 2023,
+      "ancla": 2020,
+      "cambio_pct": 18.0,
+      "auc_completo": 0.902,
+      "ap_completo": 0.768,
+      "auc_sin_temporal": 0.902,
+      "ap_sin_temporal": 0.767,
+      "bicubica": {
+        "psnr_y": 17.87,
+        "ssim_y": 0.264,
+        "psnr_y_estable": 17.53,
+        "psnr_y_cambio": 19.83
+      },
+      "pnoa_ancla": {
+        "psnr_y": 18.3,
+        "ssim_y": 0.4244,
+        "psnr_y_estable": 18.63,
+        "psnr_y_cambio": 17.06
+      },
+      "b18": {
+        "psnr_y": 18.7,
+        "ssim_y": 0.4311,
+        "psnr_y_estable": 18.74,
+        "psnr_y_cambio": 18.49
+      },
+      "b21": {
+        "psnr_y": 18.81,
+        "ssim_y": 0.4339,
+        "psnr_y_estable": 18.73,
+        "psnr_y_cambio": 19.16
+      },
+      "b23_completo": {
+        "psnr_y": 18.84,
+        "ssim_y": 0.4363,
+        "psnr_y_estable": 18.74,
+        "psnr_y_cambio": 19.34
+      },
+      "b23_sin_temporal": {
+        "psnr_y": 18.84,
+        "ssim_y": 0.4358,
+        "psnr_y_estable": 18.74,
+        "psnr_y_cambio": 19.31
+      }
+    },
+    {
+      "sitio": "la_horra",
+      "verdad": 2020,
+      "ancla": 2017,
+      "cambio_pct": 15.9,
+      "auc_completo": 0.85,
+      "ap_completo": 0.579,
+      "auc_sin_temporal": 0.85,
+      "ap_sin_temporal": 0.583,
+      "bicubica": {
+        "psnr_y": 16.62,
+        "ssim_y": 0.2245,
+        "psnr_y_estable": 16.59,
+        "psnr_y_cambio": 16.78
+      },
+      "pnoa_ancla": {
+        "psnr_y": 17.28,
+        "ssim_y": 0.3659,
+        "psnr_y_estable": 17.55,
+        "psnr_y_cambio": 16.06
+      },
+      "b18": {
+        "psnr_y": 17.34,
+        "ssim_y": 0.3598,
+        "psnr_y_estable": 17.53,
+        "psnr_y_cambio": 16.45
+      },
+      "b21": {
+        "psnr_y": 17.36,
+        "ssim_y": 0.3603,
+        "psnr_y_estable": 17.53,
+        "psnr_y_cambio": 16.59
+      },
+      "b23_completo": {
+        "psnr_y": 17.37,
+        "ssim_y": 0.3605,
+        "psnr_y_estable": 17.53,
+        "psnr_y_cambio": 16.62
+      },
+      "b23_sin_temporal": {
+        "psnr_y": 17.37,
+        "ssim_y": 0.3603,
+        "psnr_y_estable": 17.53,
+        "psnr_y_cambio": 16.61
+      }
+    },
+    {
+      "sitio": "la_horra",
+      "verdad": 2023,
+      "ancla": 2017,
+      "cambio_pct": 22.9,
+      "auc_completo": 0.885,
+      "ap_completo": 0.78,
+      "auc_sin_temporal": 0.886,
+      "ap_sin_temporal": 0.781,
+      "bicubica": {
+        "psnr_y": 17.72,
+        "ssim_y": 0.2631,
+        "psnr_y_estable": 17.56,
+        "psnr_y_cambio": 18.32
+      },
+      "pnoa_ancla": {
+        "psnr_y": 17.86,
+        "ssim_y": 0.3909,
+        "psnr_y_estable": 18.33,
+        "psnr_y_cambio": 16.58
+      },
+      "b18": {
+        "psnr_y": 18.18,
+        "ssim_y": 0.3952,
+        "psnr_y_estable": 18.37,
+        "psnr_y_cambio": 17.59
+      },
+      "b21": {
+        "psnr_y": 18.23,
+        "ssim_y": 0.3893,
+        "psnr_y_estable": 18.33,
+        "psnr_y_cambio": 17.91
+      },
+      "b23_completo": {
+        "psnr_y": 18.24,
+        "ssim_y": 0.3895,
+        "psnr_y_estable": 18.32,
+        "psnr_y_cambio": 17.99
+      },
+      "b23_sin_temporal": {
+        "psnr_y": 18.24,
+        "ssim_y": 0.3894,
+        "psnr_y_estable": 18.32,
+        "psnr_y_cambio": 17.98
+      }
+    },
+    {
+      "sitio": "pedrosa_duero",
+      "verdad": 2023,
+      "ancla": 2020,
+      "cambio_pct": 13.4,
+      "auc_completo": 0.877,
+      "ap_completo": 0.668,
+      "auc_sin_temporal": 0.875,
+      "ap_sin_temporal": 0.67,
+      "bicubica": {
+        "psnr_y": 17.28,
+        "ssim_y": 0.1664,
+        "psnr_y_estable": 17.19,
+        "psnr_y_cambio": 17.93
+      },
+      "pnoa_ancla": {
+        "psnr_y": 17.87,
+        "ssim_y": 0.3977,
+        "psnr_y_estable": 18.21,
+        "psnr_y_cambio": 16.12
+      },
+      "b18": {
+        "psnr_y": 18.06,
+        "ssim_y": 0.4029,
+        "psnr_y_estable": 18.23,
+        "psnr_y_cambio": 17.11
+      },
+      "b21": {
+        "psnr_y": 18.15,
+        "ssim_y": 0.4053,
+        "psnr_y_estable": 18.29,
+        "psnr_y_cambio": 17.36
+      },
+      "b23_completo": {
+        "psnr_y": 18.16,
+        "ssim_y": 0.4045,
+        "psnr_y_estable": 18.29,
+        "psnr_y_cambio": 17.4
+      },
+      "b23_sin_temporal": {
+        "psnr_y": 18.16,
+        "ssim_y": 0.4045,
+        "psnr_y_estable": 18.29,
+        "psnr_y_cambio": 17.4
+      }
+    },
+    {
+      "sitio": "pedrosa_duero",
+      "verdad": 2020,
+      "ancla": 2017,
+      "cambio_pct": 8.8,
+      "auc_completo": 0.904,
+      "ap_completo": 0.593,
+      "auc_sin_temporal": 0.902,
+      "ap_sin_temporal": 0.593,
+      "bicubica": {
+        "psnr_y": 15.53,
+        "ssim_y": 0.1496,
+        "psnr_y_estable": 15.39,
+        "psnr_y_cambio": 17.28
+      },
+      "pnoa_ancla": {
+        "psnr_y": 16.94,
+        "ssim_y": 0.4081,
+        "psnr_y_estable": 16.99,
+        "psnr_y_cambio": 16.37
+      },
+      "b18": {
+        "psnr_y": 16.96,
+        "ssim_y": 0.4011,
+        "psnr_y_estable": 16.97,
+        "psnr_y_cambio": 16.88
+      },
+      "b21": {
+        "psnr_y": 16.96,
+        "ssim_y": 0.3963,
+        "psnr_y_estable": 16.94,
+        "psnr_y_cambio": 17.21
+      },
+      "b23_completo": {
+        "psnr_y": 16.95,
+        "ssim_y": 0.3941,
+        "psnr_y_estable": 16.92,
+        "psnr_y_cambio": 17.25
+      },
+      "b23_sin_temporal": {
+        "psnr_y": 16.95,
+        "ssim_y": 0.3938,
+        "psnr_y_estable": 16.92,
+        "psnr_y_cambio": 17.23
+      }
+    },
+    {
+      "sitio": "pedrosa_duero",
+      "verdad": 2023,
+      "ancla": 2017,
+      "cambio_pct": 11.1,
+      "auc_completo": 0.867,
+      "ap_completo": 0.603,
+      "auc_sin_temporal": 0.866,
+      "ap_sin_temporal": 0.603,
+      "bicubica": {
+        "psnr_y": 17.12,
+        "ssim_y": 0.1645,
+        "psnr_y_estable": 17.06,
+        "psnr_y_cambio": 17.66
+      },
+      "pnoa_ancla": {
+        "psnr_y": 17.74,
+        "ssim_y": 0.3485,
+        "psnr_y_estable": 17.94,
+        "psnr_y_cambio": 16.43
+      },
+      "b18": {
+        "psnr_y": 17.85,
+        "ssim_y": 0.3462,
+        "psnr_y_estable": 17.94,
+        "psnr_y_cambio": 17.2
+      },
+      "b21": {
+        "psnr_y": 17.85,
+        "ssim_y": 0.3409,
+        "psnr_y_estable": 17.93,
+        "psnr_y_cambio": 17.29
+      },
+      "b23_completo": {
+        "psnr_y": 17.87,
+        "ssim_y": 0.3406,
+        "psnr_y_estable": 17.93,
+        "psnr_y_cambio": 17.41
+      },
+      "b23_sin_temporal": {
+        "psnr_y": 17.86,
+        "ssim_y": 0.3405,
+        "psnr_y_estable": 17.93,
+        "psnr_y_cambio": 17.4
+      }
+    },
+    {
+      "sitio": "roa_duero",
+      "verdad": 2023,
+      "ancla": 2020,
+      "cambio_pct": 7.0,
+      "auc_completo": 0.894,
+      "ap_completo": 0.585,
+      "auc_sin_temporal": 0.895,
+      "ap_sin_temporal": 0.592,
+      "bicubica": {
+        "psnr_y": 17.23,
+        "ssim_y": 0.2766,
+        "psnr_y_estable": 17.13,
+        "psnr_y_cambio": 18.73
+      },
+      "pnoa_ancla": {
+        "psnr_y": 16.86,
+        "ssim_y": 0.3376,
+        "psnr_y_estable": 17.05,
+        "psnr_y_cambio": 14.96
+      },
+      "b18": {
+        "psnr_y": 17.03,
+        "ssim_y": 0.343,
+        "psnr_y_estable": 17.11,
+        "psnr_y_cambio": 16.11
+      },
+      "b21": {
+        "psnr_y": 17.07,
+        "ssim_y": 0.3436,
+        "psnr_y_estable": 17.13,
+        "psnr_y_cambio": 16.3
+      },
+      "b23_completo": {
+        "psnr_y": 17.09,
+        "ssim_y": 0.3444,
+        "psnr_y_estable": 17.16,
+        "psnr_y_cambio": 16.31
+      },
+      "b23_sin_temporal": {
+        "psnr_y": 17.09,
+        "ssim_y": 0.3442,
+        "psnr_y_estable": 17.16,
+        "psnr_y_cambio": 16.33
+      }
+    },
+    {
+      "sitio": "roa_duero",
+      "verdad": 2020,
+      "ancla": 2017,
+      "cambio_pct": 8.5,
+      "auc_completo": 0.965,
+      "ap_completo": 0.779,
+      "auc_sin_temporal": 0.966,
+      "ap_sin_temporal": 0.811,
+      "bicubica": {
+        "psnr_y": 16.13,
+        "ssim_y": 0.1855,
+        "psnr_y_estable": 16.04,
+        "psnr_y_cambio": 17.25
+      },
+      "pnoa_ancla": {
+        "psnr_y": 17.21,
+        "ssim_y": 0.4088,
+        "psnr_y_estable": 18.08,
+        "psnr_y_cambio": 12.53
+      },
+      "b18": {
+        "psnr_y": 17.77,
+        "ssim_y": 0.4172,
+        "psnr_y_estable": 18.22,
+        "psnr_y_cambio": 14.65
+      },
+      "b21": {
+        "psnr_y": 17.96,
+        "ssim_y": 0.4195,
+        "psnr_y_estable": 18.25,
+        "psnr_y_cambio": 15.71
+      },
+      "b23_completo": {
+        "psnr_y": 17.99,
+        "ssim_y": 0.4199,
+        "psnr_y_estable": 18.25,
+        "psnr_y_cambio": 15.86
+      },
+      "b23_sin_temporal": {
+        "psnr_y": 18.0,
+        "ssim_y": 0.4201,
+        "psnr_y_estable": 18.26,
+        "psnr_y_cambio": 15.9
+      }
+    },
+    {
+      "sitio": "roa_duero",
+      "verdad": 2023,
+      "ancla": 2017,
+      "cambio_pct": 8.3,
+      "auc_completo": 0.962,
+      "ap_completo": 0.841,
+      "auc_sin_temporal": 0.961,
+      "ap_sin_temporal": 0.844,
+      "bicubica": {
+        "psnr_y": 17.22,
+        "ssim_y": 0.2766,
+        "psnr_y_estable": 17.21,
+        "psnr_y_cambio": 17.38
+      },
+      "pnoa_ancla": {
+        "psnr_y": 16.8,
+        "ssim_y": 0.3702,
+        "psnr_y_estable": 17.57,
+        "psnr_y_cambio": 12.29
+      },
+      "b18": {
+        "psnr_y": 17.42,
+        "ssim_y": 0.3764,
+        "psnr_y_estable": 17.67,
+        "psnr_y_cambio": 15.35
+      },
+      "b21": {
+        "psnr_y": 17.5,
+        "ssim_y": 0.3779,
+        "psnr_y_estable": 17.7,
+        "psnr_y_cambio": 15.78
+      },
+      "b23_completo": {
+        "psnr_y": 17.55,
+        "ssim_y": 0.3787,
+        "psnr_y_estable": 17.73,
+        "psnr_y_cambio": 15.93
+      },
+      "b23_sin_temporal": {
+        "psnr_y": 17.55,
+        "ssim_y": 0.3786,
+        "psnr_y_estable": 17.73,
+        "psnr_y_cambio": 15.95
+      }
+    }
+  ]
+}

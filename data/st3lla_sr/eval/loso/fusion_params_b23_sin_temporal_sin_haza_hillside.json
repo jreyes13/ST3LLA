@@ -1,0 +1,9 @@
+{
+  "calibrado_en": "leave-one-site-out: entrenado en todos los sitios menos haza_hillside",
+  "parametros": {
+    "modo": "composite",
+    "puerta": "prob",
+    "modelo": "data/st3lla_sr/eval/loso/change_gate_sin_temporal_sin_haza_hillside.json",
+    "sigma_puerta": 0.8
+  }
+}
