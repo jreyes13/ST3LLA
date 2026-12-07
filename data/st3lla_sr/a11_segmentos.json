@@ -3,7 +3,13 @@
   "fuente_tabla": "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439",
   "fuente_trazado": "© OpenStreetMap contributors (ODbL), Overpass, 2026-12-07",
   "nota": "Ventanas aproximadas a partir del trazado OSM y de los extremos geocodificados. Estado y años según Wikipedia y prensa; verificar con el Ministerio de Transportes antes de usarlos como dato oficial.",
-  "km_total_catalogo": 374.5
+  "km_total_catalogo": 374.5,
+  "vuelos": "Cobertura medida de cada vuelo del WMS pnoa-historico (IGN) sobre la ventana de cada tramo; solo se listan los vuelos con ≥ 90 % de la ventana cubierta.",
+  "lineas": {
+   "servicio": 328,
+   "obras": 36,
+   "proyecto": 0
+  }
  },
  "tramos": [
   {
@@ -16,18 +22,38 @@
    "apertura": null,
    "bbox": [
     -2.7223,
-    41.7106,
+    41.674,
     -2.4726,
-    41.722
+    41.7587
    ],
    "geometria": "recta entre extremos (sin trazado en OSM)",
-   "comparar": {
-    "antes": "PNOA2008",
-    "despues": "actual"
-   },
+   "recta": [
+    [
+     -2.4766302,
+     41.7179987
+    ],
+    [
+     -2.7182796,
+     41.7146342
+    ]
+   ],
    "fuentes": [
     "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
-   ]
+   ],
+   "vuelos": [
+    "AMS_1956-1957",
+    "Interministerial_1973-1986",
+    "PNOA2008",
+    "PNOA2014",
+    "PNOA2017",
+    "PNOA2020",
+    "PNOA2023"
+   ],
+   "comparar": {
+    "antes": "PNOA2008",
+    "despues": "actual",
+    "criterio": "primer vuelo PNOA disponible (tramo sin abrir)"
+   }
   },
   {
    "id": "so_mallona_ventanueva",
@@ -39,18 +65,32 @@
    "apertura": 2019,
    "bbox": [
     -2.8022,
-    41.6962,
+    41.695,
     -2.7033,
-    41.7274
+    41.7286
    ],
    "geometria": "osm + extremos",
-   "comparar": {
-    "antes": "PNOA2016",
-    "despues": "actual"
-   },
+   "recta": null,
    "fuentes": [
     "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
-   ]
+   ],
+   "vuelos": [
+    "AMS_1956-1957",
+    "Interministerial_1973-1986",
+    "PNOA2004",
+    "PNOA2006",
+    "PNOA2008",
+    "PNOA2010",
+    "PNOA2014",
+    "PNOA2017",
+    "PNOA2020",
+    "PNOA2023"
+   ],
+   "comparar": {
+    "antes": "PNOA2014",
+    "despues": "actual",
+    "criterio": "último vuelo con 3+ años de antelación a la apertura"
+   }
   },
   {
    "id": "so_ventanueva_santiuste",
@@ -67,13 +107,27 @@
     41.7153
    ],
    "geometria": "osm + extremos",
-   "comparar": {
-    "antes": "PNOA2019",
-    "despues": "actual"
-   },
+   "recta": null,
    "fuentes": [
     "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
-   ]
+   ],
+   "vuelos": [
+    "AMS_1956-1957",
+    "Interministerial_1973-1986",
+    "PNOA2004",
+    "PNOA2006",
+    "PNOA2008",
+    "PNOA2010",
+    "PNOA2014",
+    "PNOA2017",
+    "PNOA2020",
+    "PNOA2023"
+   ],
+   "comparar": {
+    "antes": "PNOA2017",
+    "despues": "actual",
+    "criterio": "último vuelo con 3+ años de antelación a la apertura"
+   }
   },
   {
    "id": "so_santiuste_burgo",
@@ -85,18 +139,32 @@
    "apertura": 2019,
    "bbox": [
     -3.0972,
-    41.5829,
+    41.5828,
     -2.9313,
-    41.6391
+    41.6392
    ],
    "geometria": "osm + extremos",
-   "comparar": {
-    "antes": "PNOA2016",
-    "despues": "actual"
-   },
+   "recta": null,
    "fuentes": [
     "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
-   ]
+   ],
+   "vuelos": [
+    "AMS_1956-1957",
+    "Interministerial_1973-1986",
+    "PNOA2004",
+    "PNOA2006",
+    "PNOA2008",
+    "PNOA2010",
+    "PNOA2014",
+    "PNOA2017",
+    "PNOA2020",
+    "PNOA2023"
+   ],
+   "comparar": {
+    "antes": "PNOA2014",
+    "despues": "actual",
+    "criterio": "último vuelo con 3+ años de antelación a la apertura"
+   }
   },
   {
    "id": "so_burgo_sanesteban",
@@ -108,18 +176,32 @@
    "apertura": 2023,
    "bbox": [
     -3.2333,
-    41.5647,
+    41.5496,
     -3.039,
-    41.6004
+    41.6156
    ],
    "geometria": "osm + extremos",
-   "comparar": {
-    "antes": "PNOA2020",
-    "despues": "actual"
-   },
+   "recta": null,
    "fuentes": [
     "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
-   ]
+   ],
+   "vuelos": [
+    "AMS_1956-1957",
+    "Interministerial_1973-1986",
+    "PNOA2004",
+    "PNOA2006",
+    "PNOA2008",
+    "PNOA2010",
+    "PNOA2014",
+    "PNOA2017",
+    "PNOA2020",
+    "PNOA2023"
+   ],
+   "comparar": {
+    "antes": "PNOA2020",
+    "despues": "actual",
+    "criterio": "último vuelo con 3+ años de antelación a la apertura"
+   }
   },
   {
    "id": "so_sanesteban_langa",
@@ -131,18 +213,32 @@
    "apertura": 2020,
    "bbox": [
     -3.4307,
-    41.5673,
+    41.5497,
     -3.1746,
-    41.6191
+    41.6367
    ],
    "geometria": "osm + extremos",
-   "comparar": {
-    "antes": "PNOA2017",
-    "despues": "actual"
-   },
+   "recta": null,
    "fuentes": [
     "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
-   ]
+   ],
+   "vuelos": [
+    "AMS_1956-1957",
+    "Interministerial_1973-1986",
+    "PNOA2004",
+    "PNOA2006",
+    "PNOA2008",
+    "PNOA2010",
+    "PNOA2014",
+    "PNOA2017",
+    "PNOA2020",
+    "PNOA2023"
+   ],
+   "comparar": {
+    "antes": "PNOA2017",
+    "despues": "actual",
+    "criterio": "último vuelo con 3+ años de antelación a la apertura"
+   }
   },
   {
    "id": "so_langa_aranda",
@@ -154,18 +250,32 @@
    "apertura": "prevista 2028-2029",
    "bbox": [
     -3.6891,
-    41.6003,
+    41.5841,
     -3.3723,
-    41.6755
+    41.6917
    ],
    "geometria": "osm + extremos",
-   "comparar": {
-    "antes": "PNOA2017",
-    "despues": "actual"
-   },
+   "recta": null,
    "fuentes": [
     "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
-   ]
+   ],
+   "vuelos": [
+    "AMS_1956-1957",
+    "Interministerial_1973-1986",
+    "PNOA2004",
+    "PNOA2006",
+    "PNOA2008",
+    "PNOA2010",
+    "PNOA2014",
+    "PNOA2017",
+    "PNOA2020",
+    "PNOA2023"
+   ],
+   "comparar": {
+    "antes": "PNOA2004",
+    "despues": "actual",
+    "criterio": "primer vuelo PNOA disponible (tramo sin abrir)"
+   }
   },
   {
    "id": "bu_variante_aranda",
@@ -182,13 +292,27 @@
     41.6755
    ],
    "geometria": "osm + extremos",
-   "comparar": {
-    "antes": "PNOA2012",
-    "despues": "actual"
-   },
+   "recta": null,
    "fuentes": [
     "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
-   ]
+   ],
+   "vuelos": [
+    "AMS_1956-1957",
+    "Interministerial_1973-1986",
+    "PNOA2004",
+    "PNOA2006",
+    "PNOA2008",
+    "PNOA2010",
+    "PNOA2014",
+    "PNOA2017",
+    "PNOA2020",
+    "PNOA2023"
+   ],
+   "comparar": {
+    "antes": "PNOA2010",
+    "despues": "actual",
+    "criterio": "último vuelo con 3+ años de antelación a la apertura"
+   }
   },
   {
    "id": "bu_castrillo_2026",
@@ -205,14 +329,28 @@
     41.656
    ],
    "geometria": "osm + extremos",
-   "comparar": {
-    "antes": "PNOA2023",
-    "despues": "actual"
-   },
+   "recta": null,
    "fuentes": [
     "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439",
     "https://www.diariodecastillayleon.es/burgos/260622/107529/a11-extiende-burgos-apertura-nuevo-tramo-aranda-castrillo.html"
-   ]
+   ],
+   "vuelos": [
+    "AMS_1956-1957",
+    "Interministerial_1973-1986",
+    "PNOA2004",
+    "PNOA2006",
+    "PNOA2008",
+    "PNOA2010",
+    "PNOA2014",
+    "PNOA2017",
+    "PNOA2020",
+    "PNOA2023"
+   ],
+   "comparar": {
+    "antes": "PNOA2023",
+    "despues": "actual",
+    "criterio": "último vuelo con 3+ años de antelación a la apertura"
+   }
   },
   {
    "id": "bu_castrillo_quintanilla",
@@ -224,18 +362,41 @@
    "apertura": null,
    "bbox": [
     -4.2222,
-    41.6157,
+    41.5601,
     -3.7766,
-    41.656
+    41.7115
    ],
    "geometria": "recta entre extremos (sin trazado en OSM)",
-   "comparar": {
-    "antes": "PNOA2008",
-    "despues": "actual"
-   },
+   "recta": [
+    [
+     -3.7806462,
+     41.6519593
+    ],
+    [
+     -4.2182197,
+     41.6197055
+    ]
+   ],
    "fuentes": [
     "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
-   ]
+   ],
+   "vuelos": [
+    "AMS_1956-1957",
+    "Interministerial_1973-1986",
+    "PNOA2004",
+    "PNOA2006",
+    "PNOA2008",
+    "PNOA2010",
+    "PNOA2014",
+    "PNOA2017",
+    "PNOA2020",
+    "PNOA2023"
+   ],
+   "comparar": {
+    "antes": "PNOA2004",
+    "despues": "actual",
+    "criterio": "primer vuelo PNOA disponible (tramo sin abrir)"
+   }
   },
   {
    "id": "va_quintanilla_sanbernardo",
@@ -252,14 +413,28 @@
     41.6482
    ],
    "geometria": "osm + extremos",
-   "comparar": {
-    "antes": "PNOA2017",
-    "despues": "actual"
-   },
+   "recta": null,
    "fuentes": [
     "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439",
     "https://www.elespanol.com/castilla-y-leon/region/valladolid/20260821/puente-inaugura-nuevos-kilometros-a-11-tudela-duero-quintanilla-provincia-valladolid/1003744359259_0.html"
-   ]
+   ],
+   "vuelos": [
+    "AMS_1956-1957",
+    "Interministerial_1973-1986",
+    "PNOA2004",
+    "PNOA2006",
+    "PNOA2008",
+    "PNOA2010",
+    "PNOA2014",
+    "PNOA2017",
+    "PNOA2020",
+    "PNOA2023"
+   ],
+   "comparar": {
+    "antes": "PNOA2004",
+    "despues": "actual",
+    "criterio": "primer vuelo PNOA disponible (tramo sin abrir)"
+   }
   },
   {
    "id": "va_sanbernardo_olivares",
@@ -271,19 +446,33 @@
    "apertura": 2026,
    "bbox": [
     -4.3837,
-    41.6198,
+    41.6152,
     -4.2343,
-    41.6613
+    41.6659
    ],
    "geometria": "osm + extremos",
-   "comparar": {
-    "antes": "PNOA2023",
-    "despues": "actual"
-   },
+   "recta": null,
    "fuentes": [
     "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439",
     "https://www.elespanol.com/castilla-y-leon/region/valladolid/20260821/puente-inaugura-nuevos-kilometros-a-11-tudela-duero-quintanilla-provincia-valladolid/1003744359259_0.html"
-   ]
+   ],
+   "vuelos": [
+    "AMS_1956-1957",
+    "Interministerial_1973-1986",
+    "PNOA2004",
+    "PNOA2006",
+    "PNOA2008",
+    "PNOA2010",
+    "PNOA2014",
+    "PNOA2017",
+    "PNOA2020",
+    "PNOA2023"
+   ],
+   "comparar": {
+    "antes": "PNOA2023",
+    "despues": "actual",
+    "criterio": "último vuelo con 3+ años de antelación a la apertura"
+   }
   },
   {
    "id": "va_olivares_tudela",
@@ -295,19 +484,33 @@
    "apertura": 2026,
    "bbox": [
     -4.6077,
-    41.5797,
+    41.5779,
     -4.3567,
-    41.6613
+    41.6632
    ],
    "geometria": "osm + extremos",
-   "comparar": {
-    "antes": "PNOA2023",
-    "despues": "actual"
-   },
+   "recta": null,
    "fuentes": [
     "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439",
     "https://www.elespanol.com/castilla-y-leon/region/valladolid/20260821/puente-inaugura-nuevos-kilometros-a-11-tudela-duero-quintanilla-provincia-valladolid/1003744359259_0.html"
-   ]
+   ],
+   "vuelos": [
+    "AMS_1956-1957",
+    "Interministerial_1973-1986",
+    "PNOA2004",
+    "PNOA2006",
+    "PNOA2008",
+    "PNOA2010",
+    "PNOA2014",
+    "PNOA2017",
+    "PNOA2020",
+    "PNOA2023"
+   ],
+   "comparar": {
+    "antes": "PNOA2023",
+    "despues": "actual",
+    "criterio": "último vuelo con 3+ años de antelación a la apertura"
+   }
   },
   {
    "id": "va_tudela_cisterniga",
@@ -319,18 +522,32 @@
    "apertura": 2002,
    "bbox": [
     -4.697,
-    41.5797,
+    41.5778,
     -4.5557,
-    41.6239
+    41.6258
    ],
    "geometria": "osm + extremos",
-   "comparar": {
-    "antes": "Nacional_1981-1986",
-    "despues": "actual"
-   },
+   "recta": null,
    "fuentes": [
     "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
-   ]
+   ],
+   "vuelos": [
+    "AMS_1956-1957",
+    "Interministerial_1973-1986",
+    "PNOA2004",
+    "PNOA2006",
+    "PNOA2008",
+    "PNOA2010",
+    "PNOA2014",
+    "PNOA2017",
+    "PNOA2020",
+    "PNOA2023"
+   ],
+   "comparar": {
+    "antes": "Interministerial_1973-1986",
+    "despues": "actual",
+    "criterio": "último vuelo con 3+ años de antelación a la apertura"
+   }
   },
   {
    "id": "va_ronda_sur",
@@ -342,18 +559,32 @@
    "apertura": 2010,
    "bbox": [
     -4.785,
-    41.5984,
+    41.5902,
     -4.6584,
-    41.6251
+    41.6332
    ],
    "geometria": "osm + extremos",
-   "comparar": {
-    "antes": "PNOA2007",
-    "despues": "actual"
-   },
+   "recta": null,
    "fuentes": [
     "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
-   ]
+   ],
+   "vuelos": [
+    "AMS_1956-1957",
+    "Interministerial_1973-1986",
+    "PNOA2004",
+    "PNOA2006",
+    "PNOA2008",
+    "PNOA2010",
+    "PNOA2014",
+    "PNOA2017",
+    "PNOA2020",
+    "PNOA2023"
+   ],
+   "comparar": {
+    "antes": "PNOA2006",
+    "despues": "actual",
+    "criterio": "último vuelo con 3+ años de antelación a la apertura"
+   }
   },
   {
    "id": "va_arroyo_tordesillas",
@@ -364,19 +595,38 @@
    "estado": "servicio",
    "apertura": 1989,
    "bbox": [
-    -5.0291,
+    -5.0045,
     41.4969,
     -4.777,
     41.6251
    ],
-   "geometria": "osm + extremos",
-   "comparar": {
-    "antes": "Nacional_1981-1986",
-    "despues": "actual"
-   },
+   "geometria": "recta entre extremos (sin trazado en OSM)",
+   "recta": [
+    [
+     -4.7809773,
+     41.6210806
+    ],
+    [
+     -5.00053,
+     41.500851
+    ]
+   ],
    "fuentes": [
     "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
-   ]
+   ],
+   "vuelos": [
+    "AMS_1956-1957",
+    "Interministerial_1973-1986",
+    "PNOA2014",
+    "PNOA2017",
+    "PNOA2020",
+    "PNOA2023"
+   ],
+   "comparar": {
+    "antes": "Interministerial_1973-1986",
+    "despues": "actual",
+    "criterio": "último vuelo con 3+ años de antelación a la apertura"
+   }
   },
   {
    "id": "va_tordesillas_villaester",
@@ -388,18 +638,31 @@
    "apertura": 2003,
    "bbox": [
     -5.241,
-    41.4969,
+    41.4698,
     -4.9965,
-    41.526
+    41.553
    ],
    "geometria": "osm + extremos",
-   "comparar": {
-    "antes": "Nacional_1981-1986",
-    "despues": "actual"
-   },
+   "recta": null,
    "fuentes": [
     "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
-   ]
+   ],
+   "vuelos": [
+    "AMS_1956-1957",
+    "Interministerial_1973-1986",
+    "PNOA2005",
+    "PNOA2007",
+    "PNOA2011",
+    "PNOA2014",
+    "PNOA2017",
+    "PNOA2020",
+    "PNOA2023"
+   ],
+   "comparar": {
+    "antes": "Interministerial_1973-1986",
+    "despues": "actual",
+    "criterio": "último vuelo con 3+ años de antelación a la apertura"
+   }
   },
   {
    "id": "za_villaester_toro",
@@ -411,18 +674,40 @@
    "apertura": 2004,
    "bbox": [
     -5.398,
-    41.4981,
-    -5.2265,
-    41.5257
+    41.4838,
+    -5.233,
+    41.54
    ],
-   "geometria": "osm + extremos",
-   "comparar": {
-    "antes": "Nacional_1981-1986",
-    "despues": "actual"
-   },
+   "geometria": "recta entre extremos (sin trazado en OSM)",
+   "recta": [
+    [
+     -5.2370276,
+     41.5020618
+    ],
+    [
+     -5.3939824,
+     41.5216963
+    ]
+   ],
    "fuentes": [
     "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
-   ]
+   ],
+   "vuelos": [
+    "AMS_1956-1957",
+    "Interministerial_1973-1986",
+    "PNOA2005",
+    "PNOA2007",
+    "PNOA2011",
+    "PNOA2014",
+    "PNOA2017",
+    "PNOA2020",
+    "PNOA2023"
+   ],
+   "comparar": {
+    "antes": "Interministerial_1973-1986",
+    "despues": "actual",
+    "criterio": "último vuelo con 3+ años de antelación a la apertura"
+   }
   },
   {
    "id": "za_toro_zamora",
@@ -434,18 +719,31 @@
    "apertura": 2005,
    "bbox": [
     -5.8014,
-    41.5123,
+    41.4568,
     -5.39,
-    41.5413
+    41.5968
    ],
    "geometria": "osm + extremos",
-   "comparar": {
-    "antes": "Nacional_1981-1986",
-    "despues": "actual"
-   },
+   "recta": null,
    "fuentes": [
     "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
-   ]
+   ],
+   "vuelos": [
+    "AMS_1956-1957",
+    "Interministerial_1973-1986",
+    "PNOA2005",
+    "PNOA2007",
+    "PNOA2011",
+    "PNOA2014",
+    "PNOA2017",
+    "PNOA2020",
+    "PNOA2023"
+   ],
+   "comparar": {
+    "antes": "Interministerial_1973-1986",
+    "despues": "actual",
+    "criterio": "último vuelo con 3+ años de antelación a la apertura"
+   }
   },
   {
    "id": "za_ronda_norte",
@@ -462,13 +760,26 @@
     41.5448
    ],
    "geometria": "osm + extremos",
-   "comparar": {
-    "antes": "PNOA2007",
-    "despues": "actual"
-   },
+   "recta": null,
    "fuentes": [
     "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
-   ]
+   ],
+   "vuelos": [
+    "AMS_1956-1957",
+    "Interministerial_1973-1986",
+    "PNOA2005",
+    "PNOA2007",
+    "PNOA2011",
+    "PNOA2014",
+    "PNOA2017",
+    "PNOA2020",
+    "PNOA2023"
+   ],
+   "comparar": {
+    "antes": "PNOA2007",
+    "despues": "actual",
+    "criterio": "último vuelo con 3+ años de antelación a la apertura"
+   }
   },
   {
    "id": "za_zamora_ricobayo",
@@ -480,18 +791,40 @@
    "apertura": null,
    "bbox": [
     -5.9887,
-    41.5123,
+    41.4841,
     -5.7696,
-    41.5305
+    41.5587
    ],
    "geometria": "recta entre extremos (sin trazado en OSM)",
-   "comparar": {
-    "antes": "PNOA2008",
-    "despues": "actual"
-   },
+   "recta": [
+    [
+     -5.7736011,
+     41.5162772
+    ],
+    [
+     -5.9847201,
+     41.5264908
+    ]
+   ],
    "fuentes": [
     "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
-   ]
+   ],
+   "vuelos": [
+    "AMS_1956-1957",
+    "Interministerial_1973-1986",
+    "PNOA2005",
+    "PNOA2007",
+    "PNOA2011",
+    "PNOA2014",
+    "PNOA2017",
+    "PNOA2020",
+    "PNOA2023"
+   ],
+   "comparar": {
+    "antes": "PNOA2005",
+    "despues": "actual",
+    "criterio": "primer vuelo PNOA disponible (tramo sin abrir)"
+   }
   },
   {
    "id": "za_ricobayo_fonfria",
@@ -508,13 +841,35 @@
     41.6458
    ],
    "geometria": "recta entre extremos (sin trazado en OSM)",
-   "comparar": {
-    "antes": "PNOA2008",
-    "despues": "actual"
-   },
+   "recta": [
+    [
+     -5.9847201,
+     41.5264908
+    ],
+    [
+     -6.1709655,
+     41.6417666
+    ]
+   ],
    "fuentes": [
     "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
-   ]
+   ],
+   "vuelos": [
+    "AMS_1956-1957",
+    "Interministerial_1973-1986",
+    "PNOA2005",
+    "PNOA2007",
+    "PNOA2011",
+    "PNOA2014",
+    "PNOA2017",
+    "PNOA2020",
+    "PNOA2023"
+   ],
+   "comparar": {
+    "antes": "PNOA2005",
+    "despues": "actual",
+    "criterio": "primer vuelo PNOA disponible (tramo sin abrir)"
+   }
   },
   {
    "id": "za_fonfria_alcanices",
@@ -526,18 +881,40 @@
    "apertura": null,
    "bbox": [
     -6.3697,
-    41.6378,
+    41.6355,
     -6.167,
-    41.702
+    41.7043
    ],
    "geometria": "recta entre extremos (sin trazado en OSM)",
-   "comparar": {
-    "antes": "PNOA2008",
-    "despues": "actual"
-   },
+   "recta": [
+    [
+     -6.1709655,
+     41.6417666
+    ],
+    [
+     -6.3656915,
+     41.697969
+    ]
+   ],
    "fuentes": [
     "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
-   ]
+   ],
+   "vuelos": [
+    "AMS_1956-1957",
+    "Interministerial_1973-1986",
+    "PNOA2005",
+    "PNOA2007",
+    "PNOA2011",
+    "PNOA2014",
+    "PNOA2017",
+    "PNOA2020",
+    "PNOA2023"
+   ],
+   "comparar": {
+    "antes": "PNOA2005",
+    "despues": "actual",
+    "criterio": "primer vuelo PNOA disponible (tramo sin abrir)"
+   }
   },
   {
    "id": "za_alcanices_portugal",
@@ -549,18 +926,40 @@
    "apertura": "último 1,5 km en obras, prevista sept. 2027",
    "bbox": [
     -6.5578,
-    41.694,
+    41.681,
     -6.3617,
-    41.7345
+    41.7475
    ],
    "geometria": "recta entre extremos (sin trazado en OSM)",
-   "comparar": {
-    "antes": "PNOA2008",
-    "despues": "actual"
-   },
+   "recta": [
+    [
+     -6.3656915,
+     41.697969
+    ],
+    [
+     -6.5537799,
+     41.7304836
+    ]
+   ],
    "fuentes": [
     "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
-   ]
+   ],
+   "vuelos": [
+    "AMS_1956-1957",
+    "Interministerial_1973-1986",
+    "PNOA2005",
+    "PNOA2007",
+    "PNOA2011",
+    "PNOA2014",
+    "PNOA2017",
+    "PNOA2020",
+    "PNOA2023"
+   ],
+   "comparar": {
+    "antes": "PNOA2005",
+    "despues": "actual",
+    "criterio": "primer vuelo PNOA disponible (tramo sin abrir)"
+   }
   }
  ]
 }

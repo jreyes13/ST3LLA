@@ -9,11 +9,12 @@ reescribe es *Estado de traspaso*. Protocolo completo en [`../AGENTS.md`](../AGE
 
 ## Estado de traspaso (reescribir al final de cada sesión)
 
-- **Última actualización:** 2026-12-07 12:40 · Claude
+- **Última actualización:** 2026-12-07 17:00 · Claude
 - **Rama / commit base:** `main` @ `58351e6` (portada en tres pilares, Estudio con fotos aéreas PNOA, casos 1-3), **desplegado** el 2026-12-07 con permiso de jreyes13. Sin push a GitHub (jreyes13 lo hace con GitHub Desktop).
 - **Qué funciona:** portada con menú simple y tres pilares; Estudio con mapa de fotos aéreas (PNOA 2004-2024, vuelos de 1956, 1973-86 y 1981-86) y cortinilla; SIGPAC solo en Vendimias; A-11 completa (24 tramos, `a11_trazado.js`); `harvest_eval.py`, `coffee_eval.py`, `build_a11_segments.py`.
 - **Qué se sabe ya:** pilar 1a igual que antes (fusión PNOA + S2 es lo único que gana). Pilar 1b: **negativo**, el NDVI de julio no gana a una tendencia lineal (MAE 17,6 vs 17,5 M kg). Pilar 3: S2 vs Hansen F1 0,67 (Brasil), 0,46 (Honduras), 0,15 (Vietnam).
 - **Qué no está validado:** máscara de viña (solo recoge el 29 % de los recintos SIGPAC de Fuentecén); ventanas de tramos de la A-11 aproximadas; estado/años de la A-11 según Wikipedia y prensa; Sentinel-1 en café; corrección BOA heurística del pipeline (H-16 → B-26).
+- **A-11 (sin desplegar):** vista general + vuelos medidos por tramo en el Estudio, commit local pendiente de despliegue con permiso.
 - **Siguiente paso recomendado:** push a GitHub de los commits pendientes (tiles sintéticas antiguas ya borradas del servidor, 404 comprobado). Después B-26 (BOA), B-27 (cosechas v2 con SIGPAC de la D.O.), series S2 por tramo de la A-11 y B-25.
 - **Regla para no hacer trampas:** validar en sitios/años no vistos; modelo principal y umbrales fijados antes de ver la prueba; siempre contra un modelo trivial.
 - **No tocar sin avisar:** rutas de `scripts/copernicus/` y `data/st3lla_sr/` (Control Panel de WINE3ai). Despliegue solo con permiso explícito de jreyes13.
@@ -223,3 +224,16 @@ reescribe es *Estado de traspaso*. Protocolo completo en [`../AGENTS.md`](../AGE
 - **Problemas / dudas:** ninguno.
 - **Commit(s):** este registro.
 - **Siguiente paso:** push desde GitHub Desktop; B-26, B-27, series S2 por tramo de la A-11, B-25.
+
+### 2026-12-07 17:00 · Claude · A-11: vista general y todos los vuelos por tramo
+- **Objetivo:** empezar por la autovía entera y bajar tramo a tramo (hechos y proyectados), con todas las vistas aéreas disponibles por tramo; varios tramos se veían en blanco (jreyes13).
+- **Backlog:** B-08 ampliado.
+- **Cambios:**
+  - `build_a11_segments.py`: mide la cobertura de cada vuelo del WMS pnoa-historico sobre cada tramo (`data/st3lla_sr/a11_cobertura_pnoa.json`); `vuelos` por tramo (≥ 90 % cubierto); «antes» elegido solo entre vuelos que existen; encuadre con proporción 1–2,2; recta marcada para tramos sin trazado A-11 en OSM.
+  - `app.html`: capa OSM Humanitario; vista «Toda la A-11» (Humanitario ↔ PNOA actual); por tramo, tira de miniaturas de todos sus vuelos (clic = izquierda, flecha = derecha); los vuelos sin cobertura salen desactivados en los selectores; arreglado el encuadre a zoom mundial.
+  - `index.html`: texto de la tarjeta A-11 (ES/EN).
+- **Resultados / métricas:** causa de los tramos en blanco: en Castilla y León el PNOA vuela cada 3 años (2014, 2017, 2020, 2023; antes 2004/06/08/10 en Soria-Burgos-Valladolid y 2005/07/11 en Zamora y Tordesillas), y se pedían 2007, 2012, 2016, 2019 y el Nacional 1981-86, que no cubren la ruta. OSM no tiene ningún tramo proyectado de la A-11 (`highway=proposed`: solo la VA-30 «en estudio»).
+- **Decisiones:** tramos proyectados y los antiguos que OSM etiqueta con otra carretera (Arroyo–Tordesillas, Villaester–Toro) se dibujan como recta aproximada y se avisa.
+- **Problemas / dudas:** Overpass saturado; se usó el trazado descargado a las 10:39 del mismo día.
+- **Commit(s):** este.
+- **Siguiente paso:** desplegar con permiso; series Sentinel-2 por tramo.

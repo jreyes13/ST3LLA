@@ -337,6 +337,13 @@
 
     .tab-section { display: none; flex-direction: column; gap: 12px; }
     .tab-section.active { display: flex; }
+    .a11-thumb { position: relative; cursor: pointer; border: 2px solid var(--border, #2a3346); border-radius: 6px; overflow: hidden; background: #0b0f18; }
+    .a11-thumb img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+    .a11-thumb span { position: absolute; left: 4px; bottom: 3px; font-size: 0.66rem; font-weight: 800; color: #fff; text-shadow: 0 1px 3px #000; }
+    .a11-thumb button { position: absolute; right: 3px; bottom: 3px; font-size: 0.6rem; padding: 1px 5px; border-radius: 4px; border: none; background: rgba(0,0,0,.6); color: #fff; cursor: pointer; }
+    .a11-thumb.on-l { border-color: var(--gold); }
+    .a11-thumb.on-r { border-color: #60A5FA; }
+    .a11-thumb.on-l.on-r { border-color: #F472B6; }
   </style>
 </head>
 <body>
@@ -442,9 +449,10 @@
             <span class="badge" id="a11-km-badge">24 tramos</span>
           </div>
           <p class="desc">
-            La A-11 se ha construido a trozos desde 2002 y aún tiene tramos en obras y en proyecto. Elige un tramo: el mapa compara la foto aérea PNOA de antes de la obra con la más reciente (puedes cambiar los años y mover la cortinilla). <span style="color:var(--text-muted)">Estado y años: Wikipedia y prensa; trazado: © OpenStreetMap. Ventanas aproximadas.</span>
+            La A-11 se ha construido a trozos desde 2002 y aún tiene tramos en obras y en proyecto. Empieza por la autovía entera (OpenStreetMap Humanitario frente a la foto aérea actual) y baja tramo a tramo: para cada uno salen todos los vuelos PNOA e históricos que cubren la zona, para compararlos con la cortinilla. <span style="color:var(--text-muted)">Estado y años: Wikipedia y prensa; trazado: © OpenStreetMap. Ventanas aproximadas.</span>
           </p>
           <div id="a11-tramos" style="display:flex;flex-direction:column;gap:5px;max-height:300px;overflow-y:auto;"></div>
+          <div id="a11-vuelos" style="display:none;margin-top:10px;"></div>
         </div>
         <div class="card">
           <div class="card-hd">
@@ -575,7 +583,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="data/st3lla_sr_bundle.js"></script>
   <script src="data/sigpac_vineyards.js"></script>
-  <script src="data/a11_trazado.js"></script>
+  <script src="data/a11_trazado.js?v=20261207b"></script>
   <script src="data/routes_geojson.js"></script>
 
   <script>
@@ -646,7 +654,8 @@
       { id: 'Nacional_1981-1986', lbl: 'Vuelo Nacional 1981-1986' },
       { id: 'Interministerial_1973-1986', lbl: 'Vuelo Interministerial 1973-1986' },
       { id: 'AMS_1956-1957', lbl: 'Vuelo Americano 1956-1957' },
-      { id: 'osm', lbl: 'OpenStreetMap (callejero)' }
+      { id: 'osm', lbl: 'OpenStreetMap (callejero)' },
+      { id: 'osm_hot', lbl: 'OpenStreetMap Humanitario (obras y proyectos)' }
     ];
     map.createPane('aerialLeft');
     map.getPane('aerialLeft').style.zIndex = 250;
@@ -654,6 +663,7 @@
       const o = { maxZoom: 19, pane, attribution: 'PNOA © IGN · OSM' };
       if (id === 'actual') return L.tileLayer('https://www.ign.es/wmts/pnoa-ma?layer=OI.OrthoimageCoverage&style=default&tilematrixset=GoogleMapsCompatible&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image/jpeg&TileMatrix={z}&TileCol={x}&TileRow={y}', o);
       if (id === 'osm') return L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', o);
+      if (id === 'osm_hot') return L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', { ...o, maxZoom: 19, attribution: '© OpenStreetMap · estilo Humanitario (HOT / OSM France)' });
       return L.tileLayer.wms(PNOA_WMS, { ...o, layers: id, format: 'image/jpeg', transparent: false, version: '1.3.0' });
     }
     let aerialL = null, aerialR = null, aerialPct = 50;
@@ -669,6 +679,14 @@
       document.getElementById('aerial-divider').style.left = aerialPct + '%';
       document.getElementById('aerial-lbl-l').textContent = '◀ ' + selAL.selectedOptions[0].text;
       document.getElementById('aerial-lbl-r').textContent = selAR.selectedOptions[0].text + ' ▶';
+    }
+    // Vuelos con cobertura medida en la zona (null = todos). Los demás se desactivan: saldrían en blanco.
+    function limitAerial(vuelos) {
+      const ok = (id) => !vuelos || !/^(PNOA20|AMS|Inter|Nacional)/.test(id) || vuelos.includes(id);
+      [selAL, selAR].forEach(sel => [...sel.options].forEach(op => {
+        op.disabled = !ok(op.value);
+        op.textContent = AERIAL_OPTS.find(o => o.id === op.value).lbl + (op.disabled ? ' · sin vuelo aquí' : '');
+      }));
     }
     function setAerial(leftId, rightId) {
       if (leftId) selAL.value = leftId;
@@ -730,48 +748,110 @@
       if (tabKey === 'a11') a11Group.addTo(map); else { map.removeLayer(a11Group); if (a11Rect) { map.removeLayer(a11Rect); a11Rect = null; } }
       if (!v) { if (tabKey === 'camino') setAerial('osm', 'osm'); return; }
       document.getElementById('aerial-note').textContent = v.note;
+      limitAerial(v.vuelos || null);
       setAerial(v.l, v.r);
       aerialBounds = v.bounds;
-      if (v.bounds && document.getElementById("map-viewport").style.display === "block") { map.fitBounds(v.bounds); aerialFitted = v.bounds; }
+      if (v.bounds && document.getElementById("map-viewport").style.display === "block") { map.invalidateSize(); map.fitBounds(v.bounds); aerialFitted = v.bounds; }
     }
 
 
     /* ================= A-11 COMPLETA: TRAZADO Y TRAMOS ================= */
     const A11 = window.ST3LLA_A11 || { tramos: [], lineas: [] };
     const a11Group = L.layerGroup();
-    const A11_COL = { servicio: '#60A5FA', obras: '#F59E0B', proyecto: '#94A3B8' };
+    const A11_COL = { servicio: '#60A5FA', obras: '#F59E0B', proyecto: '#E879F9' };
+    const A11_TXT = { servicio: 'en servicio', obras: 'en obras', proyecto: 'proyectado' };
     A11.lineas.forEach(ln => {
-      L.polyline(ln.coords.map(c => [c[1], c[0]]), { color: A11_COL[ln.estado], weight: 4, opacity: 0.9, dashArray: ln.estado === 'obras' ? '6 6' : null, pane: 'markerPane' }).addTo(a11Group);
+      L.polyline(ln.coords.map(c => [c[1], c[0]]), { color: A11_COL[ln.estado], weight: 4, opacity: 0.9,
+        dashArray: ln.estado === 'obras' ? '6 6' : ln.estado === 'proyecto' ? '2 7' : null, pane: 'markerPane' })
+        .bindTooltip(`A-11 ${A11_TXT[ln.estado]} (OSM)`, { sticky: true }).addTo(a11Group);
+    });
+    // Tramos sin trazado en OSM: recta entre extremos, marcada como aproximada
+    A11.tramos.filter(t => t.recta).forEach(t => {
+      L.polyline(t.recta.map(c => [c[1], c[0]]), { color: A11_COL[t.estado], weight: 3, opacity: 0.95, dashArray: '3 7', pane: 'markerPane' })
+        .bindTooltip(`${t.nombre}: ${A11_TXT[t.estado]}, sin trazado A-11 en OSM (recta aproximada)`, { sticky: true }).addTo(a11Group);
     });
     let a11Rect = null;
     const a11Year = (t) => typeof t.apertura === 'number' ? `abierto en ${t.apertura}` : (t.apertura || (t.estado === 'proyecto' ? 'en proyecto' : 'en obras'));
+    const vueloLbl = (id) => id === 'actual' ? 'Actual' : id.startsWith('PNOA') ? id.slice(4) : id.replace('_', ' ').replace('Interministerial', 'Interm.').replace('Nacional', 'Nac.');
+    const IGN_WMS_ACTUAL = 'https://www.ign.es/wms-inspire/pnoa-ma';
+    function vueloThumb(id, b) {
+      const k = Math.cos((b[1] + b[3]) / 2 * Math.PI / 180);
+      const w = 200, h = Math.max(60, Math.min(200, Math.round(w * (b[3] - b[1]) / ((b[2] - b[0]) * k))));
+      const base = id === 'actual' ? IGN_WMS_ACTUAL : PNOA_WMS;
+      const layer = id === 'actual' ? 'OI.OrthoimageCoverage' : id;
+      return `${base}?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=${encodeURIComponent(layer)}&STYLES=&CRS=CRS:84&BBOX=${b.join(',')}&WIDTH=${w}&HEIGHT=${h}&FORMAT=image/jpeg`;
+    }
+    window.pickA11Vuelo = function(id, side) {
+      setAerial(side === 'r' ? null : id, side === 'r' ? id : null);
+      document.querySelectorAll('#a11-vuelos .a11-thumb').forEach(el => {
+        el.classList.toggle('on-l', el.dataset.id === selAL.value);
+        el.classList.toggle('on-r', el.dataset.id === selAR.value);
+      });
+    };
+    function renderA11Vuelos(t) {
+      const box = document.getElementById('a11-vuelos');
+      if (!t) { box.style.display = 'none'; return; }
+      const ids = [...t.vuelos, 'actual'];
+      box.style.display = '';
+      box.innerHTML = `
+        <div style="font-size:0.7rem;color:var(--text-muted);margin-bottom:6px;">
+          <strong style="color:var(--gold)">${t.nombre}</strong> · ${t.km} km · ${a11Year(t)} · ${A11_TXT[t.estado]}.
+          ${t.vuelos.length} vuelos con la zona cubierta (medido). Clic: lado izquierdo · <i class="fa-solid fa-arrow-right"></i>: lado derecho.
+          ${t.recta ? '<br><span style="color:var(--rose,#F472B6)">Sin trazado A-11 en OpenStreetMap (los tramos proyectados no están dibujados en OSM, y algunos tramos antiguos van etiquetados con otra carretera): ventana aproximada entre los dos extremos.</span>' : ''}
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;">
+          ${ids.map(id => `
+            <div class="a11-thumb" data-id="${id}" onclick="pickA11Vuelo('${id}','l')" title="${AERIAL_OPTS.find(o => o.id === id).lbl}">
+              <img loading="lazy" src="${vueloThumb(id, t.bbox)}" alt="${id}">
+              <span>${vueloLbl(id)}</span>
+              <button onclick="event.stopPropagation();pickA11Vuelo('${id}','r')" title="Poner a la derecha"><i class="fa-solid fa-arrow-right"></i></button>
+            </div>`).join('')}
+        </div>`;
+      pickA11Vuelo(selAL.value, 'l');
+    }
     window.selectA11Tramo = function(i, el) {
       const t = A11.tramos[i];
-      if (!t) return;
       document.querySelectorAll('#a11-tramos .step-chip').forEach(b => b.classList.remove('active'));
       if (el) el.classList.add('active');
+      if (a11Rect) { map.removeLayer(a11Rect); a11Rect = null; }
+      if (!t) {  // vista general
+        AERIAL_VIEWS.a11 = A11_OVERVIEW;
+        aerialBounds = A11_OVERVIEW.bounds; aerialFitted = null;
+        renderA11Vuelos(null);
+        switchStageMode('map');
+        showAerialFor('a11');
+        return;
+      }
       const b = [[t.bbox[1], t.bbox[0]], [t.bbox[3], t.bbox[2]]];
-      if (a11Rect) map.removeLayer(a11Rect);
       a11Rect = L.rectangle(b, { color: '#B9995D', weight: 2, fill: false, dashArray: '4 4', pane: 'markerPane' }).addTo(map);
-      AERIAL_VIEWS.a11 = { bounds: b, l: t.comparar.antes, r: t.comparar.despues, sigpac: false,
-        note: `${t.nombre} · ${t.km} km · ${a11Year(t)}. ${t.estado === 'proyecto' ? 'Aún sin obra: las dos fotos deberían verse iguales.' : 'Compara antes y después de la obra.'}` };
+      AERIAL_VIEWS.a11 = { bounds: b, l: t.comparar.antes, r: t.comparar.despues, sigpac: false, vuelos: t.vuelos,
+        note: `${t.nombre} · ${t.km} km · ${a11Year(t)}. Izquierda: ${AERIAL_OPTS.find(o => o.id === t.comparar.antes).lbl} (${t.comparar.criterio}). ${t.estado === 'proyecto' ? 'Aún sin obra: las fotos deberían verse iguales.' : ''}` };
       aerialBounds = b; aerialFitted = null;
       switchStageMode('map');
       showAerialFor('a11');
+      renderA11Vuelos(t);
     };
+    let A11_OVERVIEW = null;
     if (A11.tramos.length) {
       const bx = A11.tramos.map(t => t.bbox);
-      AERIAL_VIEWS.a11 = { bounds: [[Math.min(...bx.map(b => b[1])), Math.min(...bx.map(b => b[0]))], [Math.max(...bx.map(b => b[3])), Math.max(...bx.map(b => b[2]))]],
-        l: 'PNOA2008', r: 'actual', sigpac: false, note: 'La A-11 completa (azul: en servicio; naranja: en obras según OSM). Elige un tramo en la lista para acercarte.' };
+      A11_OVERVIEW = { bounds: [[Math.min(...bx.map(b => b[1])), Math.min(...bx.map(b => b[0]))], [Math.max(...bx.map(b => b[3])), Math.max(...bx.map(b => b[2]))]],
+        l: 'osm_hot', r: 'actual', sigpac: false,
+        note: 'La A-11 completa, de Soria a Portugal. Izquierda: OpenStreetMap Humanitario (dibuja obras y proyectos); derecha: foto aérea PNOA actual. Azul: en servicio · naranja: en obras · magenta punteado: proyectado (recta aproximada: OSM no dibuja los proyectos de la A-11). Elige un tramo para ver todos sus vuelos.' };
+      AERIAL_VIEWS.a11 = A11_OVERVIEW;
     }
     (function renderA11Tramos() {
       const box = document.getElementById('a11-tramos');
       if (!box || !A11.tramos.length) return;
+      const n = (e) => A11.tramos.filter(t => t.estado === e).reduce((a, t) => a + t.km, 0).toFixed(0);
       document.getElementById('a11-km-badge').textContent = `${A11.tramos.length} tramos · ${A11.meta.km_total_catalogo} km`;
-      box.innerHTML = A11.tramos.map((t, i) => `
+      box.innerHTML = `
+        <button class="step-chip active" style="width:100%;text-align:left;" onclick="selectA11Tramo(-1, this)">
+          <i class="fa-solid fa-route" style="margin-right:6px;color:var(--gold)"></i><strong>Toda la A-11</strong>
+          <span style="color:var(--text-muted);font-weight:400;">· ${n('servicio')} km en servicio · ${n('obras')} en obras · ${n('proyecto')} proyectados</span>
+        </button>` + A11.tramos.map((t, i) => `
         <button class="step-chip" style="width:100%;text-align:left;" onclick="selectA11Tramo(${i}, this)">
           <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${A11_COL[t.estado]};margin-right:6px;"></span>
-          <strong>${t.nombre}</strong> <span style="color:var(--text-muted);font-weight:400;">· ${t.km} km · ${a11Year(t)}</span>
+          <strong>${t.nombre}</strong> <span style="color:var(--text-muted);font-weight:400;">· ${t.km} km · ${a11Year(t)}${t.recta ? ' · ⚠ trazado aproximado' : ''}</span>
         </button>`).join('');
     })();
 

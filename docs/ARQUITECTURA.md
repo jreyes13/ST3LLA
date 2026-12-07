@@ -37,7 +37,7 @@
 | `b24_obras_gate.py` | B-24: puerta con obras reales (`evaluate.OBRAS`) y rasgos SWIR (`fusion.swir_features`), LOSO en 12 sitios → `eval/B24.md`; reentrena `models/change_gate_prod.json`. |
 | `opensr_eval.py` | Banco externo: SEN2SRLite (ESA OpenSR) con nuestro protocolo. `export`/`score` con `.venv`, `run` con `.venv-opensr` (Python 3.11) → `eval/OPENSR.md`. |
 | `harvest_eval.py` | Pilar 1b (B-05/B-06): NDVI de viña (todas las escenas despejadas, 7 pueblos) vs kilos de `ribera_harvests_oficiales.csv`, LOYO contra modelos triviales → `eval/COSECHAS.md`; `--web` actualiza `ribera_harvest_correlation`. |
-| `build_a11_segments.py` | Pilar 2 (B-08): 24 tramos de la A-11 (Wikipedia + prensa + OSM + Nominatim) → `data/st3lla_sr/a11_segmentos.json` y `data/a11_trazado.js` (mapa del Estudio). |
+| `build_a11_segments.py` | Pilar 2 (B-08): 24 tramos de la A-11 (Wikipedia + prensa + OSM + Nominatim) → `data/st3lla_sr/a11_segmentos.json` y `data/a11_trazado.js` (mapa del Estudio). Mide qué vuelos del WMS pnoa-historico cubren cada tramo (caché `a11_cobertura_pnoa.json`, `--cobertura` para rehacer). |
 | `coffee_eval.py` | Pilar 3 (B-10, primer paso): pérdida de bosque 2020→2024 con Sentinel-2 (ΔNBR) validada contra Hansen GFC → `eval/CAFE.md` y tiles reales; `--web` las lleva al anexo del café. |
 | `build_web_eval.py` | Lleva a la web solo lo medido: `fuentecen_sr.honest_eval` (tabla de 21 casos) y las fusiones de Fuentecén de mayo 2025 / sept 2026. No despliega. |
 | `lm_studio_bridge.py` | Utilidad CLI: pide un boletín al LLM local sobre una sección del master JSON. |
