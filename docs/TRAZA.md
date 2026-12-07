@@ -10,11 +10,11 @@ reescribe es *Estado de traspaso*. Protocolo completo en [`../AGENTS.md`](../AGE
 ## Estado de traspaso (reescribir al final de cada sesión)
 
 - **Última actualización:** 2026-12-07 12:05 · Claude
-- **Rama / commit base:** `main` @ `016097a` + cambios **sin commit** (portada en tres pilares, Estudio con fotos aéreas PNOA, casos 1-3). Lo desplegado en st3lla.jreyes13.net es aún la versión de B-24.
+- **Rama / commit base:** `main` @ `58351e6` (portada en tres pilares, Estudio con fotos aéreas PNOA, casos 1-3), **desplegado** el 2026-12-07 con permiso de jreyes13. Sin push a GitHub (jreyes13 lo hace con GitHub Desktop).
 - **Qué funciona:** portada con menú simple y tres pilares; Estudio con mapa de fotos aéreas (PNOA 2004-2024, vuelos de 1956, 1973-86 y 1981-86) y cortinilla; SIGPAC solo en Vendimias; A-11 completa (24 tramos, `a11_trazado.js`); `harvest_eval.py`, `coffee_eval.py`, `build_a11_segments.py`.
 - **Qué se sabe ya:** pilar 1a igual que antes (fusión PNOA + S2 es lo único que gana). Pilar 1b: **negativo**, el NDVI de julio no gana a una tendencia lineal (MAE 17,6 vs 17,5 M kg). Pilar 3: S2 vs Hansen F1 0,67 (Brasil), 0,46 (Honduras), 0,15 (Vietnam).
 - **Qué no está validado:** máscara de viña (solo recoge el 29 % de los recintos SIGPAC de Fuentecén); ventanas de tramos de la A-11 aproximadas; estado/años de la A-11 según Wikipedia y prensa; Sentinel-1 en café; corrección BOA heurística del pipeline (H-16 → B-26).
-- **Siguiente paso recomendado:** commit; desplegar si jreyes13 lo autoriza (y borrar en el servidor `data/copernicus/tiles/deforestation_*_s2.png`, que rsync no elimina). Después B-26 (BOA), B-27 (cosechas v2 con SIGPAC de la D.O.), series S2 por tramo de la A-11 y B-25.
+- **Siguiente paso recomendado:** decidir si se borran en el servidor las tiles sintéticas antiguas `data/copernicus/tiles/deforestation_*_s2.png` (rsync no las elimina; ninguna página las enlaza). Después B-26 (BOA), B-27 (cosechas v2 con SIGPAC de la D.O.), series S2 por tramo de la A-11 y B-25.
 - **Regla para no hacer trampas:** validar en sitios/años no vistos; modelo principal y umbrales fijados antes de ver la prueba; siempre contra un modelo trivial.
 - **No tocar sin avisar:** rutas de `scripts/copernicus/` y `data/st3lla_sr/` (Control Panel de WINE3ai). Despliegue solo con permiso explícito de jreyes13.
 - **Preguntas abiertas para jreyes13:** ¿hay acceso al SIGPAC de viñedo de toda la D.O.?; ¿rendimientos por municipio o bodega?; ¿qué tramos de la A-11 interesan más para series Sentinel-2?
@@ -202,4 +202,14 @@ reescribe es *Estado de traspaso*. Protocolo completo en [`../AGENTS.md`](../AGE
 - **Problemas / dudas:** máscara de viña débil (29 % de los recintos SIGPAC de Fuentecén); escenas duplicadas `_0`/`_1` del mismo día pueden pesar doble en la mediana; H-16 (corrección BOA) sin resolver en el pipeline.
 - **Commit(s):** sin commit.
 - **Siguiente paso:** commit; despliegue con permiso; B-26, B-27, series S2 por tramo de la A-11, B-25, Sentinel-1 en café.
+
+### 2026-12-07 12:20 · Claude · Despliegue de los tres pilares
+- **Objetivo:** publicar lo anterior («adelante y publica todo», jreyes13).
+- **Backlog:** B-05/B-06/B-07 hecho y desplegado; B-08 (catálogo) y B-10 (S2 vs Hansen) desplegados.
+- **Cambios:** commit `58351e6`; `scripts/deploy_st3lla.sh` (rsync ≈2,4 MB nuevos).
+- **Resultados / métricas:** comprobado en vivo: portada con «Una pregunta, tres pilares» y sin el menú antiguo; Estudio con 24 tramos de la A-11, cosechas contra la tendencia y café vs Hansen; sin errores de consola; `eval/cache/` sigue en 404.
+- **Decisiones:** no se borran archivos del servidor sin permiso expreso.
+- **Problemas / dudas:** siguen en el servidor las tres tiles sintéticas con el nombre antiguo (no enlazadas).
+- **Commit(s):** `58351e6` + este registro.
+- **Siguiente paso:** push desde GitHub Desktop; B-26, B-27, series S2 por tramo de la A-11, B-25.
 
