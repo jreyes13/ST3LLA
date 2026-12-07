@@ -10,7 +10,7 @@ reescribe es *Estado de traspaso*. Protocolo completo en [`../AGENTS.md`](../AGE
 ## Estado de traspaso (reescribir al final de cada sesión)
 
 - **Última actualización:** 2026-12-07 09:15 · Claude
-- **Rama / commit base:** `main` @ `220d182` (en GitHub y desplegado el 2026-12-07). Trabajo de B-24 y OpenSR **sin commitear ni desplegar**.
+- **Rama / commit base:** `main` @ `595e4c7` + corrección de `deploy_st3lla.sh`. B-24/OpenSR **desplegado** el 2026-12-07 (sin push a GitHub todavía).
 - **Qué funciona:** todo lo anterior + `b24_obras_gate.py` (12 sitios, 36 casos en caché, SWIR en caché) y `opensr_eval.py` (SEN2SRLite en `.venv-opensr`).
 - **Qué se sabe ya:** con Sentinel-2 solo no hay detalle real por debajo de ~9-10 m, ni con nuestras redes ni con el modelo de la ESA (SEN2SRLite: 0/21 casos por encima de la bicúbica). La fusión con la PNOA anterior es lo único que gana (18,54 frente a 18,18 dB). La puerta funciona en obras de superficie (exhaustividad 0,57) y SWIR no la mejora.
 - **Qué no está validado:** cambios lineales finos (pista de Madring, H-14 → B-25). Las imágenes desplegadas de Madring/A-11 se hicieron con la puerta B-23; la de producción es ahora la de B-24 (casi idéntica).
@@ -174,4 +174,11 @@ reescribe es *Estado de traspaso*. Protocolo completo en [`../AGENTS.md`](../AGE
 - **Decisiones:** variante A (regla fijada); H-14 pasa a "cambio lineal fino" (B-25).
 - **Commit(s):** sin commit. **Sin desplegar.**
 - **Siguiente paso:** B-25 o casos 1/3.
+
+### 2026-12-07 · Claude · Despliegue de B-24/OpenSR y corrección del script de despliegue
+- **Objetivo:** commit y despliegue de B-24 y del banco ESA OpenSR (permiso explícito de jreyes13).
+- **Cambios:** commit `595e4c7` en `main`; despliegue con `scripts/deploy_st3lla.sh`. Verificado por HTTP: fila de la ESA en el bundle y nota de Madring nueva.
+- **Problema:** el rsync solo excluía `*.npz`/`*.pth`; subió al servidor `data/st3lla_sr/eval/cache/*.npy` (42 ficheros, ~140 MB, datos públicos de Sentinel-2) y `data/st3lla_sr/opensr_models/` (7,5 MB, modelo público). No hay nada privado, pero sobra.
+- **Corrección:** `deploy_st3lla.sh` excluye ahora `*.npy`, `eval/cache` y `opensr_models`. Los ficheros ya subidos siguen en el servidor hasta que jreyes13 autorice borrarlos.
+- **Commit(s):** este cambio, ver siguiente commit.
 
