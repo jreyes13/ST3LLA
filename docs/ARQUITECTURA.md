@@ -34,6 +34,8 @@
 | `make_comparison.py` | Panel visual `comparativa.jpg` de una carpeta de evaluación. |
 | `loso_change_gate.py` | B-23: entrena la puerta *leave-one-site-out* (7 sitios × 3 pares), escribe `eval/LOSO.md`, `eval/loso/*.json` y el modelo de producción `data/st3lla_sr/models/change_gate_prod.json`. |
 | `fusion_runtime.py` | B-22: `fuse_capture()` aplica la fusión a cualquier captura nueva sin verdad (elige la PNOA anterior, S2 del año del ancla, puerta de producción). Lo usan `stage2` y `custom`. |
+| `b24_obras_gate.py` | B-24: puerta con obras reales (`evaluate.OBRAS`) y rasgos SWIR (`fusion.swir_features`), LOSO en 12 sitios → `eval/B24.md`; reentrena `models/change_gate_prod.json`. |
+| `opensr_eval.py` | Banco externo: SEN2SRLite (ESA OpenSR) con nuestro protocolo. `export`/`score` con `.venv`, `run` con `.venv-opensr` (Python 3.11) → `eval/OPENSR.md`. |
 | `build_web_eval.py` | Lleva a la web solo lo medido: `fuentecen_sr.honest_eval` (tabla de 21 casos) y las fusiones de Fuentecén de mayo 2025 / sept 2026. No despliega. |
 | `lm_studio_bridge.py` | Utilidad CLI: pide un boletín al LLM local sobre una sección del master JSON. |
 

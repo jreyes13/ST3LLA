@@ -148,3 +148,38 @@ def learned_change_prob(features, model):
     X = (F - np.array(model["media"])) / np.array(model["desv"])
     z = X @ np.array(model["coef"]) + model["intercepto"]
     return (1.0 / (1.0 + np.exp(-z))).reshape(features.shape[:2]).astype(np.float32)
+
+
+# ============================================================================ B-24: rasgos SWIR para obras
+
+SWIR_FEATURE_NAMES = [
+    "dz_swir1", "dz_swir2",                       # cambio relativo (z) en SWIR 1,6 y 2,2 µm
+    "dabs_swir1", "dabs_swir2", "dabs_lum",       # cambio ABSOLUTO de reflectancia (el z-score esconde claro→claro)
+    "bsi_new", "bsi_anc", "dbsi_abs",             # índice de suelo desnudo (BSI)
+    "ndbi_new", "ndbi_anc", "dndbi_abs",          # índice de construido (NDBI)
+    "dabs_rms6", "dabs_rms6_s2",                  # cambio absoluto en las 6 bandas (y suavizado σ=2)
+]
+
+
+def _bsi(c6):
+    r, b, n, s1 = c6[..., 0], c6[..., 2], c6[..., 3], c6[..., 4]
+    return ((s1 + r) - (n + b)) / ((s1 + r) + (n + b) + 1e-6)
+
+
+def _ndbi(c6):
+    return (c6[..., 4] - c6[..., 3]) / (c6[..., 4] + c6[..., 3] + 1e-6)
+
+
+def swir_features(s2_new_6b, s2_anchor_6b, smooth=0.7):
+    """Rasgos por píxel de 10 m (128×128×13) con [R, G, B, NIR, SWIR1, SWIR2] de la fecha nueva y del año del ancla.
+    Pensados para obras: suelo claro → firme/hormigón claro cambia poco en z-score visible pero sí en SWIR y en BSI/NDBI."""
+    g = lambda a: gaussian_filter(a, smooth)  # noqa: E731
+    n6, a6 = s2_new_6b, s2_anchor_6b
+    dz = [np.abs(_zscore(g(n6[..., c])) - _zscore(g(a6[..., c]))) for c in (4, 5)]
+    dabs = [np.abs(g(n6[..., c]) - g(a6[..., c])) for c in range(6)]
+    lum = lambda c: 0.299 * c[..., 0] + 0.587 * c[..., 1] + 0.114 * c[..., 2]  # noqa: E731
+    dlum = np.abs(g(lum(n6)) - g(lum(a6)))
+    bn, ba, nn, na = g(_bsi(n6)), g(_bsi(a6)), g(_ndbi(n6)), g(_ndbi(a6))
+    rms6 = np.sqrt(np.mean(np.square(dabs), axis=0))
+    feats = dz + [dabs[4], dabs[5], dlum, bn, ba, np.abs(bn - ba), nn, na, np.abs(nn - na), rms6, gaussian_filter(rms6, 2.0)]
+    return np.stack(feats, axis=-1).astype(np.float32)

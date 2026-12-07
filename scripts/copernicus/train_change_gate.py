@@ -27,7 +27,7 @@ from sklearn.ensemble import HistGradientBoostingClassifier  # noqa: E402
 from sklearn.metrics import roc_auc_score, average_precision_score  # noqa: E402
 
 from evaluate import prepare, features_for, log, git_hash, EVAL_DIR  # noqa: E402
-from fusion import FEATURE_NAMES, change_score, learned_change_prob  # noqa: E402
+from fusion import FEATURE_NAMES, SWIR_FEATURE_NAMES, change_score, learned_change_prob  # noqa: E402
 
 CAL_CASES = [("fuentecen", 2023, 2020), ("fuentecen", 2020, 2017)]
 
@@ -41,7 +41,7 @@ def fit_logistic(X, y, indices=None, balanced=True):
     mu, sd = Xs.mean(axis=0), Xs.std(axis=0) + 1e-6
     clf = LogisticRegression(C=0.5, class_weight="balanced" if balanced else None, max_iter=2000).fit((Xs - mu) / sd, y)
     return {"media": mu.tolist(), "desv": sd.tolist(), "coef": clf.coef_[0].tolist(), "intercepto": float(clf.intercept_[0]),
-            "indices": indices, "rasgos": FEATURE_NAMES if indices is None else [FEATURE_NAMES[i] for i in indices],
+            "indices": indices, "rasgos": FEATURE_NAMES if indices is None else [(FEATURE_NAMES + SWIR_FEATURE_NAMES)[i] for i in indices],
             "calibrada": not balanced}
 
 

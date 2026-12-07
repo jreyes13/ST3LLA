@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06 15:12:18",
+  "generated_at": "2026-12-07 09:10:18",
   "hardware": "Apple Silicon Metal GPU (mps) · PyTorch 2.8.0",
   "fuentecen_sr": {
     "bbox": [
@@ -78,6 +78,15 @@
           "n": 21
         },
         {
+          "id": "sen2sr_lite",
+          "name_es": "IA de la ESA (SEN2SRLite, OpenSR) · 10 m → 2,5 m",
+          "psnr_y": 17.52,
+          "ssim_y": 0.247,
+          "psnr_y_cambio": 18.15,
+          "eff_res_es": "8.7 m",
+          "n": 21
+        },
+        {
           "id": "pnoa_ancla",
           "name_es": "PNOA anterior tal cual",
           "psnr_y": 18.18,
@@ -97,7 +106,7 @@
         }
       ],
       "note_es": "Media de <strong>21 casos</strong> (7 pueblos de la Ribera × pares de años PNOA 2023/2020, 2020/2017 y 2023/2017). La verdad es una PNOA de otro año que ningún método ve; la puerta de la fusión se entrenó <em>sin</em> el pueblo evaluado (leave-one-site-out). cPSNR sobre luminancia a ~1,5 m/px. Resolución efectiva: FRC con umbral 1/7, mediana. Detalle: <code>data/st3lla_sr/eval/LOSO.md</code>.",
-      "summary_es": "🔬 [Fuentecén · límite medido]:\nCon Sentinel-2 solo, la resolución efectiva se queda en 10.6 m (bicúbica), 10.6 m (SISR) y 10.8 m (MISR 16 órbitas): la IA no inventa detalle real por debajo de ~10 m. La fusión con la PNOA anterior da 18.54 dB frente a 18.18 dB de la PNOA sin más (19/21 casos mejores), y en las zonas que cambiaron 17.72 dB frente a 15.7 dB (aún por debajo de Sentinel-2 solo, 18.22 dB: la puerta solo detecta ~la mitad del cambio real).",
+      "summary_es": "🔬 [Fuentecén · límite medido]:\nCon Sentinel-2 solo, la resolución efectiva se queda en 10.6 m (bicúbica), 10.6 m (SISR) y 10.8 m (MISR 16 órbitas) y 8.7 m con el modelo de la ESA (SEN2SRLite, frente a 9.2 m de su bicúbica desde 10 m nativos, sin ganar en PSNR): la IA no inventa detalle real por debajo de ~10 m. La fusión con la PNOA anterior da 18.54 dB frente a 18.18 dB de la PNOA sin más (19/21 casos mejores), y en las zonas que cambiaron 17.72 dB frente a 15.7 dB (aún por debajo de Sentinel-2 solo, 18.22 dB: la puerta solo detecta ~la mitad del cambio real).",
       "casos": 21,
       "sitios": [
         "castrillo_vega",
@@ -108,7 +117,7 @@
         "pedrosa_duero",
         "roa_duero"
       ],
-      "generado": "2026-12-06 15:11:44"
+      "generado": "2026-12-07 09:09:35"
     },
     "levels_benchmark_retirado": {
       "motivo": "Medido contra la misma PNOA usada como referencia o sin protocolo (ver docs/ESTADO.md H-01..H-04)",
@@ -183,7 +192,7 @@
     },
     "fusion_exports": {
       "may25": {
-        "cambio_pct": 23.4,
+        "cambio_pct": 24.2,
         "pnoa_ancla_año": 2023,
         "ancla_posterior": false,
         "s2_ancla_id": "S2A_30TVM_20230806_0_L2A",
@@ -191,7 +200,7 @@
         "temporal": false
       },
       "sep26": {
-        "cambio_pct": 13.2,
+        "cambio_pct": 12.5,
         "pnoa_ancla_año": 2023,
         "ancla_posterior": false,
         "s2_ancla_id": "S2A_30TVM_20230806_0_L2A",

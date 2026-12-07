@@ -5,6 +5,8 @@ __pycache__/
 *.pyc
 
 .venv/
+.venv-opensr/
+data/st3lla_sr/opensr_models/
 *.tif
 *.tiff
 data/copernicus/raw_arrays/

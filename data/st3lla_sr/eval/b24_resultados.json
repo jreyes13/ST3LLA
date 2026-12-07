@@ -1,0 +1,1765 @@
+{
+  "medias": {
+    "obras": {
+      "bicubica": {
+        "psnr_y": 18.631,
+        "ssim_y": 0.317,
+        "psnr_y_estable": 18.791,
+        "psnr_y_cambio": 18.241
+      },
+      "pnoa_ancla": {
+        "psnr_y": 18.345,
+        "ssim_y": 0.383,
+        "psnr_y_estable": 19.348,
+        "psnr_y_cambio": 16.243
+      },
+      "b23": {
+        "psnr_y": 18.995,
+        "ssim_y": 0.396,
+        "psnr_y_estable": 19.486,
+        "psnr_y_cambio": 17.808
+      },
+      "A": {
+        "psnr_y": 18.989,
+        "ssim_y": 0.395,
+        "psnr_y_estable": 19.478,
+        "psnr_y_cambio": 17.812
+      },
+      "B": {
+        "psnr_y": 18.975,
+        "ssim_y": 0.394,
+        "psnr_y_estable": 19.463,
+        "psnr_y_cambio": 17.796
+      }
+    },
+    "ribera": {
+      "bicubica": {
+        "psnr_y": 17.551,
+        "ssim_y": 0.248,
+        "psnr_y_estable": 17.449,
+        "psnr_y_cambio": 18.217
+      },
+      "pnoa_ancla": {
+        "psnr_y": 18.179,
+        "ssim_y": 0.435,
+        "psnr_y_estable": 18.667,
+        "psnr_y_cambio": 15.702
+      },
+      "b23": {
+        "psnr_y": 18.546,
+        "ssim_y": 0.438,
+        "psnr_y_estable": 18.633,
+        "psnr_y_cambio": 17.751
+      },
+      "A": {
+        "psnr_y": 18.552,
+        "ssim_y": 0.437,
+        "psnr_y_estable": 18.637,
+        "psnr_y_cambio": 17.777
+      },
+      "B": {
+        "psnr_y": 18.547,
+        "ssim_y": 0.437,
+        "psnr_y_estable": 18.635,
+        "psnr_y_cambio": 17.762
+      }
+    }
+  },
+  "puerta": {
+    "obras": {
+      "b23": {
+        "auc": 0.889,
+        "precision": 0.821,
+        "exhaustividad": 0.57
+      },
+      "A": {
+        "auc": 0.891,
+        "precision": 0.818,
+        "exhaustividad": 0.576
+      },
+      "B": {
+        "auc": 0.887,
+        "precision": 0.814,
+        "exhaustividad": 0.571
+      }
+    },
+    "ribera": {
+      "b23": {
+        "auc": 0.923,
+        "precision": 0.769,
+        "exhaustividad": 0.519
+      },
+      "A": {
+        "auc": 0.922,
+        "precision": 0.738,
+        "exhaustividad": 0.51
+      },
+      "B": {
+        "auc": 0.92,
+        "precision": 0.736,
+        "exhaustividad": 0.505
+      }
+    }
+  },
+  "delta_obras_cambio": -0.01600000000000179,
+  "delta_ribera": -0.004999999999999005,
+  "adoptada": "A",
+  "casos": [
+    {
+      "sitio": "castrillo_vega",
+      "obra": false,
+      "verdad": 2023,
+      "ancla": 2020,
+      "cambio_pct": 22.5,
+      "auc_A": 0.953,
+      "exh_A": 0.666,
+      "prec_A": 0.873,
+      "auc_B": 0.952,
+      "exh_B": 0.65,
+      "prec_B": 0.877,
+      "auc_b23": 0.95,
+      "exh_b23": 0.681,
+      "prec_b23": 0.872,
+      "bicubica": {
+        "psnr_y": 17.39,
+        "ssim_y": 0.2831,
+        "psnr_y_estable": 16.81,
+        "psnr_y_cambio": 20.33
+      },
+      "pnoa_ancla": {
+        "psnr_y": 18.3,
+        "ssim_y": 0.5378,
+        "psnr_y_estable": 18.9,
+        "psnr_y_cambio": 16.68
+      },
+      "A": {
+        "psnr_y": 19.41,
+        "ssim_y": 0.5579,
+        "psnr_y_estable": 19.17,
+        "psnr_y_cambio": 20.36
+      },
+      "B": {
+        "psnr_y": 19.4,
+        "ssim_y": 0.558,
+        "psnr_y_estable": 19.17,
+        "psnr_y_cambio": 20.3
+      },
+      "b23": {
+        "psnr_y": 19.41,
+        "ssim_y": 0.558,
+        "psnr_y_estable": 19.17,
+        "psnr_y_cambio": 20.35
+      }
+    },
+    {
+      "sitio": "castrillo_vega",
+      "obra": false,
+      "verdad": 2020,
+      "ancla": 2017,
+      "cambio_pct": 14.4,
+      "auc_A": 0.895,
+      "exh_A": 0.508,
+      "prec_A": 0.758,
+      "auc_B": 0.894,
+      "exh_B": 0.5,
+      "prec_B": 0.764,
+      "auc_b23": 0.899,
+      "exh_b23": 0.523,
+      "prec_b23": 0.787,
+      "bicubica": {
+        "psnr_y": 16.44,
+        "ssim_y": 0.2399,
+        "psnr_y_estable": 16.34,
+        "psnr_y_cambio": 17.1
+      },
+      "pnoa_ancla": {
+        "psnr_y": 16.72,
+        "ssim_y": 0.3659,
+        "psnr_y_estable": 17.03,
+        "psnr_y_cambio": 15.21
+      },
+      "A": {
+        "psnr_y": 17.0,
+        "ssim_y": 0.3633,
+        "psnr_y_estable": 17.04,
+        "psnr_y_cambio": 16.78
+      },
+      "B": {
+        "psnr_y": 17.0,
+        "ssim_y": 0.3638,
+        "psnr_y_estable": 17.04,
+        "psnr_y_cambio": 16.76
+      },
+      "b23": {
+        "psnr_y": 17.0,
+        "ssim_y": 0.3639,
+        "psnr_y_estable": 17.04,
+        "psnr_y_cambio": 16.76
+      }
+    },
+    {
+      "sitio": "castrillo_vega",
+      "obra": false,
+      "verdad": 2023,
+      "ancla": 2017,
+      "cambio_pct": 21.0,
+      "auc_A": 0.913,
+      "exh_A": 0.544,
+      "prec_A": 0.841,
+      "auc_B": 0.912,
+      "exh_B": 0.534,
+      "prec_B": 0.845,
+      "auc_b23": 0.916,
+      "exh_b23": 0.557,
+      "prec_b23": 0.852,
+      "bicubica": {
+        "psnr_y": 17.31,
+        "ssim_y": 0.2822,
+        "psnr_y_estable": 16.99,
+        "psnr_y_cambio": 18.78
+      },
+      "pnoa_ancla": {
+        "psnr_y": 17.22,
+        "ssim_y": 0.3877,
+        "psnr_y_estable": 17.58,
+        "psnr_y_cambio": 16.1
+      },
+      "A": {
+        "psnr_y": 17.66,
+        "ssim_y": 0.3853,
+        "psnr_y_estable": 17.55,
+        "psnr_y_cambio": 18.12
+      },
+      "B": {
+        "psnr_y": 17.66,
+        "ssim_y": 0.3857,
+        "psnr_y_estable": 17.55,
+        "psnr_y_cambio": 18.1
+      },
+      "b23": {
+        "psnr_y": 17.67,
+        "ssim_y": 0.386,
+        "psnr_y_estable": 17.55,
+        "psnr_y_cambio": 18.12
+      }
+    },
+    {
+      "sitio": "fuentecen",
+      "obra": false,
+      "verdad": 2023,
+      "ancla": 2020,
+      "cambio_pct": 13.5,
+      "auc_A": 0.939,
+      "exh_A": 0.617,
+      "prec_A": 0.671,
+      "auc_B": 0.939,
+      "exh_B": 0.622,
+      "prec_B": 0.666,
+      "auc_b23": 0.94,
+      "exh_b23": 0.614,
+      "prec_b23": 0.704,
+      "bicubica": {
+        "psnr_y": 17.31,
+        "ssim_y": 0.2325,
+        "psnr_y_estable": 17.08,
+        "psnr_y_cambio": 19.14
+      },
+      "pnoa_ancla": {
+        "psnr_y": 18.98,
+        "ssim_y": 0.5678,
+        "psnr_y_estable": 19.73,
+        "psnr_y_cambio": 15.91
+      },
+      "A": {
+        "psnr_y": 19.77,
+        "ssim_y": 0.5771,
+        "psnr_y_estable": 19.85,
+        "psnr_y_cambio": 19.34
+      },
+      "B": {
+        "psnr_y": 19.77,
+        "ssim_y": 0.577,
+        "psnr_y_estable": 19.84,
+        "psnr_y_cambio": 19.35
+      },
+      "b23": {
+        "psnr_y": 19.75,
+        "ssim_y": 0.5765,
+        "psnr_y_estable": 19.83,
+        "psnr_y_cambio": 19.27
+      }
+    },
+    {
+      "sitio": "fuentecen",
+      "obra": false,
+      "verdad": 2020,
+      "ancla": 2017,
+      "cambio_pct": 10.9,
+      "auc_A": 0.924,
+      "exh_A": 0.437,
+      "prec_A": 0.745,
+      "auc_B": 0.924,
+      "exh_B": 0.446,
+      "prec_B": 0.734,
+      "auc_b23": 0.928,
+      "exh_b23": 0.461,
+      "prec_b23": 0.741,
+      "bicubica": {
+        "psnr_y": 16.27,
+        "ssim_y": 0.215,
+        "psnr_y_estable": 16.31,
+        "psnr_y_cambio": 15.97
+      },
+      "pnoa_ancla": {
+        "psnr_y": 16.77,
+        "ssim_y": 0.3904,
+        "psnr_y_estable": 17.25,
+        "psnr_y_cambio": 14.09
+      },
+      "A": {
+        "psnr_y": 16.87,
+        "ssim_y": 0.3571,
+        "psnr_y_estable": 17.02,
+        "psnr_y_cambio": 15.76
+      },
+      "B": {
+        "psnr_y": 16.86,
+        "ssim_y": 0.3567,
+        "psnr_y_estable": 17.02,
+        "psnr_y_cambio": 15.77
+      },
+      "b23": {
+        "psnr_y": 16.87,
+        "ssim_y": 0.3578,
+        "psnr_y_estable": 17.03,
+        "psnr_y_cambio": 15.76
+      }
+    },
+    {
+      "sitio": "fuentecen",
+      "obra": false,
+      "verdad": 2023,
+      "ancla": 2017,
+      "cambio_pct": 17.7,
+      "auc_A": 0.922,
+      "exh_A": 0.604,
+      "prec_A": 0.802,
+      "auc_B": 0.923,
+      "exh_B": 0.61,
+      "prec_B": 0.796,
+      "auc_b23": 0.928,
+      "exh_b23": 0.615,
+      "prec_b23": 0.8,
+      "bicubica": {
+        "psnr_y": 17.25,
+        "ssim_y": 0.232,
+        "psnr_y_estable": 17.13,
+        "psnr_y_cambio": 17.87
+      },
+      "pnoa_ancla": {
+        "psnr_y": 17.26,
+        "ssim_y": 0.371,
+        "psnr_y_estable": 17.76,
+        "psnr_y_cambio": 15.49
+      },
+      "A": {
+        "psnr_y": 17.7,
+        "ssim_y": 0.365,
+        "psnr_y_estable": 17.76,
+        "psnr_y_cambio": 17.42
+      },
+      "B": {
+        "psnr_y": 17.7,
+        "ssim_y": 0.3647,
+        "psnr_y_estable": 17.76,
+        "psnr_y_cambio": 17.43
+      },
+      "b23": {
+        "psnr_y": 17.71,
+        "ssim_y": 0.3659,
+        "psnr_y_estable": 17.77,
+        "psnr_y_cambio": 17.43
+      }
+    },
+    {
+      "sitio": "fuentelisendo",
+      "obra": false,
+      "verdad": 2023,
+      "ancla": 2020,
+      "cambio_pct": 2.6,
+      "auc_A": 0.976,
+      "exh_A": 0.403,
+      "prec_A": 0.707,
+      "auc_B": 0.977,
+      "exh_B": 0.399,
+      "prec_B": 0.722,
+      "auc_b23": 0.979,
+      "exh_b23": 0.434,
+      "prec_b23": 0.659,
+      "bicubica": {
+        "psnr_y": 20.22,
+        "ssim_y": 0.1799,
+        "psnr_y_estable": 20.32,
+        "psnr_y_cambio": 17.64
+      },
+      "pnoa_ancla": {
+        "psnr_y": 21.32,
+        "ssim_y": 0.4597,
+        "psnr_y_estable": 21.55,
+        "psnr_y_cambio": 16.6
+      },
+      "A": {
+        "psnr_y": 21.44,
+        "ssim_y": 0.4634,
+        "psnr_y_estable": 21.57,
+        "psnr_y_cambio": 18.21
+      },
+      "B": {
+        "psnr_y": 21.44,
+        "ssim_y": 0.4634,
+        "psnr_y_estable": 21.57,
+        "psnr_y_cambio": 18.19
+      },
+      "b23": {
+        "psnr_y": 21.44,
+        "ssim_y": 0.4634,
+        "psnr_y_estable": 21.57,
+        "psnr_y_cambio": 18.23
+      }
+    },
+    {
+      "sitio": "fuentelisendo",
+      "obra": false,
+      "verdad": 2020,
+      "ancla": 2017,
+      "cambio_pct": 4.4,
+      "auc_A": 0.959,
+      "exh_A": 0.112,
+      "prec_A": 0.46,
+      "auc_B": 0.947,
+      "exh_B": 0.095,
+      "prec_B": 0.436,
+      "auc_b23": 0.955,
+      "exh_b23": 0.128,
+      "prec_b23": 0.479,
+      "bicubica": {
+        "psnr_y": 19.31,
+        "ssim_y": 0.1508,
+        "psnr_y_estable": 19.25,
+        "psnr_y_cambio": 21.01
+      },
+      "pnoa_ancla": {
+        "psnr_y": 22.53,
+        "ssim_y": 0.6438,
+        "psnr_y_estable": 22.63,
+        "psnr_y_cambio": 20.8
+      },
+      "A": {
+        "psnr_y": 22.53,
+        "ssim_y": 0.6457,
+        "psnr_y_estable": 22.59,
+        "psnr_y_cambio": 21.29
+      },
+      "B": {
+        "psnr_y": 22.53,
+        "ssim_y": 0.6455,
+        "psnr_y_estable": 22.6,
+        "psnr_y_cambio": 21.25
+      },
+      "b23": {
+        "psnr_y": 22.52,
+        "ssim_y": 0.6457,
+        "psnr_y_estable": 22.59,
+        "psnr_y_cambio": 21.27
+      }
+    },
+    {
+      "sitio": "fuentelisendo",
+      "obra": false,
+      "verdad": 2023,
+      "ancla": 2017,
+      "cambio_pct": 8.7,
+      "auc_A": 0.979,
+      "exh_A": 0.446,
+      "prec_A": 0.883,
+      "auc_B": 0.98,
+      "exh_B": 0.442,
+      "prec_B": 0.888,
+      "auc_b23": 0.981,
+      "exh_b23": 0.494,
+      "prec_b23": 0.884,
+      "bicubica": {
+        "psnr_y": 20.19,
+        "ssim_y": 0.1795,
+        "psnr_y_estable": 20.2,
+        "psnr_y_cambio": 20.08
+      },
+      "pnoa_ancla": {
+        "psnr_y": 21.21,
+        "ssim_y": 0.451,
+        "psnr_y_estable": 21.5,
+        "psnr_y_cambio": 18.99
+      },
+      "A": {
+        "psnr_y": 21.44,
+        "ssim_y": 0.4616,
+        "psnr_y_estable": 21.5,
+        "psnr_y_cambio": 20.81
+      },
+      "B": {
+        "psnr_y": 21.44,
+        "ssim_y": 0.4616,
+        "psnr_y_estable": 21.51,
+        "psnr_y_cambio": 20.8
+      },
+      "b23": {
+        "psnr_y": 21.45,
+        "ssim_y": 0.462,
+        "psnr_y_estable": 21.5,
+        "psnr_y_cambio": 20.93
+      }
+    },
+    {
+      "sitio": "haza_hillside",
+      "obra": false,
+      "verdad": 2023,
+      "ancla": 2020,
+      "cambio_pct": 11.2,
+      "auc_A": 0.96,
+      "exh_A": 0.78,
+      "prec_A": 0.676,
+      "auc_B": 0.955,
+      "exh_B": 0.787,
+      "prec_B": 0.663,
+      "auc_b23": 0.961,
+      "exh_b23": 0.781,
+      "prec_b23": 0.722,
+      "bicubica": {
+        "psnr_y": 17.32,
+        "ssim_y": 0.411,
+        "psnr_y_estable": 17.54,
+        "psnr_y_cambio": 15.87
+      },
+      "pnoa_ancla": {
+        "psnr_y": 17.35,
+        "ssim_y": 0.5517,
+        "psnr_y_estable": 18.48,
+        "psnr_y_cambio": 12.85
+      },
+      "A": {
+        "psnr_y": 17.92,
+        "ssim_y": 0.5603,
+        "psnr_y_estable": 18.4,
+        "psnr_y_cambio": 15.28
+      },
+      "B": {
+        "psnr_y": 17.91,
+        "ssim_y": 0.5604,
+        "psnr_y_estable": 18.38,
+        "psnr_y_cambio": 15.33
+      },
+      "b23": {
+        "psnr_y": 17.92,
+        "ssim_y": 0.5609,
+        "psnr_y_estable": 18.41,
+        "psnr_y_cambio": 15.22
+      }
+    },
+    {
+      "sitio": "haza_hillside",
+      "obra": false,
+      "verdad": 2020,
+      "ancla": 2017,
+      "cambio_pct": 9.8,
+      "auc_A": 0.91,
+      "exh_A": 0.616,
+      "prec_A": 0.763,
+      "auc_B": 0.907,
+      "exh_B": 0.613,
+      "prec_B": 0.77,
+      "auc_b23": 0.902,
+      "exh_b23": 0.575,
+      "prec_b23": 0.792,
+      "bicubica": {
+        "psnr_y": 19.05,
+        "ssim_y": 0.4108,
+        "psnr_y_estable": 19.07,
+        "psnr_y_cambio": 18.87
+      },
+      "pnoa_ancla": {
+        "psnr_y": 19.34,
+        "ssim_y": 0.4922,
+        "psnr_y_estable": 20.36,
+        "psnr_y_cambio": 14.71
+      },
+      "A": {
+        "psnr_y": 19.78,
+        "ssim_y": 0.4963,
+        "psnr_y_estable": 20.01,
+        "psnr_y_cambio": 18.14
+      },
+      "B": {
+        "psnr_y": 19.78,
+        "ssim_y": 0.4965,
+        "psnr_y_estable": 20.01,
+        "psnr_y_cambio": 18.14
+      },
+      "b23": {
+        "psnr_y": 19.77,
+        "ssim_y": 0.4958,
+        "psnr_y_estable": 20.01,
+        "psnr_y_cambio": 18.05
+      }
+    },
+    {
+      "sitio": "haza_hillside",
+      "obra": false,
+      "verdad": 2023,
+      "ancla": 2017,
+      "cambio_pct": 11.8,
+      "auc_A": 0.926,
+      "exh_A": 0.575,
+      "prec_A": 0.784,
+      "auc_B": 0.923,
+      "exh_B": 0.598,
+      "prec_B": 0.729,
+      "auc_b23": 0.922,
+      "exh_b23": 0.564,
+      "prec_b23": 0.782,
+      "bicubica": {
+        "psnr_y": 17.8,
+        "ssim_y": 0.4131,
+        "psnr_y_estable": 17.69,
+        "psnr_y_cambio": 18.73
+      },
+      "pnoa_ancla": {
+        "psnr_y": 17.9,
+        "ssim_y": 0.4699,
+        "psnr_y_estable": 18.88,
+        "psnr_y_cambio": 13.92
+      },
+      "A": {
+        "psnr_y": 17.85,
+        "ssim_y": 0.4873,
+        "psnr_y_estable": 17.95,
+        "psnr_y_cambio": 17.17
+      },
+      "B": {
+        "psnr_y": 17.86,
+        "ssim_y": 0.4876,
+        "psnr_y_estable": 17.95,
+        "psnr_y_cambio": 17.23
+      },
+      "b23": {
+        "psnr_y": 17.86,
+        "ssim_y": 0.4873,
+        "psnr_y_estable": 17.97,
+        "psnr_y_cambio": 17.14
+      }
+    },
+    {
+      "sitio": "la_horra",
+      "obra": false,
+      "verdad": 2023,
+      "ancla": 2020,
+      "cambio_pct": 18.0,
+      "auc_A": 0.913,
+      "exh_A": 0.513,
+      "prec_A": 0.822,
+      "auc_B": 0.911,
+      "exh_B": 0.514,
+      "prec_B": 0.81,
+      "auc_b23": 0.904,
+      "exh_b23": 0.551,
+      "prec_b23": 0.838,
+      "bicubica": {
+        "psnr_y": 17.87,
+        "ssim_y": 0.264,
+        "psnr_y_estable": 17.53,
+        "psnr_y_cambio": 19.83
+      },
+      "pnoa_ancla": {
+        "psnr_y": 18.3,
+        "ssim_y": 0.4244,
+        "psnr_y_estable": 18.63,
+        "psnr_y_cambio": 17.06
+      },
+      "A": {
+        "psnr_y": 18.87,
+        "ssim_y": 0.436,
+        "psnr_y_estable": 18.77,
+        "psnr_y_cambio": 19.35
+      },
+      "B": {
+        "psnr_y": 18.86,
+        "ssim_y": 0.436,
+        "psnr_y_estable": 18.76,
+        "psnr_y_cambio": 19.33
+      },
+      "b23": {
+        "psnr_y": 18.85,
+        "ssim_y": 0.4363,
+        "psnr_y_estable": 18.75,
+        "psnr_y_cambio": 19.36
+      }
+    },
+    {
+      "sitio": "la_horra",
+      "obra": false,
+      "verdad": 2020,
+      "ancla": 2017,
+      "cambio_pct": 15.9,
+      "auc_A": 0.842,
+      "exh_A": 0.374,
+      "prec_A": 0.647,
+      "auc_B": 0.842,
+      "exh_B": 0.344,
+      "prec_B": 0.641,
+      "auc_b23": 0.855,
+      "exh_b23": 0.422,
+      "prec_b23": 0.691,
+      "bicubica": {
+        "psnr_y": 16.62,
+        "ssim_y": 0.2245,
+        "psnr_y_estable": 16.59,
+        "psnr_y_cambio": 16.78
+      },
+      "pnoa_ancla": {
+        "psnr_y": 17.28,
+        "ssim_y": 0.3659,
+        "psnr_y_estable": 17.55,
+        "psnr_y_cambio": 16.06
+      },
+      "A": {
+        "psnr_y": 17.37,
+        "ssim_y": 0.3596,
+        "psnr_y_estable": 17.52,
+        "psnr_y_cambio": 16.63
+      },
+      "B": {
+        "psnr_y": 17.36,
+        "ssim_y": 0.3597,
+        "psnr_y_estable": 17.52,
+        "psnr_y_cambio": 16.61
+      },
+      "b23": {
+        "psnr_y": 17.37,
+        "ssim_y": 0.3598,
+        "psnr_y_estable": 17.53,
+        "psnr_y_cambio": 16.62
+      }
+    },
+    {
+      "sitio": "la_horra",
+      "obra": false,
+      "verdad": 2023,
+      "ancla": 2017,
+      "cambio_pct": 22.9,
+      "auc_A": 0.885,
+      "exh_A": 0.512,
+      "prec_A": 0.82,
+      "auc_B": 0.885,
+      "exh_B": 0.502,
+      "prec_B": 0.832,
+      "auc_b23": 0.889,
+      "exh_b23": 0.547,
+      "prec_b23": 0.848,
+      "bicubica": {
+        "psnr_y": 17.72,
+        "ssim_y": 0.2631,
+        "psnr_y_estable": 17.56,
+        "psnr_y_cambio": 18.32
+      },
+      "pnoa_ancla": {
+        "psnr_y": 17.86,
+        "ssim_y": 0.3909,
+        "psnr_y_estable": 18.33,
+        "psnr_y_cambio": 16.58
+      },
+      "A": {
+        "psnr_y": 18.25,
+        "ssim_y": 0.3896,
+        "psnr_y_estable": 18.33,
+        "psnr_y_cambio": 17.98
+      },
+      "B": {
+        "psnr_y": 18.24,
+        "ssim_y": 0.3896,
+        "psnr_y_estable": 18.33,
+        "psnr_y_cambio": 17.96
+      },
+      "b23": {
+        "psnr_y": 18.25,
+        "ssim_y": 0.3891,
+        "psnr_y_estable": 18.32,
+        "psnr_y_cambio": 18.0
+      }
+    },
+    {
+      "sitio": "obra_a11_olivares",
+      "obra": true,
+      "verdad": 2023,
+      "ancla": 2020,
+      "cambio_pct": 40.8,
+      "auc_A": 0.818,
+      "exh_A": 0.565,
+      "prec_A": 0.759,
+      "auc_B": 0.82,
+      "exh_B": 0.555,
+      "prec_B": 0.761,
+      "auc_b23": 0.82,
+      "exh_b23": 0.574,
+      "prec_b23": 0.757,
+      "bicubica": {
+        "psnr_y": 20.49,
+        "ssim_y": 0.5089,
+        "psnr_y_estable": 19.96,
+        "psnr_y_cambio": 21.39
+      },
+      "pnoa_ancla": {
+        "psnr_y": 18.51,
+        "ssim_y": 0.4195,
+        "psnr_y_estable": 19.37,
+        "psnr_y_cambio": 17.51
+      },
+      "A": {
+        "psnr_y": 20.91,
+        "ssim_y": 0.5404,
+        "psnr_y_estable": 21.42,
+        "psnr_y_cambio": 20.27
+      },
+      "B": {
+        "psnr_y": 20.9,
+        "ssim_y": 0.5403,
+        "psnr_y_estable": 21.43,
+        "psnr_y_cambio": 20.24
+      },
+      "b23": {
+        "psnr_y": 20.92,
+        "ssim_y": 0.5405,
+        "psnr_y_estable": 21.42,
+        "psnr_y_cambio": 20.29
+      }
+    },
+    {
+      "sitio": "obra_a11_olivares",
+      "obra": true,
+      "verdad": 2020,
+      "ancla": 2017,
+      "cambio_pct": 21.0,
+      "auc_A": 0.92,
+      "exh_A": 0.828,
+      "prec_A": 0.623,
+      "auc_B": 0.923,
+      "exh_B": 0.884,
+      "prec_B": 0.582,
+      "auc_b23": 0.93,
+      "exh_b23": 0.838,
+      "prec_b23": 0.67,
+      "bicubica": {
+        "psnr_y": 19.74,
+        "ssim_y": 0.4622,
+        "psnr_y_estable": 19.84,
+        "psnr_y_cambio": 19.39
+      },
+      "pnoa_ancla": {
+        "psnr_y": 19.94,
+        "ssim_y": 0.5147,
+        "psnr_y_estable": 20.73,
+        "psnr_y_cambio": 17.83
+      },
+      "A": {
+        "psnr_y": 20.07,
+        "ssim_y": 0.4983,
+        "psnr_y_estable": 20.39,
+        "psnr_y_cambio": 19.03
+      },
+      "B": {
+        "psnr_y": 20.04,
+        "ssim_y": 0.4949,
+        "psnr_y_estable": 20.33,
+        "psnr_y_cambio": 19.09
+      },
+      "b23": {
+        "psnr_y": 20.14,
+        "ssim_y": 0.5012,
+        "psnr_y_estable": 20.47,
+        "psnr_y_cambio": 19.09
+      }
+    },
+    {
+      "sitio": "obra_a11_olivares",
+      "obra": true,
+      "verdad": 2023,
+      "ancla": 2017,
+      "cambio_pct": 35.7,
+      "auc_A": 0.765,
+      "exh_A": 0.6,
+      "prec_A": 0.657,
+      "auc_B": 0.775,
+      "exh_B": 0.631,
+      "prec_B": 0.633,
+      "auc_b23": 0.766,
+      "exh_b23": 0.58,
+      "prec_b23": 0.686,
+      "bicubica": {
+        "psnr_y": 20.16,
+        "ssim_y": 0.5099,
+        "psnr_y_estable": 20.02,
+        "psnr_y_cambio": 20.42
+      },
+      "pnoa_ancla": {
+        "psnr_y": 20.3,
+        "ssim_y": 0.5454,
+        "psnr_y_estable": 21.31,
+        "psnr_y_cambio": 18.92
+      },
+      "A": {
+        "psnr_y": 20.47,
+        "ssim_y": 0.5403,
+        "psnr_y_estable": 20.68,
+        "psnr_y_cambio": 20.11
+      },
+      "B": {
+        "psnr_y": 20.45,
+        "ssim_y": 0.5392,
+        "psnr_y_estable": 20.62,
+        "psnr_y_cambio": 20.14
+      },
+      "b23": {
+        "psnr_y": 20.51,
+        "ssim_y": 0.5423,
+        "psnr_y_estable": 20.75,
+        "psnr_y_cambio": 20.09
+      }
+    },
+    {
+      "sitio": "obra_ahijones",
+      "obra": true,
+      "verdad": 2023,
+      "ancla": 2020,
+      "cambio_pct": 22.0,
+      "auc_A": 0.949,
+      "exh_A": 0.646,
+      "prec_A": 0.887,
+      "auc_B": 0.948,
+      "exh_B": 0.639,
+      "prec_B": 0.886,
+      "auc_b23": 0.942,
+      "exh_b23": 0.633,
+      "prec_b23": 0.885,
+      "bicubica": {
+        "psnr_y": 18.85,
+        "ssim_y": 0.263,
+        "psnr_y_estable": 18.56,
+        "psnr_y_cambio": 20.05
+      },
+      "pnoa_ancla": {
+        "psnr_y": 18.26,
+        "ssim_y": 0.3562,
+        "psnr_y_estable": 18.95,
+        "psnr_y_cambio": 16.45
+      },
+      "A": {
+        "psnr_y": 19.21,
+        "ssim_y": 0.3911,
+        "psnr_y_estable": 19.28,
+        "psnr_y_cambio": 18.96
+      },
+      "B": {
+        "psnr_y": 19.21,
+        "ssim_y": 0.3912,
+        "psnr_y_estable": 19.28,
+        "psnr_y_cambio": 18.95
+      },
+      "b23": {
+        "psnr_y": 19.18,
+        "ssim_y": 0.3917,
+        "psnr_y_estable": 19.26,
+        "psnr_y_cambio": 18.93
+      }
+    },
+    {
+      "sitio": "obra_ahijones",
+      "obra": true,
+      "verdad": 2020,
+      "ancla": 2017,
+      "cambio_pct": 25.4,
+      "auc_A": 0.911,
+      "exh_A": 0.579,
+      "prec_A": 0.885,
+      "auc_B": 0.907,
+      "exh_B": 0.521,
+      "prec_B": 0.902,
+      "auc_b23": 0.906,
+      "exh_b23": 0.541,
+      "prec_b23": 0.895,
+      "bicubica": {
+        "psnr_y": 15.28,
+        "ssim_y": 0.1368,
+        "psnr_y_estable": 15.32,
+        "psnr_y_cambio": 15.17
+      },
+      "pnoa_ancla": {
+        "psnr_y": 15.24,
+        "ssim_y": 0.2284,
+        "psnr_y_estable": 15.74,
+        "psnr_y_cambio": 14.04
+      },
+      "A": {
+        "psnr_y": 15.54,
+        "ssim_y": 0.2224,
+        "psnr_y_estable": 15.76,
+        "psnr_y_cambio": 14.96
+      },
+      "B": {
+        "psnr_y": 15.53,
+        "ssim_y": 0.2234,
+        "psnr_y_estable": 15.76,
+        "psnr_y_cambio": 14.91
+      },
+      "b23": {
+        "psnr_y": 15.53,
+        "ssim_y": 0.2239,
+        "psnr_y_estable": 15.76,
+        "psnr_y_cambio": 14.93
+      }
+    },
+    {
+      "sitio": "obra_ahijones",
+      "obra": true,
+      "verdad": 2023,
+      "ancla": 2017,
+      "cambio_pct": 31.7,
+      "auc_A": 0.942,
+      "exh_A": 0.685,
+      "prec_A": 0.895,
+      "auc_B": 0.934,
+      "exh_B": 0.622,
+      "prec_B": 0.897,
+      "auc_b23": 0.938,
+      "exh_b23": 0.672,
+      "prec_b23": 0.905,
+      "bicubica": {
+        "psnr_y": 18.69,
+        "ssim_y": 0.262,
+        "psnr_y_estable": 18.52,
+        "psnr_y_cambio": 19.09
+      },
+      "pnoa_ancla": {
+        "psnr_y": 17.7,
+        "ssim_y": 0.3177,
+        "psnr_y_estable": 18.73,
+        "psnr_y_cambio": 16.06
+      },
+      "A": {
+        "psnr_y": 18.76,
+        "ssim_y": 0.3334,
+        "psnr_y_estable": 18.88,
+        "psnr_y_cambio": 18.53
+      },
+      "B": {
+        "psnr_y": 18.72,
+        "ssim_y": 0.3327,
+        "psnr_y_estable": 18.87,
+        "psnr_y_cambio": 18.41
+      },
+      "b23": {
+        "psnr_y": 18.75,
+        "ssim_y": 0.3345,
+        "psnr_y_estable": 18.86,
+        "psnr_y_cambio": 18.51
+      }
+    },
+    {
+      "sitio": "obra_berrocales",
+      "obra": true,
+      "verdad": 2023,
+      "ancla": 2020,
+      "cambio_pct": 15.4,
+      "auc_A": 0.964,
+      "exh_A": 0.678,
+      "prec_A": 0.891,
+      "auc_B": 0.964,
+      "exh_B": 0.665,
+      "prec_B": 0.904,
+      "auc_b23": 0.958,
+      "exh_b23": 0.651,
+      "prec_b23": 0.897,
+      "bicubica": {
+        "psnr_y": 19.54,
+        "ssim_y": 0.2921,
+        "psnr_y_estable": 19.34,
+        "psnr_y_cambio": 20.86
+      },
+      "pnoa_ancla": {
+        "psnr_y": 19.51,
+        "ssim_y": 0.4074,
+        "psnr_y_estable": 20.16,
+        "psnr_y_cambio": 17.06
+      },
+      "A": {
+        "psnr_y": 20.18,
+        "ssim_y": 0.4198,
+        "psnr_y_estable": 20.24,
+        "psnr_y_cambio": 19.88
+      },
+      "B": {
+        "psnr_y": 20.17,
+        "ssim_y": 0.42,
+        "psnr_y_estable": 20.24,
+        "psnr_y_cambio": 19.83
+      },
+      "b23": {
+        "psnr_y": 20.16,
+        "ssim_y": 0.4197,
+        "psnr_y_estable": 20.23,
+        "psnr_y_cambio": 19.8
+      }
+    },
+    {
+      "sitio": "obra_berrocales",
+      "obra": true,
+      "verdad": 2020,
+      "ancla": 2017,
+      "cambio_pct": 24.4,
+      "auc_A": 0.896,
+      "exh_A": 0.447,
+      "prec_A": 0.858,
+      "auc_B": 0.894,
+      "exh_B": 0.428,
+      "prec_B": 0.87,
+      "auc_b23": 0.882,
+      "exh_b23": 0.432,
+      "prec_b23": 0.858,
+      "bicubica": {
+        "psnr_y": 17.33,
+        "ssim_y": 0.2087,
+        "psnr_y_estable": 17.5,
+        "psnr_y_cambio": 16.85
+      },
+      "pnoa_ancla": {
+        "psnr_y": 17.13,
+        "ssim_y": 0.3011,
+        "psnr_y_estable": 18.03,
+        "psnr_y_cambio": 15.15
+      },
+      "A": {
+        "psnr_y": 17.64,
+        "ssim_y": 0.3031,
+        "psnr_y_estable": 18.08,
+        "psnr_y_cambio": 16.5
+      },
+      "B": {
+        "psnr_y": 17.63,
+        "ssim_y": 0.3038,
+        "psnr_y_estable": 18.08,
+        "psnr_y_cambio": 16.47
+      },
+      "b23": {
+        "psnr_y": 17.63,
+        "ssim_y": 0.3043,
+        "psnr_y_estable": 18.08,
+        "psnr_y_cambio": 16.47
+      }
+    },
+    {
+      "sitio": "obra_berrocales",
+      "obra": true,
+      "verdad": 2023,
+      "ancla": 2017,
+      "cambio_pct": 27.4,
+      "auc_A": 0.926,
+      "exh_A": 0.585,
+      "prec_A": 0.894,
+      "auc_B": 0.924,
+      "exh_B": 0.57,
+      "prec_B": 0.895,
+      "auc_b23": 0.914,
+      "exh_b23": 0.565,
+      "prec_b23": 0.905,
+      "bicubica": {
+        "psnr_y": 19.56,
+        "ssim_y": 0.2924,
+        "psnr_y_estable": 19.67,
+        "psnr_y_cambio": 19.29
+      },
+      "pnoa_ancla": {
+        "psnr_y": 18.77,
+        "ssim_y": 0.3482,
+        "psnr_y_estable": 19.88,
+        "psnr_y_cambio": 16.75
+      },
+      "A": {
+        "psnr_y": 19.67,
+        "ssim_y": 0.3592,
+        "psnr_y_estable": 20.02,
+        "psnr_y_cambio": 18.86
+      },
+      "B": {
+        "psnr_y": 19.66,
+        "ssim_y": 0.3594,
+        "psnr_y_estable": 20.02,
+        "psnr_y_cambio": 18.84
+      },
+      "b23": {
+        "psnr_y": 19.65,
+        "ssim_y": 0.3597,
+        "psnr_y_estable": 20.01,
+        "psnr_y_cambio": 18.82
+      }
+    },
+    {
+      "sitio": "obra_valdebebas_n",
+      "obra": true,
+      "verdad": 2023,
+      "ancla": 2020,
+      "cambio_pct": 17.6,
+      "auc_A": 0.762,
+      "exh_A": 0.221,
+      "prec_A": 0.818,
+      "auc_B": 0.73,
+      "exh_B": 0.233,
+      "prec_B": 0.81,
+      "auc_b23": 0.785,
+      "exh_b23": 0.259,
+      "prec_b23": 0.771,
+      "bicubica": {
+        "psnr_y": 15.79,
+        "ssim_y": 0.1937,
+        "psnr_y_estable": 16.37,
+        "psnr_y_cambio": 13.79
+      },
+      "pnoa_ancla": {
+        "psnr_y": 15.7,
+        "ssim_y": 0.2955,
+        "psnr_y_estable": 16.68,
+        "psnr_y_cambio": 12.82
+      },
+      "A": {
+        "psnr_y": 15.89,
+        "ssim_y": 0.3058,
+        "psnr_y_estable": 16.79,
+        "psnr_y_cambio": 13.16
+      },
+      "B": {
+        "psnr_y": 15.89,
+        "ssim_y": 0.3066,
+        "psnr_y_estable": 16.79,
+        "psnr_y_cambio": 13.16
+      },
+      "b23": {
+        "psnr_y": 15.92,
+        "ssim_y": 0.3061,
+        "psnr_y_estable": 16.82,
+        "psnr_y_cambio": 13.21
+      }
+    },
+    {
+      "sitio": "obra_valdebebas_n",
+      "obra": true,
+      "verdad": 2020,
+      "ancla": 2017,
+      "cambio_pct": 20.5,
+      "auc_A": 0.85,
+      "exh_A": 0.499,
+      "prec_A": 0.744,
+      "auc_B": 0.841,
+      "exh_B": 0.525,
+      "prec_B": 0.717,
+      "auc_b23": 0.856,
+      "exh_b23": 0.486,
+      "prec_b23": 0.761,
+      "bicubica": {
+        "psnr_y": 14.43,
+        "ssim_y": 0.1331,
+        "psnr_y_estable": 14.91,
+        "psnr_y_cambio": 12.94
+      },
+      "pnoa_ancla": {
+        "psnr_y": 14.55,
+        "ssim_y": 0.2561,
+        "psnr_y_estable": 15.62,
+        "psnr_y_cambio": 11.88
+      },
+      "A": {
+        "psnr_y": 14.79,
+        "ssim_y": 0.2505,
+        "psnr_y_estable": 15.6,
+        "psnr_y_cambio": 12.6
+      },
+      "B": {
+        "psnr_y": 14.79,
+        "ssim_y": 0.2472,
+        "psnr_y_estable": 15.58,
+        "psnr_y_cambio": 12.64
+      },
+      "b23": {
+        "psnr_y": 14.79,
+        "ssim_y": 0.251,
+        "psnr_y_estable": 15.6,
+        "psnr_y_cambio": 12.59
+      }
+    },
+    {
+      "sitio": "obra_valdebebas_n",
+      "obra": true,
+      "verdad": 2023,
+      "ancla": 2017,
+      "cambio_pct": 29.7,
+      "auc_A": 0.861,
+      "exh_A": 0.493,
+      "prec_A": 0.856,
+      "auc_B": 0.854,
+      "exh_B": 0.492,
+      "prec_B": 0.872,
+      "auc_b23": 0.871,
+      "exh_b23": 0.542,
+      "prec_b23": 0.832,
+      "bicubica": {
+        "psnr_y": 15.62,
+        "ssim_y": 0.1913,
+        "psnr_y_estable": 16.23,
+        "psnr_y_cambio": 14.43
+      },
+      "pnoa_ancla": {
+        "psnr_y": 15.35,
+        "ssim_y": 0.2664,
+        "psnr_y_estable": 16.64,
+        "psnr_y_cambio": 13.29
+      },
+      "A": {
+        "psnr_y": 15.73,
+        "ssim_y": 0.2709,
+        "psnr_y_estable": 16.68,
+        "psnr_y_cambio": 14.06
+      },
+      "B": {
+        "psnr_y": 15.72,
+        "ssim_y": 0.2713,
+        "psnr_y_estable": 16.68,
+        "psnr_y_cambio": 14.05
+      },
+      "b23": {
+        "psnr_y": 15.76,
+        "ssim_y": 0.2699,
+        "psnr_y_estable": 16.69,
+        "psnr_y_cambio": 14.12
+      }
+    },
+    {
+      "sitio": "obra_valdecarros",
+      "obra": true,
+      "verdad": 2023,
+      "ancla": 2020,
+      "cambio_pct": 18.3,
+      "auc_A": 0.927,
+      "exh_A": 0.661,
+      "prec_A": 0.771,
+      "auc_B": 0.92,
+      "exh_B": 0.653,
+      "prec_B": 0.759,
+      "auc_b23": 0.911,
+      "exh_b23": 0.643,
+      "prec_b23": 0.763,
+      "bicubica": {
+        "psnr_y": 21.84,
+        "ssim_y": 0.4893,
+        "psnr_y_estable": 22.83,
+        "psnr_y_cambio": 19.01
+      },
+      "pnoa_ancla": {
+        "psnr_y": 21.7,
+        "ssim_y": 0.5397,
+        "psnr_y_estable": 23.66,
+        "psnr_y_cambio": 17.52
+      },
+      "A": {
+        "psnr_y": 22.53,
+        "ssim_y": 0.5485,
+        "psnr_y_estable": 23.76,
+        "psnr_y_cambio": 19.32
+      },
+      "B": {
+        "psnr_y": 22.52,
+        "ssim_y": 0.5477,
+        "psnr_y_estable": 23.74,
+        "psnr_y_cambio": 19.32
+      },
+      "b23": {
+        "psnr_y": 22.54,
+        "ssim_y": 0.5493,
+        "psnr_y_estable": 23.76,
+        "psnr_y_cambio": 19.33
+      }
+    },
+    {
+      "sitio": "obra_valdecarros",
+      "obra": true,
+      "verdad": 2020,
+      "ancla": 2017,
+      "cambio_pct": 18.0,
+      "auc_A": 0.934,
+      "exh_A": 0.444,
+      "prec_A": 0.882,
+      "auc_B": 0.933,
+      "exh_B": 0.436,
+      "prec_B": 0.88,
+      "auc_b23": 0.934,
+      "exh_b23": 0.433,
+      "prec_b23": 0.881,
+      "bicubica": {
+        "psnr_y": 20.42,
+        "ssim_y": 0.3156,
+        "psnr_y_estable": 20.35,
+        "psnr_y_cambio": 20.72
+      },
+      "pnoa_ancla": {
+        "psnr_y": 21.08,
+        "ssim_y": 0.3977,
+        "psnr_y_estable": 21.39,
+        "psnr_y_cambio": 19.89
+      },
+      "A": {
+        "psnr_y": 21.19,
+        "ssim_y": 0.3907,
+        "psnr_y_estable": 21.33,
+        "psnr_y_cambio": 20.63
+      },
+      "B": {
+        "psnr_y": 21.17,
+        "ssim_y": 0.39,
+        "psnr_y_estable": 21.3,
+        "psnr_y_cambio": 20.6
+      },
+      "b23": {
+        "psnr_y": 21.2,
+        "ssim_y": 0.3916,
+        "psnr_y_estable": 21.34,
+        "psnr_y_cambio": 20.63
+      }
+    },
+    {
+      "sitio": "obra_valdecarros",
+      "obra": true,
+      "verdad": 2023,
+      "ancla": 2017,
+      "cambio_pct": 26.5,
+      "auc_A": 0.936,
+      "exh_A": 0.708,
+      "prec_A": 0.856,
+      "auc_B": 0.934,
+      "exh_B": 0.713,
+      "prec_B": 0.839,
+      "auc_b23": 0.927,
+      "exh_b23": 0.701,
+      "prec_b23": 0.842,
+      "bicubica": {
+        "psnr_y": 21.73,
+        "ssim_y": 0.4886,
+        "psnr_y_estable": 22.44,
+        "psnr_y_cambio": 20.22
+      },
+      "pnoa_ancla": {
+        "psnr_y": 21.44,
+        "ssim_y": 0.552,
+        "psnr_y_estable": 23.33,
+        "psnr_y_cambio": 18.47
+      },
+      "A": {
+        "psnr_y": 22.26,
+        "ssim_y": 0.5479,
+        "psnr_y_estable": 23.26,
+        "psnr_y_cambio": 20.31
+      },
+      "B": {
+        "psnr_y": 22.23,
+        "ssim_y": 0.5465,
+        "psnr_y_estable": 23.22,
+        "psnr_y_cambio": 20.29
+      },
+      "b23": {
+        "psnr_y": 22.25,
+        "ssim_y": 0.5477,
+        "psnr_y_estable": 23.24,
+        "psnr_y_cambio": 20.31
+      }
+    },
+    {
+      "sitio": "pedrosa_duero",
+      "obra": false,
+      "verdad": 2023,
+      "ancla": 2020,
+      "cambio_pct": 13.4,
+      "auc_A": 0.882,
+      "exh_A": 0.477,
+      "prec_A": 0.726,
+      "auc_B": 0.882,
+      "exh_B": 0.466,
+      "prec_B": 0.732,
+      "auc_b23": 0.879,
+      "exh_b23": 0.465,
+      "prec_b23": 0.766,
+      "bicubica": {
+        "psnr_y": 17.28,
+        "ssim_y": 0.1664,
+        "psnr_y_estable": 17.19,
+        "psnr_y_cambio": 17.93
+      },
+      "pnoa_ancla": {
+        "psnr_y": 17.87,
+        "ssim_y": 0.3977,
+        "psnr_y_estable": 18.21,
+        "psnr_y_cambio": 16.12
+      },
+      "A": {
+        "psnr_y": 18.18,
+        "ssim_y": 0.4054,
+        "psnr_y_estable": 18.3,
+        "psnr_y_cambio": 17.46
+      },
+      "B": {
+        "psnr_y": 18.18,
+        "ssim_y": 0.4054,
+        "psnr_y_estable": 18.3,
+        "psnr_y_cambio": 17.45
+      },
+      "b23": {
+        "psnr_y": 18.16,
+        "ssim_y": 0.4048,
+        "psnr_y_estable": 18.29,
+        "psnr_y_cambio": 17.4
+      }
+    },
+    {
+      "sitio": "pedrosa_duero",
+      "obra": false,
+      "verdad": 2020,
+      "ancla": 2017,
+      "cambio_pct": 8.8,
+      "auc_A": 0.889,
+      "exh_A": 0.434,
+      "prec_A": 0.574,
+      "auc_B": 0.885,
+      "exh_B": 0.426,
+      "prec_B": 0.56,
+      "auc_b23": 0.905,
+      "exh_b23": 0.483,
+      "prec_b23": 0.653,
+      "bicubica": {
+        "psnr_y": 15.53,
+        "ssim_y": 0.1496,
+        "psnr_y_estable": 15.39,
+        "psnr_y_cambio": 17.28
+      },
+      "pnoa_ancla": {
+        "psnr_y": 16.94,
+        "ssim_y": 0.4081,
+        "psnr_y_estable": 16.99,
+        "psnr_y_cambio": 16.37
+      },
+      "A": {
+        "psnr_y": 16.93,
+        "ssim_y": 0.3917,
+        "psnr_y_estable": 16.91,
+        "psnr_y_cambio": 17.18
+      },
+      "B": {
+        "psnr_y": 16.93,
+        "ssim_y": 0.3918,
+        "psnr_y_estable": 16.91,
+        "psnr_y_cambio": 17.17
+      },
+      "b23": {
+        "psnr_y": 16.95,
+        "ssim_y": 0.3943,
+        "psnr_y_estable": 16.92,
+        "psnr_y_cambio": 17.24
+      }
+    },
+    {
+      "sitio": "pedrosa_duero",
+      "obra": false,
+      "verdad": 2023,
+      "ancla": 2017,
+      "cambio_pct": 11.1,
+      "auc_A": 0.867,
+      "exh_A": 0.404,
+      "prec_A": 0.684,
+      "auc_B": 0.867,
+      "exh_B": 0.412,
+      "prec_B": 0.675,
+      "auc_b23": 0.867,
+      "exh_b23": 0.376,
+      "prec_b23": 0.763,
+      "bicubica": {
+        "psnr_y": 17.12,
+        "ssim_y": 0.1645,
+        "psnr_y_estable": 17.06,
+        "psnr_y_cambio": 17.66
+      },
+      "pnoa_ancla": {
+        "psnr_y": 17.74,
+        "ssim_y": 0.3485,
+        "psnr_y_estable": 17.94,
+        "psnr_y_cambio": 16.43
+      },
+      "A": {
+        "psnr_y": 17.87,
+        "ssim_y": 0.3397,
+        "psnr_y_estable": 17.92,
+        "psnr_y_cambio": 17.45
+      },
+      "B": {
+        "psnr_y": 17.87,
+        "ssim_y": 0.3397,
+        "psnr_y_estable": 17.93,
+        "psnr_y_cambio": 17.46
+      },
+      "b23": {
+        "psnr_y": 17.87,
+        "ssim_y": 0.3407,
+        "psnr_y_estable": 17.93,
+        "psnr_y_cambio": 17.41
+      }
+    },
+    {
+      "sitio": "roa_duero",
+      "obra": false,
+      "verdad": 2023,
+      "ancla": 2020,
+      "cambio_pct": 7.0,
+      "auc_A": 0.891,
+      "exh_A": 0.434,
+      "prec_A": 0.632,
+      "auc_B": 0.89,
+      "exh_B": 0.418,
+      "prec_B": 0.627,
+      "auc_b23": 0.896,
+      "exh_b23": 0.399,
+      "prec_b23": 0.748,
+      "bicubica": {
+        "psnr_y": 17.23,
+        "ssim_y": 0.2766,
+        "psnr_y_estable": 17.13,
+        "psnr_y_cambio": 18.73
+      },
+      "pnoa_ancla": {
+        "psnr_y": 16.86,
+        "ssim_y": 0.3376,
+        "psnr_y_estable": 17.05,
+        "psnr_y_cambio": 14.96
+      },
+      "A": {
+        "psnr_y": 17.13,
+        "ssim_y": 0.3454,
+        "psnr_y_estable": 17.19,
+        "psnr_y_cambio": 16.48
+      },
+      "B": {
+        "psnr_y": 17.12,
+        "ssim_y": 0.3453,
+        "psnr_y_estable": 17.18,
+        "psnr_y_cambio": 16.42
+      },
+      "b23": {
+        "psnr_y": 17.09,
+        "ssim_y": 0.344,
+        "psnr_y_estable": 17.15,
+        "psnr_y_cambio": 16.34
+      }
+    },
+    {
+      "sitio": "roa_duero",
+      "obra": false,
+      "verdad": 2020,
+      "ancla": 2017,
+      "cambio_pct": 8.5,
+      "auc_A": 0.964,
+      "exh_A": 0.602,
+      "prec_A": 0.794,
+      "auc_B": 0.965,
+      "exh_B": 0.584,
+      "prec_B": 0.813,
+      "auc_b23": 0.967,
+      "exh_b23": 0.586,
+      "prec_b23": 0.849,
+      "bicubica": {
+        "psnr_y": 16.13,
+        "ssim_y": 0.1855,
+        "psnr_y_estable": 16.04,
+        "psnr_y_cambio": 17.25
+      },
+      "pnoa_ancla": {
+        "psnr_y": 17.21,
+        "ssim_y": 0.4088,
+        "psnr_y_estable": 18.08,
+        "psnr_y_cambio": 12.53
+      },
+      "A": {
+        "psnr_y": 18.03,
+        "ssim_y": 0.4203,
+        "psnr_y_estable": 18.28,
+        "psnr_y_cambio": 16.0
+      },
+      "B": {
+        "psnr_y": 18.01,
+        "ssim_y": 0.42,
+        "psnr_y_estable": 18.27,
+        "psnr_y_cambio": 15.93
+      },
+      "b23": {
+        "psnr_y": 18.0,
+        "ssim_y": 0.4201,
+        "psnr_y_estable": 18.25,
+        "psnr_y_cambio": 15.91
+      }
+    },
+    {
+      "sitio": "roa_duero",
+      "obra": false,
+      "verdad": 2023,
+      "ancla": 2017,
+      "cambio_pct": 8.3,
+      "auc_A": 0.965,
+      "exh_A": 0.657,
+      "prec_A": 0.828,
+      "auc_B": 0.965,
+      "exh_B": 0.634,
+      "prec_B": 0.868,
+      "auc_b23": 0.962,
+      "exh_b23": 0.641,
+      "prec_b23": 0.914,
+      "bicubica": {
+        "psnr_y": 17.22,
+        "ssim_y": 0.2766,
+        "psnr_y_estable": 17.21,
+        "psnr_y_cambio": 17.38
+      },
+      "pnoa_ancla": {
+        "psnr_y": 16.8,
+        "ssim_y": 0.3702,
+        "psnr_y_estable": 17.57,
+        "psnr_y_cambio": 12.29
+      },
+      "A": {
+        "psnr_y": 17.59,
+        "ssim_y": 0.3792,
+        "psnr_y_estable": 17.75,
+        "psnr_y_cambio": 16.11
+      },
+      "B": {
+        "psnr_y": 17.57,
+        "ssim_y": 0.3789,
+        "psnr_y_estable": 17.74,
+        "psnr_y_cambio": 16.02
+      },
+      "b23": {
+        "psnr_y": 17.55,
+        "ssim_y": 0.3785,
+        "psnr_y_estable": 17.72,
+        "psnr_y_cambio": 15.96
+      }
+    }
+  ]
+}

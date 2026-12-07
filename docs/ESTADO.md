@@ -1,6 +1,6 @@
 # Estado del proyecto y hallazgos
 
-> Última revisión: **2026-12-06 15:15** (B-23 leave-one-site-out, B-22 fusión en pipeline y web, Claude). Datos:
+> Última revisión: **2026-12-07 09:15** (B-24 obras + banco externo ESA OpenSR, Claude). Antes: 2026-12-06 (B-23, B-22). Datos:
 > `st3lla_master_data.json` regenerado en local el 2026-12-06 (stage2 + `build_web_eval.py`), **no desplegado**. Actualiza este documento cuando cambie una métrica o se cierre un hallazgo, y anótalo en `TRAZA.md`.
 
 ## 1. Métricas vigentes
@@ -137,6 +137,44 @@ LOSO queda a ≤0,05 dB de la completa.
   asfalto/hormigón claro): en sep-2026 marca solo un 7,5 % como cambio y la fusión tapa parte del trazado con la PNOA 2023.
   La web usa Sentinel-2 real en el modo de evolución y avisa del problema. → B-24.
 
+### Banco externo: SEN2SRLite de ESA OpenSR (2026-12-07)
+
+Modelo oficial de super-resolución de la ESA (proyecto OpenSR, Φ-lab; `SEN2SRLite/NonReference_RGBN_x4`, 10 m → 2,5 m) en los
+mismos 21 casos y con el mismo protocolo (`opensr_eval.py` → `data/st3lla_sr/eval/OPENSR.md`). Recibe Sentinel-2 a 10 m nativos
+(156 px por sitio, ventanas de 128 px), color en el dominio de la PNOA ancla como el resto.
+
+| Media de 21 casos | PSNR-Y | SSIM-Y | Zona con cambio | FRC 1/7 | FRC 0,5 |
+|---|---|---|---|---|---|
+| Bicúbica desde 10 m nativos | 17,54 | 0,248 | 18,19 | 9,2 m | 12,7 m |
+| SISR ST3LLA (publicada) | 17,07 | 0,243 | 16,77 | 10,6 m | 13,5 m |
+| **SEN2SRLite (ESA)** | 17,52 | 0,247 | 18,15 | 8,7 m | 12,3 m |
+
+- SEN2SRLite **no supera a la bicúbica en PSNR en ninguno de los 21 casos** (−0,03 dB de media); en FRC gana ~0,5 m (bordes
+  algo más nítidos). A la vista: no aparece ninguna casa ni calle que no esté ya en Sentinel-2.
+- Confirma de forma independiente el límite de ST3LLA: **con Sentinel-2 solo no hay detalle real por debajo de ~9-10 m**.
+  La versión completa SEN2SR (Mamba) exige CUDA y no se ha probado.
+- Entorno aparte: `.venv-opensr` (Python 3.11), modelo en `data/st3lla_sr/opensr_models/` (ambos ignorados por git).
+
+### B-24: puerta de cambio con obras reales (2026-12-07)
+
+5 obras con PNOA 2017/2020/2023 (`evaluate.OBRAS`: Los Berrocales, Valdebebas norte, Los Ahijones, Valdecarros y la A-11 en
+Olivares de Duero) × 3 pares = 15 casos, más los 21 de la Ribera. LOSO sobre 12 sitios (`b24_obras_gate.py` → `eval/B24.md`).
+
+| Obras (15 casos, sitio no visto) | PSNR-Y | Zona con cambio | AUC puerta | Precisión | Exhaustividad |
+|---|---|---|---|---|---|
+| Bicúbica | 18,63 | **18,24** | — | — | — |
+| PNOA ancla | 18,35 | 16,24 | — | — | — |
+| B-23 (solo Ribera) | **19,00** | 17,81 | 0,889 | 0,82 | 0,57 |
+| A · 17 rasgos (LOSO 12 sitios) | 18,99 | 17,81 | 0,891 | 0,82 | 0,58 |
+| B · A + 13 SWIR/BSI/NDBI | 18,98 | 17,80 | 0,887 | 0,81 | 0,57 |
+
+- **SWIR no aporta** (−0,02 dB en zona con cambio de obras; regla fijada: hacía falta +0,30) → se adopta A.
+- **La puerta sí funciona en obras de superficie**: la entrenada solo en la Ribera ya detecta el 57 % del cambio en obras
+  (más que en la Ribera, 52 %) y la fusión gana a la PNOA ancla y a la bicúbica en PSNR global.
+- Producción: `models/change_gate_prod.json` = A entrenada con los 36 casos (B-23 guardada en `change_gate_prod_b23.json`).
+- **H-14 reinterpretado:** en Madring falla la **pista** (cinta de 12-15 m ≈ 1 píxel de S2), no la obra en general. Es un
+  cambio lineal fino que la puerta a 10 m diluye. → B-25.
+
 ## 2. Hallazgos abiertos
 
 | ID | Severidad | Hallazgo | Dónde | Tarea |
@@ -153,7 +191,7 @@ LOSO queda a ≤0,05 dB de la completa.
 | H-10 | 🟡 Baja | README antiguo citaba R² 0,642 / MAE 16,64 (desactualizado). **Corregido** en la reestructuración del 2026-12-06 | `README.md` | — |
 | H-11 | 🟠 Media | `estimate_subpixel_shift` no resuelve desplazamientos sub-píxel: devuelve 0 por debajo de ~0,5 px y redondea al entero los mayores (1,5 → 2,0). El "co-registro sub-píxel" de MISR y de la alineación S2↔PNOA del entrenamiento no ha funcionado | `train_st3lla_superres.py::estimate_subpixel_shift` | B-19 |
 | H-12 | 🟠 Media | La salida de DeepMISR-16 está desplazada ~1,5-2 px a 1,5 m (≈3 m) respecto a la verdad, de forma consistente en ambos pares | `ST3LLA_DeepMISR16_SRNet8x` / pila de entrada | B-20 |
-| H-14 | 🔴 Alta (caso 2) | La puerta de cambio (entrenada en pueblos de la Ribera) no detecta obras de suelo claro a firme claro: en Madring 2026 la fusión oculta parte del circuito | `fusion_runtime.py`, `change_gate_prod.json` | B-24 |
+| H-14 | 🟠 Media (caso 2) | La puerta no detecta cambios lineales finos (≈1 píxel de S2): en Madring 2026 la fusión oculta parte de la pista. En obras de superficie sí funciona (B-24: 57 % del cambio, AUC 0,89) | `fusion_runtime.py`, `change_gate_prod.json` | B-25 |
 | H-13 | 🟡 Baja | La red SISR depende de recibir color ajustado a una PNOA: con el color propio de S2 pierde 1,6 dB frente a la bicúbica | entrenamiento `align_s2_to_pnoa` | B-20 |
 
 ## 3. Lo que sí está bien

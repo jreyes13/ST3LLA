@@ -231,6 +231,21 @@ SITES = {"fuentecen": ("Fuentecén (núcleo)", BBOX_FCN_CORE)}
 SITES.update({name.lower(): (name.replace("_", " "), bb) for name, bb in TRAIN_BBOXES})
 
 
+def _bbox(lat, lon, dlat=0.007, dlon=0.0092):
+    return [round(lon - dlon, 5), round(lat - dlat, 5), round(lon + dlon, 5), round(lat + dlat, 5)]
+
+
+# B-24: obras reales con PNOA antes y después (caso 2). Elegidas por cambio PNOA 2017→2023 y revisión visual.
+OBRAS = {
+    "obra_berrocales": ("Los Berrocales (urbanización, Madrid)", _bbox(40.385, -3.555)),
+    "obra_valdebebas_n": ("Valdebebas norte (edificación, Madrid)", _bbox(40.492, -3.615)),
+    "obra_ahijones": ("Los Ahijones (movimiento de tierras, Madrid)", _bbox(40.400, -3.575)),
+    "obra_valdecarros": ("Valdecarros (urbanización, Madrid)", _bbox(40.355, -3.610)),
+    "obra_a11_olivares": ("A-11 Olivares de Duero (carretera nueva)", _bbox(41.635, -4.430)),
+}
+SITES.update(OBRAS)
+
+
 # ----------------------------------------------------------------------------- preparación (con caché)
 
 def prepare(site, truth_year, anchor_year, misr_orbits=16, refresh=False):
@@ -280,6 +295,7 @@ def prepare(site, truth_year, anchor_year, misr_orbits=16, refresh=False):
     ay, ax = subpixel_shift(anchor_lr_y, to_y(np.clip(c_anc[..., :3] * 3, 0, 1)), max_shift=2.0)
     c_anc = shift_stack(c_anc, ay, ax)
     meta["registro_px_10m"] = {"dy": round(sy, 3), "dx": round(sx, 3)}
+    shifts = {"objetivo": (sy, sx), "ancla": (ay, ax)}
 
     # Color: S2 ajustado a la PNOA ANCLA (nunca a la verdad)
     tc_tgt = natural_daylight_rgb(c_tgt, ref_rgb_128=anchor_lr)
@@ -297,6 +313,7 @@ def prepare(site, truth_year, anchor_year, misr_orbits=16, refresh=False):
         "tc_own": natural_daylight_rgb(c_tgt, ref_rgb_128=None),
         "tc_anc": natural_daylight_rgb(c_anc, ref_rgb_128=anchor_lr),
         "change": change,
+        "shifts": shifts,  # registro aplicado a S2 objetivo y ancla (para leer otras bandas igual de alineadas)
         "change_lr": change_lr,  # SOLO para evaluación y para entrenar el detector en sitios de calibración
     }
 

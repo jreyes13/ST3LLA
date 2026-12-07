@@ -59,6 +59,21 @@ def aggregate():
             res += " (detalle de la PNOA, 0,25 m nativos, solo donde no hay cambio)"
         out.append({"id": key, "name_es": name, "psnr_y": mean("psnr_y"), "ssim_y": round(float(np.mean([x["ssim_y"] for x in ms])), 3),
                     "psnr_y_cambio": mean("psnr_y_cambio"), "eff_res_es": res, "n": len(ms)})
+    # Banco externo (opensr_eval.py): SEN2SRLite de ESA OpenSR, mismo protocolo y mismos 21 casos
+    op = os.path.join(EVAL_DIR, "opensr_resultados.json")
+    nat_bic = "—"
+    if os.path.exists(op):
+        with open(op, encoding="utf-8") as fh:
+            oc = [c["sen2sr_lite"] for c in json.load(fh)["casos"]]
+        frc = [c["res_efectiva_m_frc0143"] for c in oc if c["res_efectiva_m_frc0143"] is not None]
+        with open(op, encoding="utf-8") as fh:
+            nb = [c["bicubica_10m_nativa"]["res_efectiva_m_frc0143"] for c in json.load(fh)["casos"]]
+        nat_bic = f"{np.median([v for v in nb if v is not None]):.1f} m"
+        out.insert(3, {"id": "sen2sr_lite", "name_es": "IA de la ESA (SEN2SRLite, OpenSR) · 10 m → 2,5 m",
+                       "psnr_y": round(float(np.mean([c["psnr_y"] for c in oc])), 2),
+                       "ssim_y": round(float(np.mean([c["ssim_y"] for c in oc])), 3),
+                       "psnr_y_cambio": round(float(np.mean([c["psnr_y_cambio"] for c in oc])), 2),
+                       "eff_res_es": f"{np.median(frc):.1f} m" if frc else "—", "n": len(oc)})
     by = {o["id"]: o for o in out}
     wins = sum(m["fusion_b23"]["psnr_y"] > m["pnoa_ancla"]["psnr_y"] for _, m in rows)
     note = (f"Media de <strong>{len(rows)} casos</strong> ({len(sites)} pueblos de la Ribera × pares de años PNOA 2023/2020, 2020/2017 "
@@ -67,7 +82,9 @@ def aggregate():
             f"FRC con umbral 1/7, mediana. Detalle: <code>data/st3lla_sr/eval/LOSO.md</code>.")
     summary = (f"🔬 [Fuentecén · límite medido]:\nCon Sentinel-2 solo, la resolución efectiva se queda en "
                f"{by['bicubic']['eff_res_es']} (bicúbica), {by['sisr_publicado']['eff_res_es']} (SISR) y "
-               f"{by['misr16']['eff_res_es']} (MISR 16 órbitas): la IA no inventa detalle real por debajo de ~10 m. "
+               f"{by['misr16']['eff_res_es']} (MISR 16 órbitas)"
+               + (f" y {by['sen2sr_lite']['eff_res_es']} con el modelo de la ESA (SEN2SRLite, frente a {nat_bic} de su bicúbica desde 10 m nativos, sin ganar en PSNR)" if "sen2sr_lite" in by else "")
+               + ": la IA no inventa detalle real por debajo de ~10 m. "
                f"La fusión con la PNOA anterior da {by['fusion_b23']['psnr_y']} dB frente a {by['pnoa_ancla']['psnr_y']} dB de la PNOA "
                f"sin más ({wins}/{len(rows)} casos mejores), y en las zonas que cambiaron {by['fusion_b23']['psnr_y_cambio']} dB "
                f"frente a {by['pnoa_ancla']['psnr_y_cambio']} dB (aún por debajo de Sentinel-2 solo, {by['bicubic']['psnr_y_cambio']} dB: "

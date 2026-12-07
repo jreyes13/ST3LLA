@@ -9,16 +9,15 @@ reescribe es *Estado de traspaso*. Protocolo completo en [`../AGENTS.md`](../AGE
 
 ## Estado de traspaso (reescribir al final de cada sesión)
 
-- **Última actualización:** 2026-12-06 15:20 · Claude
-- **Rama / commit base:** rama `st3lla-fusion-honesta` (3 commits sobre `main` @ `2e7c196`: estructura, evaluación/fusión, pipeline/web). Sin push, sin fusionar con `main` y sin desplegar.
-- **Qué funciona:** banco de pruebas (`evaluate.py`, 21 casos en caché), `loso_change_gate.py`, `fusion_runtime.py` (fusión para cualquier captura) integrado en `stage2` y `custom`; `build_web_eval.py`. Web local (`app.html`, `index.html`) con métricas medidas y etiquetas honestas, verificada en navegador.
-- **Qué se sabe ya:** solo con Sentinel-2 el límite medido es ≈10,6 m (FRC). La fusión B-23 (PNOA anterior + S2 con puerta logística) da 18,54 dB frente a 18,18 de la PNOA sola, 19/21 casos en pueblos no vistos; más datos no mejoran a B-21. La puerta detecta ~la mitad del cambio real.
-- **Qué no está validado:** la puerta en obras: en **Madring falla** (H-14), tapa parte del circuito. Las capturas de invierno se comparan con un verano del año del ancla.
-- **Siguiente paso recomendado:** `B-24` (puerta para obras: SWIR/BSI/NDBI y etiquetas de obras con PNOA antes/después). Antes, que jreyes13 revise y decida commit y despliegue.
-- **Regla para no hacer trampas:** validar siempre en sitios no vistos (LOSO); reglas de selección fijadas antes de ver la prueba.
+- **Última actualización:** 2026-12-07 09:15 · Claude
+- **Rama / commit base:** `main` @ `220d182` (en GitHub y desplegado el 2026-12-07). Trabajo de B-24 y OpenSR **sin commitear ni desplegar**.
+- **Qué funciona:** todo lo anterior + `b24_obras_gate.py` (12 sitios, 36 casos en caché, SWIR en caché) y `opensr_eval.py` (SEN2SRLite en `.venv-opensr`).
+- **Qué se sabe ya:** con Sentinel-2 solo no hay detalle real por debajo de ~9-10 m, ni con nuestras redes ni con el modelo de la ESA (SEN2SRLite: 0/21 casos por encima de la bicúbica). La fusión con la PNOA anterior es lo único que gana (18,54 frente a 18,18 dB). La puerta funciona en obras de superficie (exhaustividad 0,57) y SWIR no la mejora.
+- **Qué no está validado:** cambios lineales finos (pista de Madring, H-14 → B-25). Las imágenes desplegadas de Madring/A-11 se hicieron con la puerta B-23; la de producción es ahora la de B-24 (casi idéntica).
+- **Siguiente paso recomendado:** B-25 (cambios lineales) o los casos 1 y 3 (cosechas B-05/B-06, café B-10). Antes, commit y, si jreyes13 quiere, despliegue (la web local añade la fila de la ESA y la nota de Madring corregida).
+- **Regla para no hacer trampas:** validar en sitios no vistos (LOSO); reglas de selección fijadas antes de ver la prueba.
 - **No tocar sin avisar:** rutas de `scripts/copernicus/` y `data/st3lla_sr/` (Control Panel de WINE3ai). Despliegue solo con permiso explícito de jreyes13.
-- **Copias de seguridad de esta sesión** (por si hay que revertir el master JSON o la web): estaban en el scratchpad temporal de Claude; usa `git diff` / `git checkout` sobre `data/st3lla_sr/st3lla_master_data.json`, `data/st3lla_sr_bundle.js`, `app.html`, `index.html`.
-- **Preguntas abiertas para jreyes13:** ¿desplegar ya la web honesta?; segmentos A-11 de interés; obras extra (idealmente con PNOA antes y después, para entrenar B-24); zonas de café concretas.
+- **Preguntas abiertas para jreyes13:** carreteras o pistas nuevas con PNOA antes y después (para B-25); zonas de café concretas; datos de producción por municipio.
 
 ---
 
@@ -152,4 +151,27 @@ reescribe es *Estado de traspaso*. Protocolo completo en [`../AGENTS.md`](../AGE
 - **Problemas / dudas:** H-14 (Madring); la puerta deja ~la mitad del cambio sin detectar.
 - **Commit(s):** rama `st3lla-fusion-honesta` (`087d35b`, `b80b51e` y el commit de pipeline/web). **Sin desplegar.**
 - **Siguiente paso:** B-24; revisión de jreyes13 → commit → despliegue con permiso.
+
+### 2026-12-07 · Claude · Despliegue de la web honesta
+- **Objetivo:** publicar la web con métricas medidas (B-01, B-04, B-22), con permiso explícito de jreyes13.
+- **Backlog:** B-01, B-04 y B-22: hecho en local → desplegado.
+- **Cambios:** `scripts/deploy_st3lla.sh` (rsync de index.html, app.html, README.md, assets, data). `main` @ `220d182` subido a GitHub por jreyes13 desde GitHub Desktop.
+- **Resultados / métricas:** verificado por HTTP que index.html, app.html, el bundle (`honest_eval`) y las fusiones responden 200, y que ya no aparecen SSIM 0,878 ni «Nyquist ~2.5».
+- **Commit(s):** esta entrada, sin commit.
+- **Siguiente paso:** B-24 (puerta de cambio para obras, H-14).
+
+### 2026-12-07 09:15 · Claude · B-24 (puerta con obras reales) y banco externo ESA OpenSR
+- **Objetivo:** arreglar H-14 (Madring) y comparar con lo que hace la ESA en super-resolución de Sentinel-2.
+- **Backlog:** B-24 pendiente → hecho v1; B-25 nuevo (siguiente).
+- **Cambios:**
+  - `scripts/copernicus/evaluate.py`: sitios `OBRAS` (5 obras) y `prep["shifts"]` (registro para leer más bandas).
+  - `scripts/copernicus/fusion.py`: `swir_features` (13 rasgos SWIR/BSI/NDBI/cambio absoluto).
+  - `scripts/copernicus/b24_obras_gate.py` (nuevo), `scripts/copernicus/opensr_eval.py` (nuevo), `train_change_gate.py` (nombres de rasgos SWIR).
+  - `scripts/copernicus/build_web_eval.py`: fila SEN2SRLite en `honest_eval`; `app.html`: nota de Madring corregida (cambio lineal fino).
+  - `data/st3lla_sr/models/change_gate_prod.json` reentrenado (A, 36 casos); copia `change_gate_prod_b23.json`.
+  - `.gitignore`: `.venv-opensr/`, `data/st3lla_sr/opensr_models/`. Python 3.11 instalado con Homebrew.
+- **Resultados / métricas:** obras (15 casos, sitio no visto): B-23 19,00 dB frente a 18,35 de la PNOA y 18,63 de la bicúbica; exhaustividad de la puerta 0,57. SWIR −0,02 dB (rechazado). SEN2SRLite: 17,52 dB frente a 17,54 de la bicúbica nativa (0/21), FRC 8,7 frente a 9,2 m.
+- **Decisiones:** variante A (regla fijada); H-14 pasa a "cambio lineal fino" (B-25).
+- **Commit(s):** sin commit. **Sin desplegar.**
+- **Siguiente paso:** B-25 o casos 1/3.
 
