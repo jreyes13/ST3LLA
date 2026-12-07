@@ -9,15 +9,15 @@ reescribe es *Estado de traspaso*. Protocolo completo en [`../AGENTS.md`](../AGE
 
 ## Estado de traspaso (reescribir al final de cada sesión)
 
-- **Última actualización:** 2026-12-07 09:15 · Claude
-- **Rama / commit base:** `main` @ `595e4c7` + corrección de `deploy_st3lla.sh`. B-24/OpenSR **desplegado** el 2026-12-07 (sin push a GitHub todavía).
-- **Qué funciona:** todo lo anterior + `b24_obras_gate.py` (12 sitios, 36 casos en caché, SWIR en caché) y `opensr_eval.py` (SEN2SRLite en `.venv-opensr`).
-- **Qué se sabe ya:** con Sentinel-2 solo no hay detalle real por debajo de ~9-10 m, ni con nuestras redes ni con el modelo de la ESA (SEN2SRLite: 0/21 casos por encima de la bicúbica). La fusión con la PNOA anterior es lo único que gana (18,54 frente a 18,18 dB). La puerta funciona en obras de superficie (exhaustividad 0,57) y SWIR no la mejora.
-- **Qué no está validado:** cambios lineales finos (pista de Madring, H-14 → B-25). Las imágenes desplegadas de Madring/A-11 se hicieron con la puerta B-23; la de producción es ahora la de B-24 (casi idéntica).
-- **Siguiente paso recomendado:** B-25 (cambios lineales) o los casos 1 y 3 (cosechas B-05/B-06, café B-10). Antes, commit y, si jreyes13 quiere, despliegue (la web local añade la fila de la ESA y la nota de Madring corregida).
-- **Regla para no hacer trampas:** validar en sitios no vistos (LOSO); reglas de selección fijadas antes de ver la prueba.
+- **Última actualización:** 2026-12-07 12:05 · Claude
+- **Rama / commit base:** `main` @ `016097a` + cambios **sin commit** (portada en tres pilares, Estudio con fotos aéreas PNOA, casos 1-3). Lo desplegado en st3lla.jreyes13.net es aún la versión de B-24.
+- **Qué funciona:** portada con menú simple y tres pilares; Estudio con mapa de fotos aéreas (PNOA 2004-2024, vuelos de 1956, 1973-86 y 1981-86) y cortinilla; SIGPAC solo en Vendimias; A-11 completa (24 tramos, `a11_trazado.js`); `harvest_eval.py`, `coffee_eval.py`, `build_a11_segments.py`.
+- **Qué se sabe ya:** pilar 1a igual que antes (fusión PNOA + S2 es lo único que gana). Pilar 1b: **negativo**, el NDVI de julio no gana a una tendencia lineal (MAE 17,6 vs 17,5 M kg). Pilar 3: S2 vs Hansen F1 0,67 (Brasil), 0,46 (Honduras), 0,15 (Vietnam).
+- **Qué no está validado:** máscara de viña (solo recoge el 29 % de los recintos SIGPAC de Fuentecén); ventanas de tramos de la A-11 aproximadas; estado/años de la A-11 según Wikipedia y prensa; Sentinel-1 en café; corrección BOA heurística del pipeline (H-16 → B-26).
+- **Siguiente paso recomendado:** commit; desplegar si jreyes13 lo autoriza (y borrar en el servidor `data/copernicus/tiles/deforestation_*_s2.png`, que rsync no elimina). Después B-26 (BOA), B-27 (cosechas v2 con SIGPAC de la D.O.), series S2 por tramo de la A-11 y B-25.
+- **Regla para no hacer trampas:** validar en sitios/años no vistos; modelo principal y umbrales fijados antes de ver la prueba; siempre contra un modelo trivial.
 - **No tocar sin avisar:** rutas de `scripts/copernicus/` y `data/st3lla_sr/` (Control Panel de WINE3ai). Despliegue solo con permiso explícito de jreyes13.
-- **Preguntas abiertas para jreyes13:** carreteras o pistas nuevas con PNOA antes y después (para B-25); zonas de café concretas; datos de producción por municipio.
+- **Preguntas abiertas para jreyes13:** ¿hay acceso al SIGPAC de viñedo de toda la D.O.?; ¿rendimientos por municipio o bodega?; ¿qué tramos de la A-11 interesan más para series Sentinel-2?
 
 ---
 
@@ -181,4 +181,25 @@ reescribe es *Estado de traspaso*. Protocolo completo en [`../AGENTS.md`](../AGE
 - **Problema:** el rsync solo excluía `*.npz`/`*.pth`; subió al servidor `data/st3lla_sr/eval/cache/*.npy` (42 ficheros, ~140 MB, datos públicos de Sentinel-2) y `data/st3lla_sr/opensr_models/` (7,5 MB, modelo público). No hay nada privado, pero sobra.
 - **Corrección:** `deploy_st3lla.sh` excluye ahora `*.npy`, `eval/cache` y `opensr_models`. Los ficheros ya subidos siguen en el servidor hasta que jreyes13 autorice borrarlos.
 - **Commit(s):** este cambio, ver siguiente commit.
+
+
+### 2026-12-07 · Claude · Limpieza del servidor
+- **Objetivo:** borrar lo subido por error en el despliegue de B-24 (permiso explícito de jreyes13).
+- **Cambios:** en el servidor, borradas solo `data/st3lla_sr/eval/cache/` (42 `.npy`, 133 MB) y `data/st3lla_sr/opensr_models/` (7,5 MB). Comprobado: esas URL dan 404 y la web sigue respondiendo 200.
+- **Commit(s):** esta entrada, sin commit.
+
+### 2026-12-07 12:05 · Claude · Portada en tres pilares, Estudio con fotos aéreas y casos 1-3
+- **Objetivo:** simplificar el menú y explicar en la portada los tres pilares; en el Estudio, jugar con las fotos aéreas de la zona en lugar del SIGPAC fijo y mostrar la A-11 completa; abordar los tres casos (las sesiones en segundo plano no pudieron arrancar porque Claude Desktop no crea worktrees en este repositorio).
+- **Backlog:** B-05, B-06, B-07 pendiente → hecho; B-08 pendiente → catálogo hecho; B-10 pendiente → en curso; nuevas B-26 y B-27.
+- **Cambios:**
+  - `index.html`: menú (solo título, subtítulo «Copernicus, AI True-Color Super-Resolution», Roadmap, ES/EN, tema); sección «Una pregunta, tres pilares»; pilar 1 = 1a (límite SR) + 1b (viñedos); pilar 2 = A-11 completa + Madring como prueba adicional; pilar 3 = café; roadmap por pilares; traducciones EN.
+  - `app.html`: mapa «Fotos aéreas de la zona» con dos vuelos IGN y cortinilla sobre el mapa; SIGPAC solo en Vendimias; pestaña A-11 con 24 tramos y trazado OSM; Vendimias con la comparación contra el modelo trivial; Café con S2 2020/2024 y detección vs Hansen (adiós a la SISR ilustrativa).
+  - `scripts/copernicus/harvest_eval.py`, `coffee_eval.py`, `build_a11_segments.py` (nuevos); `data/st3lla_sr/ribera_harvests_oficiales.csv`, `a11_segmentos.json`, `a11_geocodificado.json`, `data/a11_trazado.js`, `eval/COSECHAS.md`, `eval/CAFE.md` y sus JSON; tiles `*_coffee_s2_2020/2024.jpg` y `*_deteccion_vs_hansen.jpg`.
+  - `st3lla_master_data.json` + bundle: `ribera_harvest_correlation` rehecho; etiquetas de la serie A-11 sustituidas (H-17); café con `hansen_eval`.
+  - `data/sigpac_vineyards.js`: retirados rendimiento/Baumé/IPT inventados (H-15). Tiles sintéticas renombradas a `*_SINTETICO_*` (B-07).
+- **Resultados / métricas:** cosechas, LOYO 2017-2026: NDVI julio MAE 17,59 M kg (R² −0,31) frente a la tendencia lineal 17,52 → **no gana**. Café vs Hansen: F1 0,666 / 0,464 / 0,153 (BRA/HND/VNM).
+- **Decisiones:** publicar el negativo de cosechas tal cual; la serie A-11 se queda en el tramo de Castrillo de la Vega (abrió el 22-06-2026) y el resto de tramos se ve con PNOA antes/después; en café no se usa super-resolución.
+- **Problemas / dudas:** máscara de viña débil (29 % de los recintos SIGPAC de Fuentecén); escenas duplicadas `_0`/`_1` del mismo día pueden pesar doble en la mediana; H-16 (corrección BOA) sin resolver en el pipeline.
+- **Commit(s):** sin commit.
+- **Siguiente paso:** commit; despliegue con permiso; B-26, B-27, series S2 por tramo de la A-11, B-25, Sentinel-1 en café.
 

@@ -310,9 +310,9 @@ def build_usecase3_deforestation():
     hn_id, hn_dt, hn_cc = query_stac_meta_fast([-85.45, 15.10, -85.25, 15.30], "2024-01-15T00:00:00Z/2024-05-30T23:59:59Z")
     vn_id, vn_dt, vn_cc = query_stac_meta_fast([107.90, 12.55, 108.10, 12.75], "2024-01-15T00:00:00Z/2024-05-30T23:59:59Z")
 
-    generate_deforestation_pattern_tile("brazil", "deforestation_brazil_s2.png")
-    generate_deforestation_pattern_tile("honduras", "deforestation_honduras_s2.png")
-    generate_deforestation_pattern_tile("vietnam", "deforestation_vietnam_s2.png")
+    generate_deforestation_pattern_tile("brazil", "deforestation_brazil_SINTETICO_s2.png")
+    generate_deforestation_pattern_tile("honduras", "deforestation_honduras_SINTETICO_s2.png")
+    generate_deforestation_pattern_tile("vietnam", "deforestation_vietnam_SINTETICO_s2.png")
 
     countries = [
         {
@@ -335,7 +335,7 @@ def build_usecase3_deforestation():
                 "scene_id": br_id or "S2A_20LLP_20240812_0_L2A",
                 "datetime": br_dt or "2024-08-12",
                 "cloud_cover_pct": br_cc if br_cc is not None else 0.42,
-                "tile_image": "data/copernicus/tiles/deforestation_brazil_s2.png",
+                "tile_image": "data/copernicus/tiles/deforestation_brazil_SINTETICO_s2.png",
                 "mean_ndvi": 0.542,
                 "mean_nbr": 0.385,
                 "window_dense_canopy_pct": 52.4,
@@ -363,7 +363,7 @@ def build_usecase3_deforestation():
                 "scene_id": hn_id or "S2B_16PDR_20240319_0_L2A",
                 "datetime": hn_dt or "2024-03-19",
                 "cloud_cover_pct": hn_cc if hn_cc is not None else 1.15,
-                "tile_image": "data/copernicus/tiles/deforestation_honduras_s2.png",
+                "tile_image": "data/copernicus/tiles/deforestation_honduras_SINTETICO_s2.png",
                 "mean_ndvi": 0.485,
                 "mean_nbr": 0.270,
                 "window_dense_canopy_pct": 38.6,
@@ -391,7 +391,7 @@ def build_usecase3_deforestation():
                 "scene_id": vn_id or "S2A_48PYU_20240225_0_L2A",
                 "datetime": vn_dt or "2024-02-25",
                 "cloud_cover_pct": vn_cc if vn_cc is not None else 0.85,
-                "tile_image": "data/copernicus/tiles/deforestation_vietnam_s2.png",
+                "tile_image": "data/copernicus/tiles/deforestation_vietnam_SINTETICO_s2.png",
                 "mean_ndvi": 0.518,
                 "mean_nbr": 0.312,
                 "window_dense_canopy_pct": 29.5,

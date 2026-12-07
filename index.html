@@ -132,20 +132,14 @@
             <div class="text-xl font-black tracking-wider font-mono flex items-baseline">
               <span class="text-[#B9995D]">ST3</span><span class="text-[#738AAD]">LLA</span>
             </div>
-            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-mono" data-i18n="nav_sub">Copernicus Sentinel-2 · AI True-Color Super-Resolution</div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-mono" data-i18n="nav_sub">Copernicus, AI True-Color Super-Resolution</div>
           </div>
         </a>
       </div>
 
-      <nav class="hidden lg:flex items-center gap-6 text-xs font-mono uppercase tracking-wider">
-        <a href="#fuentecen-core" class="text-slate-300 hover:text-[#B9995D] transition" data-i18n="nav_1">1. Fuentecén &amp; Límite IA</a>
-        <a href="#infrastructure" class="text-slate-300 hover:text-[#738AAD] transition" data-i18n="nav_2">2. A-11 &amp; Madring F1</a>
-        <a href="#harvests" class="text-slate-300 hover:text-[#809A7F] transition" data-i18n="nav_3">3. Vendimias Reales</a>
-        <a href="#coffee-annex" class="text-slate-300 hover:text-amber-300 transition" data-i18n="nav_4">Anexo: Café</a>
-        <a href="#roadmap" class="text-slate-300 hover:text-cyan-300 transition">Roadmap</a>
-      </nav>
 
       <div class="flex items-center gap-2.5">
+        <a href="#roadmap" class="hidden sm:inline-block px-3 py-2 text-xs font-mono uppercase tracking-wider text-slate-300 hover:text-cyan-300 transition">Roadmap</a>
         <a href="app.html" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#B9995D] to-[#9A7B42] text-slate-950 font-extrabold text-xs font-mono shadow-lg hover:brightness-110 transition flex items-center gap-2">
           <i class="fa-solid fa-sliders"></i>
           <span data-i18n="btn_open_studio">Abrir Estudio Cortinillas</span>
@@ -177,7 +171,7 @@
             Buscando el límite físico de la Inteligencia Artificial: de píxeles satelitales de 10 metros en Sentinel-2 a fotografía True-Color en Super-Resolución.
           </p>
           <p class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-3xl mx-auto" data-i18n="hero_desc">
-            Partiendo de <strong>Fuentecén (Ribera del Duero)</strong> como laboratorio de calibración, ST3LLA entrena redes neuronales profundas (<code>RRDB-SRNet8x</code>) y algoritmos de correlación guiada y mide sin trampas cuánto detalle real se puede sacar de Copernicus (cada 5 días): con Sentinel-2 solo, unos 10 m; con una ortofoto PNOA anterior, 25 cm donde el terreno no ha cambiado. Lo aplicamos después a obras rápidas sin Google Maps (<strong>Autovía A-11</strong> y el circuito de F1 <strong>Madring</strong>) y al análisis de las <strong>cosechas reales de uva (2017–2026)</strong>.
+            Cruzamos la foto aérea real (PNOA) con Copernicus Sentinel-2 y medimos, sin trampas, cuánto detalle verdadero se puede sacar. Sentinel-2 solo da unos 10 m; con una PNOA anterior se llega a 25 cm allí donde el terreno no ha cambiado. Tres pilares: <strong>Fuentecén y los viñedos de la Ribera del Duero</strong>, <strong>las obras de la Autovía del Duero (A-11) y Madring</strong> y <strong>la deforestación del café</strong>.
           </p>
         </div>
 
@@ -192,8 +186,8 @@
           <button class="preset-btn" data-left="data/st3lla_sr/tiles/madring_mar2025_raw10m.png" data-right="data/st3lla_sr/tiles/madring_sep2026_raw10m.png" data-llbl="◀ Madring Marzo 2025 (Solar Valdebebas Pre-Obras)" data-rlbl="Madring Sept 2026 (Circuito F1 & La Monumental Construidos) ▶">
             3. Circuito F1 Madring: Pre-Obras 2025 ↔ GP España 2026
           </button>
-          <button class="preset-btn" data-left="data/st3lla_sr/tiles/a11_2017_raw10m.png" data-right="data/st3lla_sr/tiles/a11_2026_raw10m.png" data-llbl="◀ Corredor Ribera 2017 (Parcelas Agrícolas)" data-rlbl="Autovía del Duero A-11 en 2026 (Doble Calzada) ▶">
-            4. Autovía A-11: Campos 2017 ↔ Autovía 2026
+          <button class="preset-btn" data-left="data/st3lla_sr/tiles/a11_2017_raw10m.png" data-right="data/st3lla_sr/tiles/a11_2026_raw10m.png" data-llbl="◀ A-11, Castrillo de la Vega · Sentinel-2 sept. 2017" data-rlbl="A-11, Castrillo de la Vega · Sentinel-2 sept. 2026 ▶">
+            4. Autovía A-11 (tramo de Castrillo de la Vega): 2017 ↔ 2026
           </button>
         </div>
 
@@ -221,16 +215,43 @@
       </div>
     </section>
 
-    <!-- ================= 1. FUENTECÉN & EL LÍMITE DE LA IA ================= -->
-    <section id="fuentecen-core" class="py-20 border-b border-white/10 max-w-7xl mx-auto px-6">
-      <div class="max-w-3xl mb-12">
-        <div class="text-xs font-mono uppercase tracking-widest text-[#B9995D] font-bold mb-2" data-i18n="s1_tag">Caso Central · Laboratorio de Calibración en Burgos</div>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-3" data-i18n="s1_title">1. Fuentecén: Cómo correlacionar una foto real con Sentinel-2 (y dónde choca la IA)</h2>
-        <p class="text-slate-400 text-sm sm:text-base leading-relaxed" data-i18n="s1_desc">
-          En una imagen True-Color de Sentinel-2 cada píxel mide <strong>10×10 metros</strong>: una casa entera de Fuentecén es un único cuadrado borroso y las hileras de viña desaparecen. Para transformar ese mosaico grueso en una imagen de super-alta resolución entrenamos 3 niveles progresivos en GPU y medimos sin trampas dónde está el techo físico:
+    <!-- ================= LOS TRES PILARES ================= -->
+    <section id="pilares" class="py-16 border-b border-white/10 max-w-7xl mx-auto px-6">
+      <div class="max-w-3xl mb-10">
+        <div class="text-xs font-mono uppercase tracking-widest text-[#738AAD] font-bold mb-2" data-i18n="p_tag">Qué es ST3LLA</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-3" data-i18n="p_title">Una pregunta, tres pilares</h2>
+        <p class="text-slate-400 text-sm sm:text-base leading-relaxed" data-i18n="p_desc">
+          ¿Hasta dónde llega de verdad la IA cuando se cruza la foto aérea real (PNOA, 25 cm, cada 2-3 años) con Copernicus Sentinel-2 (10 m, cada 5 días)? Lo medimos primero en un pueblo que conocemos al detalle y luego lo llevamos a tres problemas reales. Todo se puede explorar en el <strong>Estudio de Cortinillas</strong>.
         </p>
       </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <a href="#fuentecen-core" class="st-card rounded-2xl p-6 border-t-4 border-t-[#B9995D] hover:brightness-110 transition block">
+          <div class="text-xs font-mono text-[#B9995D] font-bold mb-2">PILAR 1 · RIBERA DEL DUERO</div>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="p1_t">🍇 Fuentecén y los viñedos de la Ribera</h3>
+          <p class="text-slate-300 text-sm leading-relaxed" data-i18n="p1_d"><strong>1a.</strong> ¿Cuánto detalle real se saca de Sentinel-2? Super-resolución medida contra la PNOA en Fuentecén. <strong>1b.</strong> Con ese límite claro, ¿qué dicen los viñedos de la D.O. vistos a 10 m año a año? Vigor de la viña frente a los kilos oficiales de cada vendimia.</p>
+        </a>
+        <a href="#infrastructure" class="st-card rounded-2xl p-6 border-t-4 border-t-[#738AAD] hover:brightness-110 transition block">
+          <div class="text-xs font-mono text-blue-300 font-bold mb-2">PILAR 2 · OBRAS Y URBANISMO</div>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="p2_t">🛣️ La Autovía del Duero (A-11) y Madring</h3>
+          <p class="text-slate-300 text-sm leading-relaxed" data-i18n="p2_d">Seguir obras donde la foto aérea llega tarde: la A-11 de Soria a la frontera portuguesa, tramo a tramo y durante muchos años, y una prueba extrema, el circuito de F1 Madring, construido en 16 meses.</p>
+        </a>
+        <a href="#coffee-annex" class="st-card rounded-2xl p-6 border-t-4 border-t-amber-500 hover:brightness-110 transition block">
+          <div class="text-xs font-mono text-amber-300 font-bold mb-2">PILAR 3 · TRÓPICO</div>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="p3_t">☕ Deforestación y café</h3>
+          <p class="text-slate-300 text-sm leading-relaxed" data-i18n="p3_d">Otro cantar: sin PNOA y con nubes casi todo el año. Sentinel-2 a su resolución nativa, validado contra el mapa global de pérdida de bosque de Hansen, en Brasil, Vietnam y Honduras.</p>
+        </a>
+      </div>
+    </section>
 
+    <!-- ================= PILAR 1 · FUENTECÉN Y RIBERA DEL DUERO ================= -->
+    <section id="fuentecen-core" class="py-20 border-b border-white/10 max-w-7xl mx-auto px-6">
+      <div class="max-w-3xl mb-12">
+        <div class="text-xs font-mono uppercase tracking-widest text-[#B9995D] font-bold mb-2" data-i18n="s1_tag">Pilar 1 · 1a · El laboratorio de Fuentecén (Burgos)</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-3" data-i18n="s1_title">1a. ¿Cuánto detalle real se puede sacar de Sentinel-2?</h2>
+        <p class="text-slate-400 text-sm sm:text-base leading-relaxed" data-i18n="s1_desc">
+          En Sentinel-2 cada píxel mide <strong>10×10 m</strong>: una casa de Fuentecén es un cuadrado borroso y las hileras de viña desaparecen. Probamos tres formas de subir la resolución y las puntuamos contra una foto aérea PNOA de <em>otro</em> año, en pueblos que el modelo no ha visto (21 casos). La conclusión: la IA sola no inventa detalle real; lo que sí funciona es reutilizar la PNOA anterior donde nada ha cambiado.
+        </p>
+      </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
         <div class="st-card rounded-2xl p-7 flex flex-col justify-between">
           <div>
@@ -271,149 +292,141 @@
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- ================= 2. OBRAS RÁPIDAS: AUTOVÍA A-11 Y CIRCUITO F1 MADRING ================= -->
-    <section id="infrastructure" class="py-20 border-b border-white/10 bg-[#0a0f1a]">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="max-w-3xl mb-12">
-          <div class="text-xs font-mono uppercase tracking-widest text-[#738AAD] font-bold mb-2" data-i18n="s2_tag">Segundo Caso de Uso · Donde Google Maps No Tiene Histórico</div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-3" data-i18n="s2_title">2. Evolución de Grandes Obras: Autovía del Duero (A-11) y Circuito F1 Madring</h2>
-          <p class="text-slate-400 text-sm sm:text-base leading-relaxed" data-i18n="s2_desc">
-            Google Maps y los vuelos fotogramétricos nacionales solo actualizan sus imágenes cada varios años. Con Sentinel-2 pasando cada 5 días y nuestro motor de Super-Resolución True-Color podemos reconstruir el avance real de obras lineales y circuitos construidos en tiempo récord:
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <!-- Madring F1 Card -->
-          <div class="st-card rounded-3xl overflow-hidden flex flex-col justify-between">
-            <div class="grid grid-cols-2 h-56 border-b border-white/10">
-              <div class="relative">
-                <img src="data/st3lla_sr/tiles/madring_mar2025_raw10m.png" alt="Madring Marzo 2025" class="w-full h-full object-cover border-r border-black/50">
-                <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-slate-200">Marzo 2025 (Pre-Obras)</span>
-              </div>
-              <div class="relative">
-                <img src="data/st3lla_sr/tiles/madring_sep2026_raw10m.png" alt="Madring Septiembre 2026" class="w-full h-full object-cover">
-                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-[#B9995D] font-bold">Sept 2026 (GP España F1)</span>
-              </div>
-            </div>
-            <div class="p-7">
-              <div class="text-xs font-mono text-[#B9995D] font-bold mb-1">OBRA RÉCORD EN 16 MESES · IFEMA – VALDEBEBAS</div>
-              <h3 class="text-2xl font-bold text-white mb-2" data-i18n="mad_t">🏎️ Circuito de Fórmula 1 «Madring» (2025–2026)</h3>
-              <p class="text-slate-300 text-sm leading-relaxed mb-5" data-i18n="mad_d">
-                Iniciado el 25 de abril de 2025 e inaugurado en el GP de España del 11–13 de septiembre de 2026. Cada fotograma usa la ortofoto PNOA anterior donde nada ha cambiado (pabellones de IFEMA, Valdebebas) y Sentinel-2 a 10 m donde está la obra: el trazado nuevo se ve a la resolución real del satélite, sin detalle inventado.
-              </p>
-              <a href="app.html?tab=madring" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#B9995D] text-slate-950 font-mono text-xs font-extrabold hover:brightness-110 transition">
-                <i class="fa-solid fa-sliders"></i> <span data-i18n="mad_btn">Abrir Cortinilla de las 4 Fases de Madring →</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Autovía A-11 Card -->
-          <div class="st-card rounded-3xl overflow-hidden flex flex-col justify-between">
-            <div class="grid grid-cols-2 h-56 border-b border-white/10">
-              <div class="relative">
-                <img src="data/st3lla_sr/tiles/a11_2017_raw10m.png" alt="A-11 2017" class="w-full h-full object-cover border-r border-black/50">
-                <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-slate-200">2017 (Parcelas Previas)</span>
-              </div>
-              <div class="relative">
-                <img src="data/st3lla_sr/tiles/a11_2026_raw10m.png" alt="A-11 2026" class="w-full h-full object-cover">
-                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-blue-300 font-bold">2026 (Autovía A-11 Abierta)</span>
-              </div>
-            </div>
-            <div class="p-7">
-              <div class="text-xs font-mono text-blue-300 font-bold mb-1">INFRAESTRUCTURA LINEAL · RIBERA DEL DUERO</div>
-              <h3 class="text-2xl font-bold text-white mb-2" data-i18n="a11_t">🛣️ Construcción de la Autovía del Duero (A-11)</h3>
-              <p class="text-slate-300 text-sm leading-relaxed mb-5" data-i18n="a11_d">
-                Serie 2017 → 2026 con Sentinel-2: los viñedos y tierras de labor dan paso a los desmontes, los enlaces con la N-122 y el firme de la doble calzada. Lo que no ha cambiado se muestra con la PNOA anterior; la obra, a 10 m.
-              </p>
-              <a href="app.html?tab=a11" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#738AAD]/30 hover:bg-[#738AAD]/45 text-white border border-[#738AAD]/60 font-mono text-xs font-extrabold transition">
-                <i class="fa-solid fa-road"></i> <span data-i18n="a11_btn">Abrir Cortinilla Temporal de la A-11 →</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 3. COSECHAS REALES DE UVA (2017-2026) ================= -->
-    <section id="harvests" class="py-20 border-b border-white/10 max-w-7xl mx-auto px-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- 1b · viñedos -->
+      <div id="harvests" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mt-20">
         <div class="lg:col-span-6 space-y-4">
-          <div class="text-xs font-mono uppercase tracking-widest text-[#809A7F] font-bold" data-i18n="s3_tag">Tercer Caso de Uso · Datos Oficiales Consejo Regulador (2017–2026)</div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-white" data-i18n="s3_title">3. ¿Puede Copernicus predecir los kilos reales de uva cosechados cada año?</h2>
+          <div class="text-xs font-mono uppercase tracking-widest text-[#809A7F] font-bold" data-i18n="s3_tag">Pilar 1 · 1b · Los viñedos de la D.O. Ribera del Duero</div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white" data-i18n="s3_title">1b. ¿Anticipa Sentinel-2 la vendimia de cada año?</h2>
           <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="s3_desc">
-            Hemos cruzado las <strong>10 campañas oficiales de vendimia de la D.O. Ribera del Duero (2017–2026)</strong> —desde el mínimo histórico de <strong>55,26 millones de kg en 2017</strong> por la helada de San Marcos hasta el récord absoluto de <strong>129,56 M kg en 2025</strong> y los <strong>124,10 M kg de 2026</strong>— con 3 ventanas fenológicas anuales de Sentinel-2 (Mayo post-helada, Julio cuajado y Septiembre pre-vendimia).
+            Aquí no hace falta super-resolución: una parcela de viña tiene decenas de píxeles de 10 m. Medimos el vigor (NDVI) de la viña en <strong>7 pueblos de la Ribera burgalesa</strong> con todas las pasadas despejadas de Sentinel-2 en tres momentos del ciclo (mayo tras las heladas, julio en el cuajado, agosto antes de vendimiar) y lo comparamos con los kilos oficiales del Consejo Regulador de 2017 a 2026: desde el mínimo de <strong>55,2 M kg en 2017</strong> (helada de San Marcos) hasta los <strong>129,6 M kg de 2025</strong>.
           </p>
           <div class="grid grid-cols-3 gap-3 pt-2 font-mono">
             <div class="st-card p-4 rounded-xl">
-              <div class="text-xl font-black text-[#B9995D]">R² = 0.642</div>
-              <div class="text-[11px] text-slate-400">Varianza Explicada (10 años)</div>
+              <div class="text-xl font-black text-[#B9995D]">±17,6 M kg</div>
+              <div class="text-[11px] text-slate-400" data-i18n="s3_k1">Error con el vigor de julio (año no visto)</div>
             </div>
             <div class="st-card p-4 rounded-xl">
-              <div class="text-xl font-black text-emerald-400">129,56 M</div>
-              <div class="text-[11px] text-slate-400">Récord 2025 (Max MSAVI2)</div>
+              <div class="text-xl font-black text-slate-300">±17,5 M kg</div>
+              <div class="text-[11px] text-slate-400" data-i18n="s3_k2">Error de una simple tendencia lineal</div>
             </div>
             <div class="st-card p-4 rounded-xl">
-              <div class="text-xl font-black text-blue-300">±16,6 M kg</div>
-              <div class="text-[11px] text-slate-400">Error Ciego LOOCV</div>
+              <div class="text-xl font-black text-rose-300">No gana</div>
+              <div class="text-[11px] text-slate-400" data-i18n="s3_k3">Resultado negativo medido (10 años)</div>
             </div>
           </div>
           <p class="text-xs text-slate-400 leading-relaxed" data-i18n="s3_paradox">
-            <strong>Hallazgo clave (La paradoja hoja vs. racimo):</strong> En 2017 y 2025 el satélite clava el desplome y el récord, pero en años como 2024 (95,5 M kg tras heladas locales) la cepa rebrota en junio con mucha hoja verde estéril sin racimo, demostrando por qué correlacionar producción de fruto desde órbita exige separar vigor primaveral de biomasa de verano.
+            <strong>Lo que hemos medido.</strong> Con todas las pasadas despejadas de 10 campañas, el vigor de la viña en julio no anticipa los kilos mejor que una tendencia lineal. Los años de helada lo explican: en 2024 la cepa rebrotó con mucha hoja y poco racimo, el satélite vio el vigor más alto de la serie y la cosecha fue de las más bajas. Hace falta separar hoja de racimo (por ejemplo con el clima de la primavera) y una máscara de viña de toda la D.O. con el SIGPAC.
           </p>
           <div class="pt-2">
             <a href="app.html?tab=harvests" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-mono text-xs font-extrabold transition">
-              <i class="fa-solid fa-chart-column"></i> <span data-i18n="s3_btn">Explorar Serie Oficial 2017–2026 y Parcelas SIGPAC →</span>
+              <i class="fa-solid fa-chart-column"></i> <span data-i18n="s3_btn">Explorar la serie 2017–2026 en el Estudio →</span>
             </a>
           </div>
         </div>
 
         <div class="lg:col-span-6 st-card rounded-2xl p-6 overflow-x-auto">
-          <div class="text-xs font-mono font-bold text-slate-300 mb-3">D.O. RIBERA DEL DUERO · COSECHA REAL OFICIAL VS SEÑAL COPERNICUS</div>
+          <div class="text-xs font-mono font-bold text-slate-300 mb-3">D.O. RIBERA DEL DUERO · KILOS OFICIALES VS PREDICCIÓN SIN VER EL AÑO</div>
           <table class="w-full text-left font-mono text-xs">
             <thead>
               <tr class="border-b border-white/10 text-slate-400 text-[11px]">
-                <th class="py-2">Año</th>
-                <th class="py-2">Kilos Oficiales</th>
-                <th class="py-2">Rend. Real</th>
-                <th class="py-2">S2 Mayo</th>
-                <th class="py-2">S2 Julio</th>
-                <th class="py-2">Evento Clave</th>
+                <th class="py-2">Año</th><th class="py-2">Kilos oficiales</th><th class="py-2">NDVI julio</th><th class="py-2">Pred. NDVI</th><th class="py-2">Pred. tendencia</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-white/5 text-slate-200">
-              <tr><td class="py-1.5 font-bold text-rose-400">2017</td><td>55,26 M kg</td><td>2.452 kg/ha</td><td>0.220</td><td>0.229</td><td class="font-sans text-[11px] text-slate-400">Helada San Marcos</td></tr>
-              <tr><td class="py-1.5 font-bold">2018</td><td>125,44 M kg</td><td>5.408 kg/ha</td><td>0.285</td><td>0.268</td><td class="font-sans text-[11px] text-slate-400">Primavera húmeda</td></tr>
-              <tr><td class="py-1.5 font-bold">2019</td><td>96,53 M kg</td><td>4.074 kg/ha</td><td>0.245</td><td>0.212</td><td class="font-sans text-[11px] text-slate-400">Ciclo seco, baya pequeña</td></tr>
-              <tr><td class="py-1.5 font-bold">2020</td><td>123,19 M kg</td><td>5.123 kg/ha</td><td>0.280</td><td>0.244</td><td class="font-sans text-[11px] text-slate-400">Alto cuajado</td></tr>
-              <tr><td class="py-1.5 font-bold">2021</td><td>109,91 M kg</td><td>4.394 kg/ha</td><td>0.276</td><td>0.251</td><td class="font-sans text-[11px] text-slate-400">Equilibrio térmico</td></tr>
-              <tr><td class="py-1.5 font-bold">2022</td><td>105,03 M kg</td><td>4.020 kg/ha</td><td>0.268</td><td>0.217</td><td class="font-sans text-[11px] text-slate-400">Olas de calor extremas</td></tr>
-              <tr><td class="py-1.5 font-bold">2023</td><td>117,62 M kg</td><td>4.416 kg/ha</td><td>0.249</td><td>0.246</td><td class="font-sans text-[11px] text-slate-400">Lluvias fin de agosto</td></tr>
-              <tr><td class="py-1.5 font-bold text-amber-300">2024</td><td>95,50 M kg</td><td>3.529 kg/ha</td><td>0.285</td><td>0.260</td><td class="font-sans text-[11px] text-slate-400">Helada + rebrote foliar</td></tr>
-              <tr><td class="py-1.5 font-bold text-emerald-400">2025</td><td>129,56 M kg</td><td>4.774 kg/ha</td><td>0.297</td><td>0.279</td><td class="font-sans text-[11px] text-slate-400">Récord histórico D.O.</td></tr>
-              <tr><td class="py-1.5 font-bold">2026</td><td>124,10 M kg</td><td>4.561 kg/ha</td><td>0.265</td><td>0.243</td><td class="font-sans text-[11px] text-slate-400">2ª mayor cosecha</td></tr>
+              <tr><td class="py-1.5 font-bold">2017</td><td><a href="https://www.riberadelduero.es/sites/default/files/2025-12/INFORME%20VENDIMIA%202025_0.pdf" target="_blank" rel="noopener" class="hover:underline">55,2 M kg</a></td><td>0,284</td><td>106,3 M</td><td>110,3 M</td></tr>
+              <tr><td class="py-1.5 font-bold">2018</td><td><a href="https://www.riberadelduero.es/sites/default/files/2025-12/INFORME%20VENDIMIA%202025_0.pdf" target="_blank" rel="noopener" class="hover:underline">125,4 M kg</a></td><td>0,344</td><td>113,2 M</td><td>85,0 M</td></tr>
+              <tr><td class="py-1.5 font-bold">2019</td><td><a href="https://www.riberadelduero.es/sites/default/files/2025-12/INFORME%20VENDIMIA%202025_0.pdf" target="_blank" rel="noopener" class="hover:underline">96,5 M kg</a></td><td>0,294</td><td>91,3 M</td><td>99,3 M</td></tr>
+              <tr><td class="py-1.5 font-bold">2020</td><td><a href="https://www.riberadelduero.es/sites/default/files/2025-12/INFORME%20VENDIMIA%202025_0.pdf" target="_blank" rel="noopener" class="hover:underline">123,2 M kg</a></td><td>0,335</td><td>109,6 M</td><td>99,5 M</td></tr>
+              <tr><td class="py-1.5 font-bold">2021</td><td><a href="https://www.riberadelduero.es/sites/default/files/2025-12/INFORME%20VENDIMIA%202025_0.pdf" target="_blank" rel="noopener" class="hover:underline">109,9 M kg</a></td><td>0,336</td><td>111,2 M</td><td>105,9 M</td></tr>
+              <tr><td class="py-1.5 font-bold">2022</td><td><a href="https://www.riberadelduero.es/sites/default/files/2025-12/INFORME%20VENDIMIA%202025_0.pdf" target="_blank" rel="noopener" class="hover:underline">105,0 M kg</a></td><td>0,304</td><td>95,5 M</td><td>110,7 M</td></tr>
+              <tr><td class="py-1.5 font-bold">2023</td><td><a href="https://www.riberadelduero.es/sites/default/files/2025-12/INFORME%20VENDIMIA%202025_0.pdf" target="_blank" rel="noopener" class="hover:underline">117,6 M kg</a></td><td>0,317</td><td>101,0 M</td><td>113,3 M</td></tr>
+              <tr><td class="py-1.5 font-bold">2024</td><td><a href="https://www.riberadelduero.es/sites/default/files/2025-12/INFORME%20VENDIMIA%202025_0.pdf" target="_blank" rel="noopener" class="hover:underline">95,5 M kg</a></td><td>0,372</td><td>142,5 M</td><td>122,3 M</td></tr>
+              <tr><td class="py-1.5 font-bold">2025</td><td><a href="https://www.riberadelduero.es/sites/default/files/2025-12/INFORME%20VENDIMIA%202025_0.pdf" target="_blank" rel="noopener" class="hover:underline">129,6 M kg</a></td><td>0,372</td><td>126,3 M</td><td>118,7 M</td></tr>
+              <tr><td class="py-1.5 font-bold">2026 *</td><td><a href="https://www.vinetur.com/es/20261029110027/ribera-del-duero-reports-a-42-drop-in-its-2026-grape-harvest.html" target="_blank" rel="noopener" class="hover:underline">124,1 M kg</a></td><td>0,332</td><td>108,0 M</td><td>125,7 M</td></tr>
             </tbody>
           </table>
+          <p class="text-[11px] text-slate-500 mt-3" data-i18n="s3_table_note">Kilos: Consejo Regulador D.O.P. Ribera del Duero, Informe Vendimia 2025 (enlace en cada cifra). * 2026: cifra del Consejo citada por la prensa, provisional hasta el informe oficial. NDVI: mediana de todas las pasadas despejadas sobre una máscara de viña de 7 pueblos.</p>
         </div>
       </div>
     </section>
 
-    <!-- ================= 4. ANEXO ADICIONAL: CAFÉ & DEFORESTACIÓN + ROADMAP ================= -->
-    <section id="coffee-annex" class="py-16 border-b border-white/10 bg-[#0a0f1a]">
+    <!-- ================= PILAR 2 · OBRAS: A-11 Y MADRING ================= -->
+    <section id="infrastructure" class="py-20 border-b border-white/10 bg-[#0a0f1a]">
       <div class="max-w-7xl mx-auto px-6">
-        <div class="st-card rounded-3xl p-8 flex flex-col lg:flex-row items-center justify-between gap-8">
-          <div class="space-y-3 max-w-3xl">
-            <span class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 font-mono text-xs font-bold">CASO ADICIONAL («OTRO CANTAR») · FRONTERA DEL CAFÉ</span>
-            <h3 class="text-2xl sm:text-3xl font-extrabold text-white" data-i18n="cof_title">☕ Deforestación y Cultivo del Café: Brasil, Vietnam y Honduras</h3>
-            <p class="text-slate-300 text-sm leading-relaxed" data-i18n="cof_desc">
-              Un reto satelital completamente distinto: comparar el impacto de las grandes fincas mecanizadas a pleno sol de <strong>Brasil (#1 mundial)</strong> y el monocultivo intensivo de Robusta en <strong>Đắk Lắk, Vietnam (#2 mundial)</strong> frente al <strong>café Arábica de montaña bajo sombra en Honduras (#5 mundial)</strong>, combinando Super-Resolución True-Color con Radar Sentinel-1 para atravesar la nubosidad tropical.
-            </p>
-          </div>
-          <a href="app.html?tab=coffee" class="shrink-0 px-6 py-3.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-mono text-xs font-extrabold transition">
-            Abrir Anexo Cafetalero en el Estudio →
-          </a>
+        <div class="max-w-3xl mb-12">
+          <div class="text-xs font-mono uppercase tracking-widest text-[#738AAD] font-bold mb-2" data-i18n="s2_tag">Pilar 2 · Obras y desarrollo urbanístico</div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-3" data-i18n="s2_title">2. Ver las obras cuando la foto aérea todavía no ha pasado</h2>
+          <p class="text-slate-400 text-sm sm:text-base leading-relaxed" data-i18n="s2_desc">
+            La PNOA se vuela cada 2-3 años; Sentinel-2 pasa cada 5 días. Cada imagen combina la última PNOA donde el terreno no ha cambiado con Sentinel-2 a 10 m donde sí (una regresión decide cada píxel). En obras de superficie, como urbanizaciones y explanaciones, detecta el 57 % de lo que cambia; las líneas finas, de un píxel de ancho, todavía se le escapan.
+          </p>
         </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+          <!-- Autovía A-11 Card (principal) -->
+          <div class="lg:col-span-3 st-card rounded-3xl overflow-hidden flex flex-col justify-between">
+            <div class="grid grid-cols-2 h-56 border-b border-white/10">
+              <div class="relative">
+                <img src="data/st3lla_sr/tiles/a11_2017_raw10m.png" alt="A-11 2017" class="w-full h-full object-cover border-r border-black/50">
+                <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-slate-200">Sentinel-2 · sept. 2017</span>
+              </div>
+              <div class="relative">
+                <img src="data/st3lla_sr/tiles/a11_2026_raw10m.png" alt="A-11 2026" class="w-full h-full object-cover">
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-blue-300 font-bold">Sentinel-2 · sept. 2026</span>
+              </div>
+            </div>
+            <div class="p-7">
+              <div class="text-xs font-mono text-blue-300 font-bold mb-1">SORIA · ARANDA · VALLADOLID · TORDESILLAS · ZAMORA · PORTUGAL</div>
+              <h3 class="text-2xl font-bold text-white mb-2" data-i18n="a11_t">🛣️ La Autovía del Duero (A-11), de punta a punta</h3>
+              <p class="text-slate-300 text-sm leading-relaxed mb-5" data-i18n="a11_d">
+                La A-11 recorre el Duero desde Soria hasta la frontera portuguesa en San Martín del Pedroso, pasando por Aranda, Valladolid, Tordesillas y Zamora. Se ha construido a trozos durante muchos años, y hay tramos que siguen en obra. En el Estudio están sus 24 tramos (unos 375 km), cada uno con la foto aérea de antes y de después de la obra, y una serie Sentinel-2 2017-2026 del tramo de Castrillo de la Vega, abierto en junio de 2026.
+              </p>
+              <a href="app.html?tab=a11" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#738AAD]/30 hover:bg-[#738AAD]/45 text-white border border-[#738AAD]/60 font-mono text-xs font-extrabold transition">
+                <i class="fa-solid fa-road"></i> <span data-i18n="a11_btn">Abrir la A-11 en el Estudio →</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Madring F1 Card (prueba adicional) -->
+          <div class="lg:col-span-2 st-card rounded-3xl overflow-hidden flex flex-col justify-between">
+            <div class="grid grid-cols-2 h-40 border-b border-white/10">
+              <div class="relative">
+                <img src="data/st3lla_sr/tiles/madring_mar2025_raw10m.png" alt="Madring marzo 2025" class="w-full h-full object-cover border-r border-black/50">
+                <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-slate-200">Marzo 2025</span>
+              </div>
+              <div class="relative">
+                <img src="data/st3lla_sr/tiles/madring_sep2026_raw10m.png" alt="Madring septiembre 2026" class="w-full h-full object-cover">
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-[#B9995D] font-bold">Sept. 2026</span>
+              </div>
+            </div>
+            <div class="p-7">
+              <div class="text-xs font-mono text-[#B9995D] font-bold mb-1" data-i18n="mad_tag">PRUEBA ADICIONAL · IFEMA – VALDEBEBAS</div>
+              <h3 class="text-xl font-bold text-white mb-2" data-i18n="mad_t">🏎️ Circuito de F1 «Madring» (2025–2026)</h3>
+              <p class="text-slate-300 text-sm leading-relaxed mb-5" data-i18n="mad_d">
+                Obra récord: de abril de 2025 al GP de España de septiembre de 2026. Es la prueba más dura para el método: la pista mide 12-15 m de ancho, más o menos un píxel de Sentinel-2, y la puerta de cambio no la detecta entera. Lo enseñamos tal cual, como límite medido.
+              </p>
+              <a href="app.html?tab=madring" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#B9995D] text-slate-950 font-mono text-xs font-extrabold hover:brightness-110 transition">
+                <i class="fa-solid fa-sliders"></i> <span data-i18n="mad_btn">Abrir Madring en el Estudio →</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PILAR 3 · DEFORESTACIÓN Y CAFÉ ================= -->
+    <section id="coffee-annex" class="py-16 border-b border-white/10 max-w-7xl mx-auto px-6">
+      <div class="st-card rounded-3xl p-8 flex flex-col lg:flex-row items-center justify-between gap-8">
+        <div class="space-y-3 max-w-3xl">
+          <span class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 font-mono text-xs font-bold" data-i18n="cof_tag">PILAR 3 · DEFORESTACIÓN Y CAFÉ</span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-white" data-i18n="cof_title">☕ 3. Donde no hay foto aérea: bosque, café y nubes</h3>
+          <p class="text-slate-300 text-sm leading-relaxed" data-i18n="cof_desc">
+            En el trópico no hay PNOA que reutilizar, así que aquí no se hace super-resolución: se trabaja con Sentinel-2 a su resolución nativa. Comparamos la estación seca de 2020 (corte de la normativa europea EUDR) con la de 2024 y validamos la pérdida de bosque detectada contra el mapa global de Hansen. En <strong>Brasil (Rondônia)</strong> coinciden bien (F1 0.67); en <strong>Honduras</strong>, a medias (F1 0.46); en <strong>Đắk Lắk (Vietnam)</strong> Sentinel-2 marca ocho veces más pérdida que Hansen (F1 0.15), probablemente porque allí el «bosque» de 2020 incluye cafetales y plantaciones que se podan o se replantan. Siguiente paso: el radar Sentinel-1 para las zonas nubosas.
+          </p>
+        </div>
+        <a href="app.html?tab=coffee" class="shrink-0 px-6 py-3.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-mono text-xs font-extrabold transition" data-i18n="cof_btn">
+          Abrir el café en el Estudio →
+        </a>
       </div>
     </section>
 
@@ -426,24 +439,24 @@
 
       <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
         <div class="st-card rounded-2xl p-6 border-t-4 border-t-emerald-500">
-          <div class="text-xs font-mono text-emerald-400 font-bold mb-2">FASE 1 · OPERATIVA</div>
-          <h4 class="text-base font-bold text-white mb-2">Fuentecén &amp; Motor GPU v1</h4>
-          <p class="text-xs text-slate-400 leading-relaxed">Red profunda <code>RRDB-SRNet8x</code> en PyTorch MPS, fusión de 8 pasadas (MISR), transferencia <code>RefSR</code> a 2025/2026 y estudio de cortinillas.</p>
-        </div>
-        <div class="st-card rounded-2xl p-6 border-t-4 border-t-emerald-500">
-          <div class="text-xs font-mono text-emerald-400 font-bold mb-2">FASE 2 · OPERATIVA</div>
-          <h4 class="text-base font-bold text-white mb-2">A-11 &amp; Circuito Madring</h4>
-          <p class="text-xs text-slate-400 leading-relaxed">Reconstrucción True-Color de las 4 fases de obra récord de Madring (2025–2026) y evolución plurianual de la Autovía del Duero (A-11).</p>
+          <div class="text-xs font-mono text-emerald-400 font-bold mb-2" data-i18n="rm1_s">HECHO · MEDIDO</div>
+          <h4 class="text-base font-bold text-white mb-2" data-i18n="rm1_t">1a · El límite en Fuentecén</h4>
+          <p class="text-xs text-slate-400 leading-relaxed" data-i18n="rm1_d">Evaluación sin trampas (21 casos, pueblo no visto): la IA ciega no supera a la bicúbica (tampoco SEN2SR de la ESA); la fusión PNOA + Sentinel-2 con puerta de cambio, sí.</p>
         </div>
         <div class="st-card rounded-2xl p-6 border-t-4 border-t-[#B9995D]">
-          <div class="text-xs font-mono text-[#B9995D] font-bold mb-2">FASE 3 · EN REFINAMIENTO</div>
-          <h4 class="text-base font-bold text-white mb-2">Modelos Difusivos &amp; Vendimias</h4>
-          <p class="text-xs text-slate-400 leading-relaxed">Entrenar Transformers espaciales (SwinIR / Diffusion condicional restringida físicamente) y desagregar cosechas de uva por subzonas térmicas (Sentinel-3 LST).</p>
+          <div class="text-xs font-mono text-[#B9995D] font-bold mb-2" data-i18n="rm2_s">MEDIDO · NEGATIVO</div>
+          <h4 class="text-base font-bold text-white mb-2" data-i18n="rm2_t">1b · Viñedos y vendimias</h4>
+          <p class="text-xs text-slate-400 leading-relaxed" data-i18n="rm2_d">Hecho: fuente oficial de cada vendimia y comparación con modelos triviales (el vigor de julio no gana). Falta: SIGPAC de toda la D.O. y clima de primavera.</p>
         </div>
         <div class="st-card rounded-2xl p-6 border-t-4 border-t-[#738AAD]">
-          <div class="text-xs font-mono text-blue-300 font-bold mb-2">FASE 4 · EXPANSIÓN</div>
-          <h4 class="text-base font-bold text-white mb-2">Café &amp; Serie Continua 5d</h4>
-          <p class="text-xs text-slate-400 leading-relaxed">Clasificación fina de café de sombra vs. bosque primario con serie densa InSAR Sentinel-1 y descarga automática de cualquier coordenada terrestre.</p>
+          <div class="text-xs font-mono text-blue-300 font-bold mb-2" data-i18n="rm3_s">EN CURSO</div>
+          <h4 class="text-base font-bold text-white mb-2" data-i18n="rm3_t">2 · A-11 completa y cambios finos</h4>
+          <p class="text-xs text-slate-400 leading-relaxed" data-i18n="rm3_d">Hecho: catálogo de 24 tramos Soria – Portugal con fotos aéreas antes/después. Falta: series Sentinel-2 por tramo y una puerta que vea cambios lineales de un píxel (la pista de Madring).</p>
+        </div>
+        <div class="st-card rounded-2xl p-6 border-t-4 border-t-amber-500">
+          <div class="text-xs font-mono text-amber-300 font-bold mb-2" data-i18n="rm4_s">EN CURSO</div>
+          <h4 class="text-base font-bold text-white mb-2" data-i18n="rm4_t">3 · Café y deforestación</h4>
+          <p class="text-xs text-slate-400 leading-relaxed" data-i18n="rm4_d">Hecho: Sentinel-2 2020→2024 validado contra Hansen (F1 0,67 / 0,46 / 0,15). Falta: Sentinel-1 y MapBiomas.</p>
         </div>
       </div>
 
@@ -509,42 +522,66 @@
     // Bilingual ES / EN Toggle
     const I18N_LANDING = {
       en: {
-        nav_sub: "Copernicus Sentinel-2 · AI True-Color Super-Resolution",
-        nav_1: "1. Fuentecén & AI Limit",
-        nav_2: "2. A-11 & Madring F1",
-        nav_3: "3. Official Harvests",
-        nav_4: "Annex: Coffee",
+        nav_sub: "Copernicus, AI True-Color Super-Resolution",
         btn_open_studio: "Open Curtain Studio",
         hero_badge: "Deep Learning on Apple Silicon GPU (PyTorch MPS) · Copernicus Sentinel-2 True-Color",
         hero_title: "Pushing AI to its Physical Limit: From 10-Meter Sentinel-2 Satellite Pixels to Super-Resolved True-Color Photography.",
-        hero_desc: "Using <strong>Fuentecén (Ribera del Duero)</strong> as our calibration site, ST3LLA trains deep neural networks (<code>RRDB-SRNet8x</code>) and change-gated correlation algorithms and measures, without tricks, how much real detail Copernicus (every 5 days) can give: about 10 m from Sentinel-2 alone, 25 cm from a previous PNOA orthophoto wherever the ground has not changed—applied to fast-changing works lacking Google Maps updates (<strong>A-11 Highway</strong> & <strong>Madring F1 Circuit</strong>) and <strong>official grape harvests (2017–2026)</strong>.",
+        hero_desc: "We combine real aerial photography (PNOA) with Copernicus Sentinel-2 and measure, without tricks, how much true detail can be recovered. Sentinel-2 alone gives about 10 m; with an earlier PNOA we reach 25 cm wherever the ground has not changed. Three pillars: <strong>Fuentecén and the Ribera del Duero vineyards</strong>, <strong>the Duero Highway (A-11) works and Madring</strong>, and <strong>coffee-driven deforestation</strong>.",
         cta_studio: "Enter Full Split-Curtain Studio + 3× Pixel Loupe + Interactive Map →",
-        s1_tag: "Core Benchmark · Burgos Calibration Laboratory",
-        s1_title: "1. Fuentecén: Correlating Real High-Res Imagery with Sentinel-2 (and Finding AI's Wall)",
-        s1_desc: "In a native Sentinel-2 True-Color image each pixel spans <strong>10×10 meters</strong>: an entire house in Fuentecén is a single blurry square and vineyard rows vanish. We trained 3 progressive GPU stages to measure where AI excels and where physics sets the boundary:",
+        p_tag: "What ST3LLA is",
+        p_title: "One question, three pillars",
+        p_desc: "How far does AI really go when real aerial photos (PNOA, 25 cm, every 2–3 years) meet Copernicus Sentinel-2 (10 m, every 5 days)? We measure it first in a village we know in detail, then take it to three real problems. Everything can be explored in the <strong>Curtain Studio</strong>.",
+        p1_t: "🍇 Fuentecén and the Ribera vineyards",
+        p1_d: "<strong>1a.</strong> How much real detail can Sentinel-2 give? Super-resolution measured against PNOA in Fuentecén. <strong>1b.</strong> With that limit clear, what do the D.O. vineyards say at 10 m, year by year? Vine vigour against the official kilos of each harvest.",
+        p2_t: "🛣️ The Duero Highway (A-11) and Madring",
+        p2_d: "Tracking works where aerial photos arrive late: the A-11 from Soria to the Portuguese border, section by section over many years, plus an extreme test, the Madring F1 circuit, built in 16 months.",
+        p3_t: "☕ Deforestation and coffee",
+        p3_d: "A different story: no PNOA and clouds most of the year. Sentinel-2 at native resolution, validated against the global Hansen forest-loss map, in Brazil, Vietnam and Honduras.",
+        s1_tag: "Pillar 1 · 1a · The Fuentecén laboratory (Burgos)",
+        s1_title: "1a. How much real detail can Sentinel-2 give?",
+        s1_desc: "In Sentinel-2 each pixel spans <strong>10×10 m</strong>: a house in Fuentecén is a blurry square and vine rows vanish. We tried three ways to raise the resolution and scored them against a PNOA aerial photo from <em>another</em> year, in villages the model never saw (21 cases). Conclusion: AI alone does not invent real detail; what works is reusing the earlier PNOA wherever nothing has changed.",
         l1_t: "Blind RRDB-SRNet8x (Zero Reference Image)",
         l1_d: "Trained on thousands of real <code>Sentinel-2 ↔ PNOA</code> patches from neighboring towns <strong>without ever seeing Fuentecén</strong>. Takes the 4 native 10m bands (R, G, B + NIR) and upscales 8× (64 sub-pixels per original pixel).",
         l2_t: "8-Pass Sub-Pixel Multi-Temporal Fusion",
         l2_d: "Because Fuentecén's town layout is stable while Sentinel-2 exhibits sub-pixel orbital jitter (±0.3 px) every 5 days, we align <strong>8 cloud-free orbits</strong> via FFT phase correlation before neural enhancement.",
         l3_t: "Previous PNOA + Sentinel-2 where things changed",
         l3_d: "Keeps the latest PNOA orthophoto taken before the capture wherever Sentinel-2 sees no change, and shows Sentinel-2 at 10 m where it does (works, new crops). A logistic model trained on other towns decides each pixel. No detail is invented: what is new is shown at 10 m.",
-        s2_tag: "Second Use Case · Where Google Maps Lacks History",
-        s2_title: "2. Fast-Moving Civil Works: Duero Highway (A-11) & Madring F1 Circuit",
-        s2_desc: "Aerial orthophotos and Google Maps update only every few years. With Sentinel-2 passing every 5 days, our True-Color Super-Resolution tracks rapid infrastructure construction:",
-        mad_t: "🏎️ «Madring» Formula 1 Circuit (2025–2026)",
-        mad_d: "Built in 16 months (April 25, 2025 kick-off to the Sept 11–13, 2026 Spanish GP). Each frame keeps the previous PNOA orthophoto where nothing changed (IFEMA, Valdebebas) and shows Sentinel-2 at 10 m where the works are: the new track appears at the satellite's real resolution, with no invented detail.",
-        mad_btn: "Open 4-Stage Madring Split-Curtain →",
-        a11_t: "🛣️ Duero Highway (A-11) Construction",
-        a11_d: "Sentinel-2 series 2017 → 2026: farmland giving way to earthworks, N-122 interchanges and dual carriageway paving. Unchanged areas use the previous PNOA; the works are shown at 10 m.",
-        a11_btn: "Open A-11 Temporal Split-Curtain →",
-        s3_tag: "Third Use Case · Official Consejo Regulador Harvests (2017–2026)",
-        s3_title: "3. Can Copernicus Predict Official Grape Harvest Kilos Year by Year?",
-        s3_desc: "We correlated all <strong>10 official D.O. Ribera del Duero harvests (2017–2026)</strong>—from the <strong>55.26M kg</strong> frost low in 2017 to the <strong>129.56M kg</strong> record in 2025 and <strong>124.10M kg</strong> in 2026—against 3 annual Sentinel-2 phenological windows (May post-frost, July fruit-set, Sept pre-harvest).",
-        s3_paradox: "<strong>Key Finding (Leaf vs. Cluster Paradox):</strong> Satellite vigor nails both the 2017 collapse and 2025 record, whereas in 2024 (95.5M kg after spring frost) vines regrew vigorous sterile foliage in summer—showing why multi-season phenology is essential.",
-        s3_btn: "Explore 2017–2026 Harvest Correlation & SIGPAC Parcels →",
-        cof_title: "☕ Deforestation & Coffee Farming: Brazil, Vietnam & Honduras",
-        cof_desc: "Comparing mechanized full-sun coffee estates in <strong>Brazil (#1)</strong> and intensive Robusta monoculture in <strong>Đắk Lắk, Vietnam (#2)</strong> against <strong>mountain shade-grown Arabica in Honduras (#5)</strong> using True-Color Super-Resolution + Sentinel-1 Radar.",
-        rm_title: "ST3LLA Engineering Roadmap"
+        s3_tag: "Pillar 1 · 1b · The D.O. Ribera del Duero vineyards",
+        s3_title: "1b. Does Sentinel-2 anticipate each year's harvest?",
+        s3_desc: "No super-resolution needed here: a vineyard plot holds dozens of 10 m pixels. We measure vine vigour (NDVI) in <strong>7 villages of the Burgos Ribera</strong> with every clear Sentinel-2 pass at three moments of the cycle (May after frosts, July at fruit set, August before harvest) and compare it with the Regulatory Council's official kilos from 2017 to 2026: from the <strong>55.2 M kg low of 2017</strong> (San Marcos frost) to the <strong>129.6 M kg of 2025</strong>.",
+        s3_k1: "Error with July vigour (unseen year)",
+        s3_k2: "Error of a plain linear trend",
+        s3_k3: "Measured negative result (10 years)",
+        s3_paradox: "<strong>What we measured.</strong> With every clear pass of 10 seasons, July vine vigour does not anticipate the kilos better than a linear trend. Frost years explain it: in 2024 vines regrew lots of leaf and few clusters, the satellite saw the highest vigour of the series and the harvest was one of the lowest. Leaf has to be separated from fruit (e.g. with spring weather) and a vineyard mask for the whole D.O. built from SIGPAC.",
+        s3_btn: "Explore the 2017–2026 series in the Studio →",
+        s3_table_note: "Kilos: D.O.P. Ribera del Duero Regulatory Council, 2025 Harvest Report (link on each figure). * 2026: Council figure quoted by the press, provisional until the official report. NDVI: median of every clear pass over a vineyard mask in 7 villages.",
+        s2_tag: "Pillar 2 · Civil works and urban development",
+        s2_title: "2. Seeing works before the aerial photo flies again",
+        s2_desc: "PNOA is flown every 2–3 years; Sentinel-2 passes every 5 days. Each image keeps the latest PNOA where the ground has not changed and shows Sentinel-2 at 10 m where it has (a regression decides each pixel). On area works, such as new estates and earthworks, it detects 57 % of the change; thin, one-pixel-wide lines still escape it.",
+        a11_t: "🛣️ The Duero Highway (A-11), end to end",
+        a11_d: "The A-11 follows the Duero from Soria to the Portuguese border at San Martín del Pedroso, through Aranda, Valladolid, Tordesillas and Zamora. It has been built piece by piece over many years, and some sections are still under construction. The Studio has its 24 sections (about 375 km), each with the aerial photo from before and after the works, plus a 2017–2026 Sentinel-2 series of the Castrillo de la Vega section, opened in June 2026.",
+        a11_btn: "Open the A-11 in the Studio →",
+        mad_tag: "EXTRA TEST · IFEMA – VALDEBEBAS",
+        mad_t: "🏎️ «Madring» F1 circuit (2025–2026)",
+        mad_d: "A record build: from April 2025 to the Spanish GP in September 2026. It is the hardest test for the method: the track is 12–15 m wide, about one Sentinel-2 pixel, and the change gate does not catch all of it. We show it as it is, as a measured limit.",
+        mad_btn: "Open Madring in the Studio →",
+        cof_tag: "PILLAR 3 · DEFORESTATION AND COFFEE",
+        cof_title: "☕ 3. Where there is no aerial photo: forest, coffee and clouds",
+        cof_desc: "In the tropics there is no PNOA to reuse, so there is no super-resolution here: Sentinel-2 is used at native resolution. We compare the 2020 dry season (EU EUDR cut-off) with 2024 and validate the detected forest loss against the global Hansen map. In <strong>Brazil (Rondônia)</strong> they agree well (F1 0.67); in <strong>Honduras</strong>, partly (F1 0.46); in <strong>Đắk Lắk (Vietnam)</strong> Sentinel-2 flags eight times more loss than Hansen (F1 0.15), probably because the 2020 'forest' there includes coffee and tree plantations that get pruned or replanted. Next: Sentinel-1 radar for cloudy areas.",
+        cof_btn: "Open coffee in the Studio →",
+        rm_title: "ST3LLA Engineering Roadmap",
+        rm1_s: "DONE · MEASURED",
+        rm1_t: "1a · The limit in Fuentecén",
+        rm1_d: "Honest evaluation (21 cases, unseen village): blind AI does not beat bicubic (nor does ESA's SEN2SR); PNOA + Sentinel-2 fusion with a change gate does.",
+        rm2_s: "MEASURED · NEGATIVE",
+        rm2_t: "1b · Vineyards and harvests",
+        rm2_d: "Done: official source for each harvest and comparison with trivial models (July vigour does not win). To do: SIGPAC for the whole D.O. and spring weather.",
+        rm3_s: "IN PROGRESS",
+        rm3_t: "2 · Full A-11 and thin changes",
+        rm3_d: "Done: catalogue of 24 sections Soria – Portugal with before/after aerial photos. To do: Sentinel-2 series per section and a gate that sees one-pixel linear changes (the Madring track).",
+        rm4_s: "IN PROGRESS",
+        rm4_t: "3 · Coffee and deforestation",
+        rm4_d: "Done: Sentinel-2 2020→2024 validated against Hansen (F1 0.67 / 0.46 / 0.15). To do: Sentinel-1 and MapBiomas."
       }
     };
     const ORIG_ES = {};

@@ -21,17 +21,18 @@ Estados: `pendiente` · `en curso (agente)` · `hecho (fecha)` · `bloqueado (mo
 | B-19 | Sustituir `estimate_subpixel_shift` por un estimador sub-píxel real (el de `evaluate.py::subpixel_shift`, verificado con error ≈0,03 px) en el pipeline; reentrenar/reevaluar MISR | H-11 | 1 | pendiente |
 | B-20 | Corregir el desplazamiento de DeepMISR y la dependencia de color de la red SISR (entrenar con color S2 propio o con normalización independiente de la verdad) | H-12, H-13 | 1 | pendiente |
 | B-04 | Etiquetado en la web: cada imagen marcada como *medida*, *transferida de PNOA AAAA* o *ilustración*; leyenda del mapa de puerta de cambio. Hecho en `app.html`/`index.html` (local); el anexo de café queda marcado como ilustrativo | H-04 | 1, 2 | hecho en local (2026-12-06); falta desplegar |
-| B-07 | Borrar o renombrar a `*_SINTETICO_*` las tiles `deforestation_*_s2.png` y asegurarse de que ninguna página las muestra como satelitales | H-08 | 3 | pendiente |
+| B-07 | Borrar o renombrar a `*_SINTETICO_*` las tiles `deforestation_*_s2.png` y asegurarse de que ninguna página las muestra como satelitales | H-08 | 3 | hecho (2026-12-07): renombradas a `deforestation_*_SINTETICO_s2.png`; ninguna página las usa. En el servidor siguen las antiguas (rsync sin `--delete`) |
 
 ## P1 · Rigor de los casos
 
 | ID | Tarea | Hallazgo | Caso | Estado |
 |---|---|---|---|---|
-| B-05 | Cosechas: publicar el R² LOOCV como cifra principal; añadir un modelo trivial de comparación (media / tendencia lineal / año anterior); avisar o excluir cuando falte una escena en vez de usar valores fijos | H-05 | 1 | pendiente |
-| B-06 | Citar fuente oficial por año de las cosechas (memorias del Consejo Regulador); mover las cifras a `data/st3lla_sr/ribera_harvests_oficiales.csv` con columna `fuente_url` | H-06 | 1 | pendiente |
-| B-08 | Catálogo de segmentos de la A-11 (nombre, bbox, fechas de obra, fuente) en `data/st3lla_sr/a11_segmentos.json` y bucle en stage2 | — | 2 | pendiente |
+| B-05 | Cosechas: publicar el R² LOOCV como cifra principal; añadir un modelo trivial de comparación (media / tendencia lineal / año anterior); avisar o excluir cuando falte una escena en vez de usar valores fijos | H-05 | 1 | hecho (2026-12-07, `harvest_eval.py`): **resultado negativo**, el NDVI de julio (MAE 17,6 M kg) no supera a la tendencia lineal (17,5). Siguiente: SIGPAC de toda la D.O. + clima de primavera (B-27) |
+| B-06 | Citar fuente oficial por año de las cosechas (memorias del Consejo Regulador); mover las cifras a `data/st3lla_sr/ribera_harvests_oficiales.csv` con columna `fuente_url` | H-06 | 1 | hecho (2026-12-07): 2016-2025 del Informe Vendimia 2025 del Consejo; 2026 provisional (prensa). Correcciones: 2017 = 55,227 M kg; el récord es 2016 (133,1), no 2025 |
+| B-08 | Catálogo de segmentos de la A-11 (nombre, bbox, fechas de obra, fuente) en `data/st3lla_sr/a11_segmentos.json` y bucle en stage2 | — | 2 | catálogo hecho (2026-12-07, `build_a11_segments.py`: 24 tramos Soria–Portugal, Wikipedia + prensa + OSM) y visible en el Estudio con la cortinilla PNOA. Falta: series Sentinel-2 por tramo en stage2 |
 | B-09 | Métrica objetiva de avance de obra: % de superficie de suelo desnudo/asfalto por fecha (índices BSI/NDBI + máscara), y hitos detectados en lugar de etiquetas escritas a mano | H-07 | 2 | pendiente |
-| B-10 | Deforestación: series S1+S2 2020→hoy por país en zonas documentadas; validación contra Hansen GFC / MapBiomas; corte EUDR 31-12-2020; fechas S1/S2 emparejadas | H-09 | 3 | pendiente |
+| B-10 | Deforestación: series S1+S2 2020→hoy por país en zonas documentadas; validación contra Hansen GFC / MapBiomas; corte EUDR 31-12-2020; fechas S1/S2 emparejadas | H-09 | 3 | en curso: S2 2020→2024 vs Hansen hecho (2026-12-07, `coffee_eval.py`; F1 BRA 0,67 · HND 0,46 · VNM 0,15). Falta Sentinel-1 y MapBiomas |
+| B-27 | Cosechas v2: máscara de viña con el SIGPAC de toda la D.O. (la máscara fenológica solo recoge el 29 % de los recintos de Fuentecén), clima de primavera (heladas, ERA5) y separar hoja de racimo; misma regla: debe ganar a la tendencia lineal en LOYO | H-05 | 1 | pendiente |
 
 ## P2 · Ingeniería
 
@@ -42,5 +43,6 @@ Estados: `pendiente` · `en curso (agente)` · `hecho (fecha)` · `bloqueado (mo
 | B-13 | `deploy`: mensaje de commit con resumen de métricas y etapa, en vez de uno fijo | pendiente |
 | B-14 | Semillas fijas + guardar en el master JSON la versión de código (hash git) y los parámetros de cada ejecución | pendiente |
 | B-15 | Publicar los pesos `.pth` (GitHub Release o Hugging Face) para reproducibilidad | pendiente |
+| B-26 | Desplazamiento BOA de Sentinel-2: `read_cog_raw_grid` resta 1000 si la mediana > 1020, pero earth-search ya lo aplica (`earthsearch:boa_offset_applied`) → puede oscurecer bandas brillantes (NIR, SWIR) en escenas desde 2022. Usar la propiedad STAC, como `harvest_eval.py` y `coffee_eval.py`, y medir el efecto en la evaluación | pendiente |
 | B-16 | Camino de Santiago: retomar cuando lo decida jreyes13 (semilla en pausa; no borrar ni mover) | en pausa |
 | B-17 | Separar el log de la cola secuencial de WINE3ai de `ST3LLA/logs/` | pendiente |

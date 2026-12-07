@@ -254,6 +254,11 @@
       height: 100%;
     }
     #map { width: 100%; height: 100%; }
+    #map-viewport { position: relative; }
+    #aerial-divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; margin-left: -2px; background: var(--gold); z-index: 1000; cursor: ew-resize; }
+    #aerial-divider .mc-knob { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+    #aerial-panel { position: absolute; top: 12px; right: 12px; z-index: 1001; background: var(--bg-card); border: 1px solid var(--border); border-radius: 9px; padding: 9px 11px; font-size: 0.7rem; max-width: 260px; display: flex; flex-direction: column; gap: 4px; }
+    #aerial-panel select { width: 100%; background: var(--bg-panel); color: var(--text-main); border: 1px solid var(--border); border-radius: 6px; padding: 3px; font-size: 0.7rem; }
 
     /* Cards & Controls */
     .card {
@@ -433,11 +438,21 @@
       <section class="tab-section" id="sec-a11">
         <div class="card">
           <div class="card-hd">
-            <div class="card-title"><i class="fa-solid fa-road" style="color:var(--primary)"></i> Evolución Autovía del Duero (A-11)</div>
+            <div class="card-title"><i class="fa-solid fa-road" style="color:var(--primary)"></i> Autovía del Duero (A-11), de Soria a Portugal</div>
+            <span class="badge" id="a11-km-badge">24 tramos</span>
+          </div>
+          <p class="desc">
+            La A-11 se ha construido a trozos desde 2002 y aún tiene tramos en obras y en proyecto. Elige un tramo: el mapa compara la foto aérea PNOA de antes de la obra con la más reciente (puedes cambiar los años y mover la cortinilla). <span style="color:var(--text-muted)">Estado y años: Wikipedia y prensa; trazado: © OpenStreetMap. Ventanas aproximadas.</span>
+          </p>
+          <div id="a11-tramos" style="display:flex;flex-direction:column;gap:5px;max-height:300px;overflow-y:auto;"></div>
+        </div>
+        <div class="card">
+          <div class="card-hd">
+            <div class="card-title"><i class="fa-solid fa-satellite" style="color:var(--primary)"></i> Serie Sentinel-2 · Castrillo de la Vega</div>
             <span class="badge">2017 → 2026</span>
           </div>
           <p class="desc">
-            Seguimiento del corredor de la A-11 en la Ribera del Duero. Cada fotograma es una <strong>Fusión</strong> con la ortofoto PNOA anterior a la captura: lo que Sentinel-2 detecta como cambio (desmontes, asfalto) se muestra a 10 m.
+            El único tramo con serie Sentinel-2 por ahora: variante de Aranda – Castrillo de la Vega (2,4 km), abierto el 22-06-2026. Cada fotograma es una <strong>Fusión</strong> con la ortofoto PNOA anterior a la captura: lo que Sentinel-2 detecta como cambio se muestra a 10 m.
           </p>
 
           <div class="sel-label">Modo de Cortinilla en la A-11:</div>
@@ -460,14 +475,14 @@
             <span class="badge">10 Años (2017–2026)</span>
           </div>
           <p class="desc">
-            Correlación con validación cruzada ciega (<em>Leave-One-Year-Out</em>) entre los <strong>millones de kilos reales</strong> publicados por el Consejo Regulador y 3 momentos fenológicos de Sentinel-2 cada campaña (Mayo post-helada, Julio cuajado y Septiembre pre-vendimia).
+            Segunda parte del pilar 1. Aquí no se usa super-resolución: el vigor medio de las parcelas de viñedo con Sentinel-2 a 10 m en 3 momentos de cada campaña (mayo tras las heladas, julio en el cuajado, septiembre antes de vendimiar) frente a los <strong>millones de kilos</strong> publicados por el Consejo Regulador. Validado dejando un año fuera; con 10 años es un resultado preliminar.
           </p>
           <div id="harvest-chart-box" style="background:var(--bg-panel);border:1px solid var(--border);border-radius:8px;padding:10px;"></div>
           <div style="overflow-x:auto;">
             <table class="st-table" id="harvest-table"></table>
           </div>
-          <button class="pill-btn active" onclick="switchStageMode('map'); map.flyTo([41.6281, -3.8692], 15);">
-            🗺️ Ver los 55 Recintos Oficiales SIGPAC de Fuentecén en el Mapa GIS
+          <button class="pill-btn active" onclick="switchStageMode('map');">
+            🗺️ Ver los recintos SIGPAC de viñedo de Fuentecén sobre la foto aérea
           </button>
         </div>
       </section>
@@ -480,12 +495,13 @@
             <span class="badge">S2 True-Color + S1 SAR</span>
           </div>
           <p class="desc">
-            Compara con la cortinilla el píxel óptico crudo de 10 m o la polarimetría de <strong>Radar Copernicus Sentinel-1 (VV/VH + RVI)</strong> frente a la reconstrucción SISR. <em>Aviso:</em> aquí no hay ortofoto de verdad para medir; en la Ribera, la misma red no pasa de una resolución efectiva de ~10 m, así que la imagen SISR es ilustrativa.
+            Pilar 3. Sin foto aérea de referencia no hay super-resolución que valga: aquí se trabaja a la resolución nativa. Compara la estación seca de 2020 (corte de la normativa europea EUDR) con la de 2024 y la pérdida de bosque que detecta Sentinel-2 frente al mapa global de Hansen (verde: ambos; magenta: solo Sentinel-2; amarillo: solo Hansen).
           </p>
           <div class="sel-label">Modo de Cortinilla en Fronteras Cafetaleras:</div>
           <div class="step-chips">
-            <button class="step-chip active" id="coffee-mode-opt" onclick="setCoffeeCurtainMode('opt')">🔬 Óptico (Sentinel-2 10 m ↔ SISR ilustrativa)</button>
-            <button class="step-chip" id="coffee-mode-sar" onclick="setCoffeeCurtainMode('sar')">📡 Radar (Sentinel-1 VV/VH ↔ SISR ilustrativa)</button>
+            <button class="step-chip active" id="coffee-mode-opt" onclick="setCoffeeCurtainMode('opt')">🌳 Sentinel-2 2020 ↔ 2024 (estación seca)</button>
+            <button class="step-chip" id="coffee-mode-det" onclick="setCoffeeCurtainMode('det')">🎯 Sentinel-2 2024 ↔ Detección vs Hansen</button>
+            <button class="step-chip" id="coffee-mode-sar" onclick="setCoffeeCurtainMode('sar')">📡 Radar Sentinel-1 ↔ Sentinel-2 2024</button>
           </div>
           <div class="sel-label" style="margin-top:4px;">Selecciona País Productor:</div>
           <div id="coffee-cards" style="display:flex;flex-direction:column;gap:8px;"></div>
@@ -523,7 +539,7 @@
           <i class="fa-solid fa-sliders"></i> Visor Cortinilla
         </button>
         <button class="stage-mode-btn" id="btn-stage-map" onclick="switchStageMode('map')">
-          <i class="fa-solid fa-map-location-dot"></i> Mapa Satelital &amp; SIGPAC
+          <i class="fa-solid fa-plane"></i> Fotos aéreas de la zona
         </button>
       </div>
 
@@ -541,6 +557,16 @@
       <!-- 2. INTERACTIVE GIS MAP VIEWPORT -->
       <div id="map-viewport">
         <div id="map"></div>
+        <div id="aerial-divider"><div class="mc-knob"><i class="fa-solid fa-arrows-left-right"></i></div></div>
+        <div id="aerial-panel">
+          <div style="font-weight:800;color:var(--gold);margin-bottom:4px;"><i class="fa-solid fa-plane"></i> Fotos aéreas (IGN)</div>
+          <label>◀ Izquierda <select id="aerial-left"></select></label>
+          <label>Derecha ▶ <select id="aerial-right"></select></label>
+          <div id="aerial-note" style="color:var(--text-muted);margin-top:4px;"></div>
+          <div style="color:var(--text-muted);margin-top:2px;font-size:0.62rem;">Si un año sale en blanco, ese año no se voló la zona.</div>
+        </div>
+        <div class="mc-badge-l" id="aerial-lbl-l" style="z-index:1001;"></div>
+        <div class="mc-badge-r" id="aerial-lbl-r" style="z-index:1001;"></div>
       </div>
     </main>
 
@@ -549,6 +575,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="data/st3lla_sr_bundle.js"></script>
   <script src="data/sigpac_vineyards.js"></script>
+  <script src="data/a11_trazado.js"></script>
   <script src="data/routes_geojson.js"></script>
 
   <script>
@@ -610,29 +637,154 @@
       this.classList.toggle('active', zoomLevel > 1);
     });
 
-    /* ================= LEAFLET GIS MAP ================= */
+    /* ================= LEAFLET GIS MAP: FOTOS AÉREAS PNOA CON CORTINILLA ================= */
     const map = L.map('map', { center: [41.6285, -3.8690], zoom: 15 });
-    const pnoaTiles = L.tileLayer('https://www.ign.es/wmts/pnoa-ma?layer=OI.OrthoimageCoverage&style=default&tilematrixset=GoogleMapsCompatible&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image/jpeg&TileMatrix={z}&TileCol={x}&TileRow={y}', { maxZoom: 19, attribution: 'PNOA IGN' }).addTo(map);
-    const osmTiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 });
-    L.control.layers({ "Ortofoto PNOA 0.25m": pnoaTiles, "OpenStreetMap": osmTiles }).addTo(map);
+    const PNOA_WMS = 'https://www.ign.es/wms/pnoa-historico';
+    const AERIAL_OPTS = [
+      { id: 'actual', lbl: 'PNOA máxima actualidad' },
+      ...Array.from({ length: 21 }, (_, i) => 2024 - i).map(y => ({ id: `PNOA${y}`, lbl: `PNOA ${y}` })),
+      { id: 'Nacional_1981-1986', lbl: 'Vuelo Nacional 1981-1986' },
+      { id: 'Interministerial_1973-1986', lbl: 'Vuelo Interministerial 1973-1986' },
+      { id: 'AMS_1956-1957', lbl: 'Vuelo Americano 1956-1957' },
+      { id: 'osm', lbl: 'OpenStreetMap (callejero)' }
+    ];
+    map.createPane('aerialLeft');
+    map.getPane('aerialLeft').style.zIndex = 250;
+    function aerialLayer(id, pane) {
+      const o = { maxZoom: 19, pane, attribution: 'PNOA © IGN · OSM' };
+      if (id === 'actual') return L.tileLayer('https://www.ign.es/wmts/pnoa-ma?layer=OI.OrthoimageCoverage&style=default&tilematrixset=GoogleMapsCompatible&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image/jpeg&TileMatrix={z}&TileCol={x}&TileRow={y}', o);
+      if (id === 'osm') return L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', o);
+      return L.tileLayer.wms(PNOA_WMS, { ...o, layers: id, format: 'image/jpeg', transparent: false, version: '1.3.0' });
+    }
+    let aerialL = null, aerialR = null, aerialPct = 50;
+    const selAL = document.getElementById('aerial-left'), selAR = document.getElementById('aerial-right');
+    [selAL, selAR].forEach(sel => { sel.innerHTML = AERIAL_OPTS.map(o => `<option value="${o.id}">${o.lbl}</option>`).join(''); });
+    function clipAerial() {
+      const pane = map.getPane('aerialLeft');
+      const size = map.getSize();
+      const nw = map.containerPointToLayerPoint([0, 0]);
+      const se = map.containerPointToLayerPoint(size);
+      const x = nw.x + size.x * aerialPct / 100;
+      pane.style.clip = `rect(${nw.y}px, ${x}px, ${se.y}px, ${nw.x}px)`;
+      document.getElementById('aerial-divider').style.left = aerialPct + '%';
+      document.getElementById('aerial-lbl-l').textContent = '◀ ' + selAL.selectedOptions[0].text;
+      document.getElementById('aerial-lbl-r').textContent = selAR.selectedOptions[0].text + ' ▶';
+    }
+    function setAerial(leftId, rightId) {
+      if (leftId) selAL.value = leftId;
+      if (rightId) selAR.value = rightId;
+      if (aerialL) map.removeLayer(aerialL);
+      if (aerialR) map.removeLayer(aerialR);
+      aerialR = aerialLayer(selAR.value, 'tilePane').addTo(map);
+      aerialL = aerialLayer(selAL.value, 'aerialLeft').addTo(map);
+      clipAerial();
+    }
+    selAL.addEventListener('change', () => setAerial());
+    selAR.addEventListener('change', () => setAerial());
+    map.on('move zoom resize', clipAerial);
+    (function () {
+      const div = document.getElementById('aerial-divider');
+      let drag = false;
+      const at = (cx) => { const r = map.getContainer().getBoundingClientRect(); aerialPct = Math.max(0, Math.min(100, (cx - r.left) / r.width * 100)); clipAerial(); };
+      div.addEventListener('mousedown', (e) => { drag = true; map.dragging.disable(); e.preventDefault(); });
+      window.addEventListener('mousemove', (e) => { if (drag) at(e.clientX); });
+      window.addEventListener('mouseup', () => { if (drag) { drag = false; map.dragging.enable(); } });
+      div.addEventListener('touchstart', (e) => { drag = true; map.dragging.disable(); }, { passive: true });
+      window.addEventListener('touchmove', (e) => { if (drag) at(e.touches[0].clientX); }, { passive: true });
+      window.addEventListener('touchend', () => { if (drag) { drag = false; map.dragging.enable(); } });
+      L.DomEvent.disableClickPropagation(document.getElementById('aerial-panel'));
+    })();
+    setAerial('AMS_1956-1957', 'actual');
 
-    const sigpacGroup = L.layerGroup().addTo(map);
+    // SIGPAC: solo tiene sentido en la pestaña de vendimias (recintos de viñedo de Fuentecén)
+    const sigpacGroup = L.layerGroup();
     if (window.ST3LLA_SIGPAC_VINEYARDS && window.ST3LLA_SIGPAC_VINEYARDS.features) {
       window.ST3LLA_SIGPAC_VINEYARDS.features.forEach(feat => {
         const p = feat.properties;
         const col = p.is_old_bush_vine ? '#D69E2E' : '#38A169';
-        L.geoJSON(feat, { style: { color: col, weight: 2, fillOpacity: 0.35 } })
+        L.geoJSON(feat, { style: { color: col, weight: 2, fillOpacity: 0.35 }, pane: 'markerPane' })
           .bindPopup(`<strong>SIGPAC ${p.sigpac_ref}</strong><br>${p.training_es}<br>Sup: ${p.area_ha} ha · Alt: ${p.altitude_m} m · Pend: ${p.slope_pct}%`)
           .addTo(sigpacGroup);
       });
     }
+
+    // Vista aérea por pestaña: dónde mirar y qué dos vuelos comparar por defecto
+    const bb = (o) => o && o.bbox ? [[o.bbox[1], o.bbox[0]], [o.bbox[3], o.bbox[2]]] : null;
+    const AERIAL_VIEWS = {
+      fuentecen: { bounds: [[41.618, -3.885], [41.640, -3.853]], l: 'AMS_1956-1957', r: 'actual', sigpac: false,
+                   note: 'Fuentecén desde el aire: compara cualquier vuelo, del americano de 1956 a la PNOA actual.' },
+      harvests: { bounds: [[41.618, -3.885], [41.640, -3.853]], l: 'PNOA2017', r: 'actual', sigpac: true,
+                  note: 'Recintos SIGPAC de viñedo de Fuentecén (verde: espaldera, ocre: vaso) sobre la foto aérea.' },
+      madring: { bounds: bb(SR.madring_evolution) || [[40.4615, -3.6355], [40.482, -3.6045]], l: 'PNOA2023', r: 'actual', sigpac: false,
+                 note: 'Madring: el último vuelo antes de las obras frente a la PNOA más reciente publicada.' },
+      a11: { bounds: bb(SR.a11_evolution) || [[41.633, -3.808], [41.652, -3.776]], l: 'PNOA2017', r: 'actual', sigpac: false,
+             note: 'A-11: compara años de vuelo para ver cuándo aparece cada tramo.' }
+    };
+    let aerialBounds = null, aerialFitted = null;
+    function showAerialFor(tabKey) {
+      const v = AERIAL_VIEWS[tabKey];
+      document.getElementById('btn-stage-map').style.display = v || tabKey === 'camino' ? '' : 'none';
+      document.getElementById('aerial-panel').style.display = v ? '' : 'none';
+      ['aerial-divider', 'aerial-lbl-l', 'aerial-lbl-r'].forEach(id => { document.getElementById(id).style.display = v ? '' : 'none'; });
+      if (v && v.sigpac) sigpacGroup.addTo(map); else map.removeLayer(sigpacGroup);
+      if (tabKey === 'a11') a11Group.addTo(map); else { map.removeLayer(a11Group); if (a11Rect) { map.removeLayer(a11Rect); a11Rect = null; } }
+      if (!v) { if (tabKey === 'camino') setAerial('osm', 'osm'); return; }
+      document.getElementById('aerial-note').textContent = v.note;
+      setAerial(v.l, v.r);
+      aerialBounds = v.bounds;
+      if (v.bounds && document.getElementById("map-viewport").style.display === "block") { map.fitBounds(v.bounds); aerialFitted = v.bounds; }
+    }
+
+
+    /* ================= A-11 COMPLETA: TRAZADO Y TRAMOS ================= */
+    const A11 = window.ST3LLA_A11 || { tramos: [], lineas: [] };
+    const a11Group = L.layerGroup();
+    const A11_COL = { servicio: '#60A5FA', obras: '#F59E0B', proyecto: '#94A3B8' };
+    A11.lineas.forEach(ln => {
+      L.polyline(ln.coords.map(c => [c[1], c[0]]), { color: A11_COL[ln.estado], weight: 4, opacity: 0.9, dashArray: ln.estado === 'obras' ? '6 6' : null, pane: 'markerPane' }).addTo(a11Group);
+    });
+    let a11Rect = null;
+    const a11Year = (t) => typeof t.apertura === 'number' ? `abierto en ${t.apertura}` : (t.apertura || (t.estado === 'proyecto' ? 'en proyecto' : 'en obras'));
+    window.selectA11Tramo = function(i, el) {
+      const t = A11.tramos[i];
+      if (!t) return;
+      document.querySelectorAll('#a11-tramos .step-chip').forEach(b => b.classList.remove('active'));
+      if (el) el.classList.add('active');
+      const b = [[t.bbox[1], t.bbox[0]], [t.bbox[3], t.bbox[2]]];
+      if (a11Rect) map.removeLayer(a11Rect);
+      a11Rect = L.rectangle(b, { color: '#B9995D', weight: 2, fill: false, dashArray: '4 4', pane: 'markerPane' }).addTo(map);
+      AERIAL_VIEWS.a11 = { bounds: b, l: t.comparar.antes, r: t.comparar.despues, sigpac: false,
+        note: `${t.nombre} · ${t.km} km · ${a11Year(t)}. ${t.estado === 'proyecto' ? 'Aún sin obra: las dos fotos deberían verse iguales.' : 'Compara antes y después de la obra.'}` };
+      aerialBounds = b; aerialFitted = null;
+      switchStageMode('map');
+      showAerialFor('a11');
+    };
+    if (A11.tramos.length) {
+      const bx = A11.tramos.map(t => t.bbox);
+      AERIAL_VIEWS.a11 = { bounds: [[Math.min(...bx.map(b => b[1])), Math.min(...bx.map(b => b[0]))], [Math.max(...bx.map(b => b[3])), Math.max(...bx.map(b => b[2]))]],
+        l: 'PNOA2008', r: 'actual', sigpac: false, note: 'La A-11 completa (azul: en servicio; naranja: en obras según OSM). Elige un tramo en la lista para acercarte.' };
+    }
+    (function renderA11Tramos() {
+      const box = document.getElementById('a11-tramos');
+      if (!box || !A11.tramos.length) return;
+      document.getElementById('a11-km-badge').textContent = `${A11.tramos.length} tramos · ${A11.meta.km_total_catalogo} km`;
+      box.innerHTML = A11.tramos.map((t, i) => `
+        <button class="step-chip" style="width:100%;text-align:left;" onclick="selectA11Tramo(${i}, this)">
+          <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${A11_COL[t.estado]};margin-right:6px;"></span>
+          <strong>${t.nombre}</strong> <span style="color:var(--text-muted);font-weight:400;">· ${t.km} km · ${a11Year(t)}</span>
+        </button>`).join('');
+    })();
 
     window.switchStageMode = function(mode) {
       document.getElementById('btn-stage-curtain').classList.toggle('active', mode === 'curtain');
       document.getElementById('btn-stage-map').classList.toggle('active', mode === 'map');
       document.getElementById('curtain-viewport').style.display = mode === 'curtain' ? 'flex' : 'none';
       document.getElementById('map-viewport').style.display = mode === 'map' ? 'block' : 'none';
-      if (mode === 'map') setTimeout(() => map.invalidateSize(), 100);
+      if (mode === 'map') setTimeout(() => {
+        map.invalidateSize();
+        if (aerialBounds && aerialFitted !== aerialBounds) { map.fitBounds(aerialBounds); aerialFitted = aerialBounds; }
+        clipAerial();
+      }, 100);
     };
 
     /* ================= 1. FUENTECÉN CONTROLS ================= */
@@ -778,38 +930,42 @@
                 <text x="${x + bw/2}" y="${h - 6}" fill="#94A3B8" font-size="8" text-anchor="middle" font-family="JetBrains Mono">${String(r.year).slice(2)}</text>`;
       }).join('');
 
-      const pts = rows.map((r, i) => {
+      const line = (key) => rows.map((r, i) => {
         const x = padL + 15 + i * (pw / rows.length);
-        const y = padT + ph - ((r.loocv_predicted_m_kg - 35) / 105) * ph;
+        const y = padT + ph - (((r[key] ?? 35) - 35) / 105) * ph;
         return `${x.toFixed(1)},${y.toFixed(1)}`;
       }).join(' ');
 
       const m = hc.metrics || {};
+      const triv = { media: 'media del resto de años', tendencia: 'tendencia lineal', anterior: 'año anterior' }[m.best_trivial] || m.best_trivial;
       document.getElementById('harvest-chart-box').innerHTML = `
-        <div style="display:flex;justify-content:space-between;font-size:0.7rem;font-family:'JetBrains Mono',monospace;margin-bottom:6px;color:var(--text-muted);">
-          <span>R² Agro-Climático: <strong style="color:#68D391">${m.multi_season_r2 ?? '--'}</strong></span>
-          <span>LOOCV R²: <strong style="color:var(--gold)">${m.loocv_r2 ?? '--'}</strong> · MAE: <strong>±${m.loocv_mae_million_kg ?? '--'} M kg</strong></span>
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:0.7rem;font-family:'JetBrains Mono',monospace;margin-bottom:6px;color:var(--text-muted);">
+          <span>NDVI julio · fuera de muestra: MAE <strong style="color:var(--gold)">±${m.loocv_mae_million_kg ?? '--'} M kg</strong> · R² ${m.loocv_r2 ?? '--'}</span>
+          <span>Trivial (${triv}): MAE <strong>±${m.best_trivial_mae_million_kg ?? '--'} M kg</strong></span>
         </div>
         <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;">
           ${bars}
-          <polyline fill="none" stroke="#B9995D" stroke-width="2.3" points="${pts}" />
-          <text x="${padL}" y="12" fill="#809A7F" font-size="8.5" font-weight="700">■ Kilos Oficiales D.O. (M kg)</text>
-          <text x="${w - 175}" y="12" fill="#B9995D" font-size="8.5" font-weight="700">● Predicción Ciega LOOCV S2</text>
+          <polyline fill="none" stroke="#B9995D" stroke-width="2.3" points="${line('loocv_predicted_m_kg')}" />
+          <polyline fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="4 3" points="${line('trivial_predicted_m_kg')}" />
+          <text x="${padL}" y="12" fill="#809A7F" font-size="8.5" font-weight="700">■ Kilos oficiales (M kg)</text>
+          <text x="${w - 210}" y="12" fill="#B9995D" font-size="8.5" font-weight="700">● NDVI julio</text>
+          <text x="${w - 130}" y="12" fill="#94A3B8" font-size="8.5" font-weight="700">┄ Trivial</text>
         </svg>
+        <div style="font-size:0.68rem;color:var(--text-muted);margin-top:4px;">Resultado negativo medido: con 10 años, el vigor de julio no predice los kilos mejor que una tendencia lineal. Cada predicción se hace sin ver ese año.</div>
       `;
 
+      const f3 = (v) => v === null || v === undefined ? '—' : v.toFixed(3);
       document.getElementById('harvest-table').innerHTML = `
-        <thead><tr><th>Año</th><th>Oficial</th><th>Pred. LOOCV</th><th>Tmin Abr-May</th><th>Vigor Jul</th></tr></thead>
+        <thead><tr><th>Año</th><th>Oficial</th><th>Pred. NDVI jul.</th><th>Pred. trivial</th><th>NDVI may/jul/ago</th></tr></thead>
         <tbody>
           ${rows.map(r => `
             <tr>
-              <td><strong>${r.year}</strong></td>
-              <td style="color:#68D391;font-weight:700;">${r.official_m_kg} M</td>
-              <td style="color:var(--gold);">${r.loocv_predicted_m_kg} M</td>
-              <td style="color:${(r.era5_min_apr_may_c ?? 2) < 0 ? '#FC8181' : 'var(--text-muted)'};">${r.era5_min_apr_may_c !== undefined ? r.era5_min_apr_may_c + ' °C' : r.s2_may_msavi2.toFixed(3)}</td>
-              <td>${r.s2_jul_msavi2.toFixed(3)}</td>
-            </tr>
-          `).join('')}
+              <td><strong>${r.year}</strong>${r.status && r.status !== 'oficial' ? ' *' : ''}</td>
+              <td style="color:#68D391;font-weight:700;"><a href="${r.source_url}" target="_blank" rel="noopener" style="color:inherit;">${r.official_m_kg} M</a></td>
+              <td style="color:var(--gold);">${r.loocv_predicted_m_kg ?? '—'} M</td>
+              <td>${r.trivial_predicted_m_kg ?? '—'} M</td>
+              <td>${f3(r.s2_may_ndvi)} / ${f3(r.s2_jul_ndvi)} / ${f3(r.s2_aug_ndvi)}</td>
+            </tr>`).join('')}
         </tbody>
       `;
     }
@@ -826,11 +982,12 @@
         <div class="step-chip ${idx === coffeeIdx ? 'active' : ''}" style="width:100%;" onclick="selectCoffeeCountry(${idx}, this)">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <span><strong>${c.name_es}</strong></span>
-            <span class="badge">-${c.rel_forest_loss_pct_yr}%/año</span>
+            ${c.hansen_eval ? `<span class="badge">F1 ${c.hansen_eval.f1}</span>` : ''}
           </div>
           <div style="font-size:0.7rem;color:var(--gold);margin-top:2px;">
-            ${c.coffee_type_es} (${c.world_share_pct}% mundial)${c.radar_rvi_mean ? ` · Radar RVI: ${c.radar_rvi_mean} (${c.radar_vh_vv_db} dB)` : ''}
+            ${c.coffee_type_es}
           </div>
+          ${c.hansen_eval ? `<div style="font-size:0.69rem;margin-top:3px;">Bosque 2020: ${c.hansen_eval.forest2020_ha} ha · pérdida Hansen 2021-24: ${c.hansen_eval.hansen_loss_ha} ha · Sentinel-2 detecta ${c.hansen_eval.s2_loss_ha} ha (precisión ${c.hansen_eval.precision}, recall ${c.hansen_eval.recall})</div>` : ''}
           <div style="font-size:0.69rem;color:var(--text-muted);font-weight:400;margin-top:3px;">${c.challenge_es}</div>
         </div>
       `).join('');
@@ -840,11 +997,15 @@
       const c = (SR.coffee_deforestation_annex || [])[coffeeIdx];
       if (!c) return;
       switchStageMode('curtain');
+      const s24 = c.s2_2024 || c.raw_10m;
       if (coffeeMode === 'sar' && (c.s1_sar_tile || c.existing_sar)) {
-        const sarSrc = c.s1_sar_tile || c.existing_sar;
-        setCurtainImages(sarSrc, `◀ ${c.code} Radar Sentinel-1 Dual-Pol VV/VH + RVI`, c.sr_truecolor, `${c.code} SISR ilustrativa (sin verdad local) ▶`);
+        setCurtainImages(c.s1_sar_tile || c.existing_sar, `◀ ${c.code} Radar Sentinel-1 VV/VH`, s24, `${c.code} Sentinel-2 ${c.s2_2024 ? '2024 (mediana estación seca)' : c.date} ▶`);
+      } else if (coffeeMode === 'det' && c.deteccion_vs_hansen) {
+        setCurtainImages(s24, `◀ ${c.code} Sentinel-2 2024`, c.deteccion_vs_hansen, `${c.code} Pérdida 2021-24: verde ambos · magenta solo S2 · amarillo solo Hansen ▶`);
+      } else if (c.s2_2020) {
+        setCurtainImages(c.s2_2020, `◀ ${c.code} Sentinel-2 2020 (estación seca)`, s24, `${c.code} Sentinel-2 2024 (estación seca) ▶`);
       } else {
-        setCurtainImages(c.raw_10m, `◀ ${c.code} Sentinel-2 10m Crudo (${c.date})`, c.sr_truecolor, `${c.code} SISR ilustrativa (sin verdad local) ▶`);
+        setCurtainImages(c.raw_10m, `◀ ${c.code} Sentinel-2 10 m (${c.date})`, c.raw_10m, `${c.code} Sentinel-2 10 m ▶`);
       }
     }
 
@@ -852,6 +1013,7 @@
       coffeeMode = mode;
       document.getElementById('coffee-mode-opt').classList.toggle('active', mode === 'opt');
       document.getElementById('coffee-mode-sar').classList.toggle('active', mode === 'sar');
+      document.getElementById('coffee-mode-det').classList.toggle('active', mode === 'det');
       refreshCoffeeCurtain();
     };
 
@@ -891,8 +1053,8 @@
       fuentecen: (SR.fuentecen_sr && SR.fuentecen_sr.honest_eval && SR.fuentecen_sr.honest_eval.summary_es) || "🔬 [Fuentecén · límite medido]:\nCon Sentinel-2 solo (bicúbica, SISR o MISR de 16 órbitas) la resolución efectiva medida contra PNOA independiente se queda en ~10 m. El detalle de 25 cm solo llega de una ortofoto PNOA anterior, y solo donde el terreno no ha cambiado: eso hace la Fusión con puerta de cambio.",
       madring: "🏎️ [Circuito F1 Madring · IFEMA – Valdebebas]:\n⚠️ Limitación medida: la pista mide 12–15 m de ancho, aproximadamente un píxel de Sentinel-2, y la puerta de cambio (que trabaja a 10 m) no detecta bien cambios lineales tan finos. En la fusión de 2026 parte del trazado queda tapado por la PNOA 2023 (antes de las obras). En obras de superficie (urbanizaciones, desmontes) sí funciona: detecta el 57 % del cambio real en 5 obras de Madrid y la A-11. Para ver la obra, usa el modo Sentinel-2 10 m. Cada fotograma combina la ortofoto PNOA anterior a la captura (zonas sin cambio) con Sentinel-2 a 10 m (zonas en obra). El % de cada hito es el área que la puerta aprendida marca como cambio; no se ha validado con verdad de campo en Madrid. Nota: las capturas de invierno se comparan con un verano del año del ancla y pueden marcar más cambio estacional.",
       a11: "🛣️ [Autovía del Duero A-11]:\nSerie 2017–2026 con la ortofoto PNOA anterior a cada captura y Sentinel-2 a 10 m donde la puerta detecta cambio (desmontes, firme). Las etiquetas de cada fase están escritas a mano, no las detecta el algoritmo.",
-      harvests: "🍇 [Vendimias Oficiales D.O. Ribera del Duero 2017–2026]:\nLas 3 ventanas fenológicas de Sentinel-2 explican el 64.2% de la varianza interanual de kilos cosechados (R² = 0.642, error ciego LOOCV = ±16.64 M kg), capturando tanto la helada de 2017 (55.26 M kg) como el récord de 2025 (129.56 M kg).",
-      coffee: "☕ [Anexo Cafetalero · Brasil, Vietnam y Honduras]:\nAquí no hay ortofoto de referencia: las imágenes SISR son ilustrativas (en la Ribera, la misma red no baja de ~10 m de resolución efectiva). El caso se abordará con detección de cambio sobre Sentinel-2/Sentinel-1 a su resolución nativa.",
+      harvests: "🍇 [Vendimias D.O. Ribera del Duero 2017–2026 · resultado negativo medido]:\nNDVI de la viña con todas las pasadas despejadas de Sentinel-2 en 7 pueblos frente a los kilos oficiales del Consejo Regulador. Prediciendo cada año sin verlo, el vigor de julio falla de media ±17,6 M kg; una simple tendencia lineal, ±17,5. Con 10 años no hay señal útil: en 2024 la helada dejó mucha hoja y poco racimo. Informe: data/st3lla_sr/eval/COSECHAS.md.",
+      coffee: "☕ [Pilar 3 · Pérdida de bosque 2020→2024 vs Hansen GFC]:\nSentinel-2 a resolución nativa (sin super-resolución). ΔNBR < −0,15 en bosque de 2020. Brasil F1 0.666, Honduras F1 0.464, Vietnam F1 0.153 (allí Sentinel-2 marca mucha más pérdida que Hansen: plantaciones podadas o replantadas). Hansen es otro producto satelital, no verdad de campo. Informe: data/st3lla_sr/eval/CAFE.md.",
     };
 
     function activateTab(tabKey) {
@@ -900,6 +1062,7 @@
       document.querySelectorAll('#main-tabs .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabKey));
       document.querySelectorAll('.tab-section').forEach(s => s.classList.toggle('active', s.id === `sec-${tabKey}`));
       document.getElementById('lms-output').textContent = STATIC_NOTES[tabKey] || STATIC_NOTES.fuentecen;
+      showAerialFor(tabKey);
 
       if (tabKey === 'fuentecen') {
         switchStageMode('curtain');

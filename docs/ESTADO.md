@@ -22,15 +22,34 @@ Ahora está en `fuentecen_sr.levels_benchmark_retirado` del master JSON. La web 
 **Lectura:** hoy, ninguna técnica sin referencia supera de forma significativa a la bicúbica. Esto es en sí
 un hallazgo valioso sobre el límite, pero la web lo presenta como mejoras de 10 m → 2,2 m / 1,7 m.
 
-### Cosechas Ribera del Duero (`ribera_harvest_correlation.metrics`)
+### Cosechas Ribera del Duero (B-05/B-06, 2026-12-07 · `eval/COSECHAS.md`)
 
-| Métrica | Valor |
-|---|---|
-| Años | 10 (2017-2026) |
-| R² en muestra | 0,77 |
-| **R² LOOCV (fuera de muestra)** | **0,312** |
-| MAE LOOCV | ±13,98 M kg |
-| MAPE LOOCV | 15,6 % |
+NDVI mediano de todas las pasadas despejadas sobre una máscara de viña (proxy fenológico, 4.854 ha en 7 pueblos) frente a
+los kilos oficiales (Consejo Regulador; 2026 provisional). Validación dejando un año fuera, 2017-2026.
+
+| Modelo | MAE (M kg) | R² LOYO |
+|---|---|---|
+| Tendencia lineal (mejor trivial) | 17,52 | −0,39 |
+| Media del resto de años | 17,90 | −0,24 |
+| **NDVI de julio (principal, pre-registrado)** | **17,59** | **−0,31** |
+| Modelo antiguo de la web (1 escena, valores por defecto) | 15,33 | 0,03 |
+
+**Lectura:** resultado negativo. Con 10 años, el vigor de la viña no anticipa la cosecha mejor que una tendencia; 2024
+(helada → mucha hoja, poco racimo) es el gran error. Las cifras anteriores (R² 0,312 LOOCV, 0,77 en muestra) quedan
+retiradas: usaban kilos sin fuente y valores fijos cuando faltaba escena (2017 mayo).
+
+### Pérdida de bosque en zonas cafeteras (B-10, 2026-12-07 · `eval/CAFE.md`)
+
+Sentinel-2 2020→2024 (ΔNBR < −0,15, umbral fijo) en bosque de 2020 según Hansen, contra la pérdida Hansen 2021-2024.
+
+| Sitio | Precisión | Recall | F1 |
+|---|---|---|---|
+| Brasil (Rondônia) | 0,58 | 0,78 | 0,67 |
+| Honduras (Olancho) | 0,51 | 0,43 | 0,46 |
+| Vietnam (Đắk Lắk) | 0,09 | 0,68 | 0,15 |
+
+En Vietnam S2 marca 8 veces más pérdida que Hansen: el «bosque» de 2020 incluye plantaciones (café, caucho) que se podan
+o replantan. Hansen es otro producto satelital, no verdad de campo.
 
 ### Evaluación honesta de Fuentecén (B-02/B-03, 2026-12-06)
 
@@ -183,15 +202,18 @@ Olivares de Duero) × 3 pares = 15 casos, más los 21 de la Ribera. LOSO sobre 1
 | H-02 | 🔴 Alta | RefSR usa la PNOA `fcn_gt` como referencia **y** se evalúa contra esa misma PNOA → SSIM 0,89 circular. **Cuantificado el 2026-12-06: SSIM real 0,35-0,52.** Cifra circular retirada de la web en local, pendiente de desplegar | `st3lla_sequential_pipeline.py` (~l. 831, 869-886) | B-02 |
 | H-03 | 🟠 Media | En la evaluación "a ciegas" el color de la entrada se ajusta con la verdad (`ref_rgb_128=fcn_gt_128`) | mismo bloque | B-02 |
 | H-04 | 🟠 Media | Las imágenes `*_hybrid` / RefSR de fechas nuevas son textura PNOA antigua recoloreada; en la web parecen fotos reales de esa fecha. (La fusión B-18 tampoco es una foto de la fecha nueva: debe etiquetarse como "PNOA AAAA donde no hay cambio + Sentinel-2 donde sí") | `structural_refsr`, `app.html`, `index.html` | B-04 |
-| H-05 | 🟠 Media | Regresión de cosechas con 10 observaciones; se destaca el R² en muestra; no hay modelo trivial de comparación; valores por defecto silenciosos si falta escena | `train_st3lla_superres.py::run_phase3…`, `run_stage3` | B-05 |
-| H-06 | 🟠 Media | Cifras "oficiales" de cosecha escritas a mano sin fuente por año (verificar 2025-2026) | `OFFICIAL_RIBERA_HARVESTS` | B-06 |
+| H-05 | 🟠 Media | Regresión de cosechas con 10 observaciones; se destaca el R² en muestra; no hay modelo trivial de comparación; valores por defecto silenciosos si falta escena. **Cerrado el 2026-12-07** (`harvest_eval.py`): sin valores por defecto y contra triviales → no gana | `train_st3lla_superres.py::run_phase3…`, `run_stage3` | B-05 |
+| H-06 | 🟠 Media | Cifras "oficiales" de cosecha escritas a mano sin fuente por año (verificar 2025-2026). **Cerrado el 2026-12-07**: CSV con fuente por año; 2017 y el «récord» de 2025 corregidos | `OFFICIAL_RIBERA_HARVESTS` | B-06 |
 | H-07 | 🟡 Baja | Etiquetas de hitos de obra (Madring/A-11) narrativas, no detectadas | `st3lla_sequential_pipeline.py::run_stage2` | B-09 |
-| H-08 | 🔴 Alta | Tiles de deforestación v1 **sintéticas** (seno + ruido) guardadas como `deforestation_*_s2.png` | `scripts/legacy_v1/analyze_use_cases.py` | B-07 |
+| H-08 | 🔴 Alta | Tiles de deforestación v1 **sintéticas** (seno + ruido) guardadas como `deforestation_*_s2.png`. **Renombradas a `*_SINTETICO_*` el 2026-12-07**; el anexo usa ahora imágenes Sentinel-2 reales 2020/2024 | `scripts/legacy_v1/analyze_use_cases.py` | B-07 |
 | H-09 | 🟡 Baja | Desfase de fechas S2/S1 en el caso café (Brasil: S2 2024-09, S1 2025-12) | `run_stage4` | B-10 |
 | H-10 | 🟡 Baja | README antiguo citaba R² 0,642 / MAE 16,64 (desactualizado). **Corregido** en la reestructuración del 2026-12-06 | `README.md` | — |
 | H-11 | 🟠 Media | `estimate_subpixel_shift` no resuelve desplazamientos sub-píxel: devuelve 0 por debajo de ~0,5 px y redondea al entero los mayores (1,5 → 2,0). El "co-registro sub-píxel" de MISR y de la alineación S2↔PNOA del entrenamiento no ha funcionado | `train_st3lla_superres.py::estimate_subpixel_shift` | B-19 |
 | H-12 | 🟠 Media | La salida de DeepMISR-16 está desplazada ~1,5-2 px a 1,5 m (≈3 m) respecto a la verdad, de forma consistente en ambos pares | `ST3LLA_DeepMISR16_SRNet8x` / pila de entrada | B-20 |
 | H-14 | 🟠 Media (caso 2) | La puerta no detecta cambios lineales finos (≈1 píxel de S2): en Madring 2026 la fusión oculta parte de la pista. En obras de superficie sí funciona (B-24: 57 % del cambio, AUC 0,89) | `fusion_runtime.py`, `change_gate_prod.json` | B-25 |
+| H-15 | 🟠 Media | `sigpac_vineyards.js` llevaba rendimiento, grado Baumé e IPT por parcela calculados con una fórmula sobre MSAVI (`legacy_v1/run_full_pipeline.py`), no medidos. La web no los mostraba. **Retirados el 2026-12-07.** La clasificación vaso/espaldera tampoco está validada | `data/sigpac_vineyards.js` | — |
+| H-16 | 🟠 Media | Corrección BOA heurística (mediana > 1020 → −1000) aunque earth-search ya la aplica: posible sesgo en NIR/SWIR desde 2022 | `train_st3lla_superres.py::read_cog_raw_grid`, `fix_colors…::read_s2_band_clean` | B-26 |
+| H-17 | 🟡 Baja | Serie A-11 (Castrillo de la Vega): la etiqueta «2025 · Puesta en servicio» era falsa; el tramo de 2,4 km abrió el 22-06-2026. **Etiquetas sustituidas por fecha + estado documentado el 2026-12-07** | `st3lla_master_data.json::a11_evolution` | B-09 |
 | H-13 | 🟡 Baja | La red SISR depende de recibir color ajustado a una PNOA: con el color propio de S2 pierde 1,6 dB frente a la bicúbica | entrenamiento `align_s2_to_pnoa` | B-20 |
 
 ## 3. Lo que sí está bien

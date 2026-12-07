@@ -1,0 +1,98 @@
+{
+  "umbral_dnbr": -0.15,
+  "sitios": [
+    {
+      "code": "BRA",
+      "scenes": {
+        "2020": 15,
+        "2024": 15
+      },
+      "observed_pct": 99.7,
+      "forest2020_ha": 6364,
+      "hansen_loss_ha": 215,
+      "hansen_loss_observed_ha": 215,
+      "s2_loss_ha": 288,
+      "precision": 0.582,
+      "recall": 0.78,
+      "f1": 0.666,
+      "iou": 0.5,
+      "tp": 2198,
+      "fp": 1580,
+      "fn": 620,
+      "f1_por_umbral": {
+        "-0.05": 0.467,
+        "-0.1": 0.605,
+        "-0.15": 0.666,
+        "-0.2": 0.695,
+        "-0.3": 0.669
+      },
+      "tiles": {
+        "s2_2020": "data/st3lla_sr/tiles/brazil_coffee_s2_2020.jpg",
+        "s2_2024": "data/st3lla_sr/tiles/brazil_coffee_s2_2024.jpg",
+        "deteccion": "data/st3lla_sr/tiles/brazil_coffee_deteccion_vs_hansen.jpg"
+      }
+    },
+    {
+      "code": "VNM",
+      "scenes": {
+        "2020": 15,
+        "2024": 15
+      },
+      "observed_pct": 98.3,
+      "forest2020_ha": 3715,
+      "hansen_loss_ha": 51,
+      "hansen_loss_observed_ha": 51,
+      "s2_loss_ha": 404,
+      "precision": 0.086,
+      "recall": 0.681,
+      "f1": 0.153,
+      "iou": 0.083,
+      "tp": 462,
+      "fp": 4889,
+      "fn": 216,
+      "f1_por_umbral": {
+        "-0.05": 0.066,
+        "-0.1": 0.102,
+        "-0.15": 0.153,
+        "-0.2": 0.22,
+        "-0.3": 0.323
+      },
+      "tiles": {
+        "s2_2020": "data/st3lla_sr/tiles/vietnam_coffee_s2_2020.jpg",
+        "s2_2024": "data/st3lla_sr/tiles/vietnam_coffee_s2_2024.jpg",
+        "deteccion": "data/st3lla_sr/tiles/vietnam_coffee_deteccion_vs_hansen.jpg"
+      }
+    },
+    {
+      "code": "HND",
+      "scenes": {
+        "2020": 15,
+        "2024": 10
+      },
+      "observed_pct": 100.0,
+      "forest2020_ha": 11502,
+      "hansen_loss_ha": 744,
+      "hansen_loss_observed_ha": 744,
+      "s2_loss_ha": 631,
+      "precision": 0.506,
+      "recall": 0.429,
+      "f1": 0.464,
+      "iou": 0.302,
+      "tp": 4267,
+      "fp": 4172,
+      "fn": 5684,
+      "f1_por_umbral": {
+        "-0.05": 0.361,
+        "-0.1": 0.45,
+        "-0.15": 0.464,
+        "-0.2": 0.422,
+        "-0.3": 0.246
+      },
+      "tiles": {
+        "s2_2020": "data/st3lla_sr/tiles/honduras_coffee_s2_2020.jpg",
+        "s2_2024": "data/st3lla_sr/tiles/honduras_coffee_s2_2024.jpg",
+        "deteccion": "data/st3lla_sr/tiles/honduras_coffee_deteccion_vs_hansen.jpg"
+      }
+    }
+  ]
+}

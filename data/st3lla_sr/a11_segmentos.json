@@ -1,0 +1,566 @@
+{
+ "meta": {
+  "fuente_tabla": "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439",
+  "fuente_trazado": "© OpenStreetMap contributors (ODbL), Overpass, 2026-12-07",
+  "nota": "Ventanas aproximadas a partir del trazado OSM y de los extremos geocodificados. Estado y años según Wikipedia y prensa; verificar con el Ministerio de Transportes antes de usarlos como dato oficial.",
+  "km_total_catalogo": 374.5
+ },
+ "tramos": [
+  {
+   "id": "so_rabanos_mallona",
+   "nombre": "Los Rábanos – La Mallona (Soria)",
+   "desde": "Los Rábanos",
+   "hasta": "La Mallona",
+   "km": 20.6,
+   "estado": "proyecto",
+   "apertura": null,
+   "bbox": [
+    -2.7223,
+    41.7106,
+    -2.4726,
+    41.722
+   ],
+   "geometria": "recta entre extremos (sin trazado en OSM)",
+   "comparar": {
+    "antes": "PNOA2008",
+    "despues": "actual"
+   },
+   "fuentes": [
+    "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
+   ]
+  },
+  {
+   "id": "so_mallona_ventanueva",
+   "nombre": "La Mallona – Venta Nueva",
+   "desde": "La Mallona",
+   "hasta": "Venta Nueva",
+   "km": 5.9,
+   "estado": "servicio",
+   "apertura": 2019,
+   "bbox": [
+    -2.8022,
+    41.6962,
+    -2.7033,
+    41.7274
+   ],
+   "geometria": "osm + extremos",
+   "comparar": {
+    "antes": "PNOA2016",
+    "despues": "actual"
+   },
+   "fuentes": [
+    "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
+   ]
+  },
+  {
+   "id": "so_ventanueva_santiuste",
+   "nombre": "Venta Nueva – Santiuste",
+   "desde": "Venta Nueva",
+   "hasta": "Santiuste",
+   "km": 16.0,
+   "estado": "servicio",
+   "apertura": 2022,
+   "bbox": [
+    -2.9804,
+    41.6086,
+    -2.7462,
+    41.7153
+   ],
+   "geometria": "osm + extremos",
+   "comparar": {
+    "antes": "PNOA2019",
+    "despues": "actual"
+   },
+   "fuentes": [
+    "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
+   ]
+  },
+  {
+   "id": "so_santiuste_burgo",
+   "nombre": "Santiuste – El Burgo de Osma Este",
+   "desde": "Santiuste",
+   "hasta": "El Burgo de Osma",
+   "km": 8.5,
+   "estado": "servicio",
+   "apertura": 2019,
+   "bbox": [
+    -3.0972,
+    41.5829,
+    -2.9313,
+    41.6391
+   ],
+   "geometria": "osm + extremos",
+   "comparar": {
+    "antes": "PNOA2016",
+    "despues": "actual"
+   },
+   "fuentes": [
+    "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
+   ]
+  },
+  {
+   "id": "so_burgo_sanesteban",
+   "nombre": "El Burgo de Osma – San Esteban de Gormaz",
+   "desde": "El Burgo de Osma",
+   "hasta": "San Esteban de Gormaz",
+   "km": 9.2,
+   "estado": "servicio",
+   "apertura": 2023,
+   "bbox": [
+    -3.2333,
+    41.5647,
+    -3.039,
+    41.6004
+   ],
+   "geometria": "osm + extremos",
+   "comparar": {
+    "antes": "PNOA2020",
+    "despues": "actual"
+   },
+   "fuentes": [
+    "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
+   ]
+  },
+  {
+   "id": "so_sanesteban_langa",
+   "nombre": "San Esteban de Gormaz – Langa de Duero",
+   "desde": "San Esteban de Gormaz",
+   "hasta": "Langa de Duero",
+   "km": 12.8,
+   "estado": "servicio",
+   "apertura": 2020,
+   "bbox": [
+    -3.4307,
+    41.5673,
+    -3.1746,
+    41.6191
+   ],
+   "geometria": "osm + extremos",
+   "comparar": {
+    "antes": "PNOA2017",
+    "despues": "actual"
+   },
+   "fuentes": [
+    "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
+   ]
+  },
+  {
+   "id": "so_langa_aranda",
+   "nombre": "Langa de Duero – Aranda de Duero Este",
+   "desde": "Langa de Duero",
+   "hasta": "Aranda de Duero",
+   "km": 22.3,
+   "estado": "obras",
+   "apertura": "prevista 2028-2029",
+   "bbox": [
+    -3.6891,
+    41.6003,
+    -3.3723,
+    41.6755
+   ],
+   "geometria": "osm + extremos",
+   "comparar": {
+    "antes": "PNOA2017",
+    "despues": "actual"
+   },
+   "fuentes": [
+    "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
+   ]
+  },
+  {
+   "id": "bu_variante_aranda",
+   "nombre": "Variante de Aranda de Duero",
+   "desde": "Aranda de Duero",
+   "hasta": "Castrillo de la Vega",
+   "km": 13.7,
+   "estado": "servicio",
+   "apertura": 2015,
+   "bbox": [
+    -3.8033,
+    41.6301,
+    -3.6811,
+    41.6755
+   ],
+   "geometria": "osm + extremos",
+   "comparar": {
+    "antes": "PNOA2012",
+    "despues": "actual"
+   },
+   "fuentes": [
+    "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
+   ]
+  },
+  {
+   "id": "bu_castrillo_2026",
+   "nombre": "Variante de Aranda – Castrillo de la Vega (2,4 km)",
+   "desde": "Castrillo de la Vega",
+   "hasta": "Castrillo de la Vega",
+   "km": 2.4,
+   "estado": "servicio",
+   "apertura": 2026,
+   "bbox": [
+    -3.8088,
+    41.6292,
+    -3.7554,
+    41.656
+   ],
+   "geometria": "osm + extremos",
+   "comparar": {
+    "antes": "PNOA2023",
+    "despues": "actual"
+   },
+   "fuentes": [
+    "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439",
+    "https://www.diariodecastillayleon.es/burgos/260622/107529/a11-extiende-burgos-apertura-nuevo-tramo-aranda-castrillo.html"
+   ]
+  },
+  {
+   "id": "bu_castrillo_quintanilla",
+   "nombre": "Castrillo de la Vega – Quintanilla de Arriba",
+   "desde": "Castrillo de la Vega",
+   "hasta": "Quintanilla de Arriba",
+   "km": 39.8,
+   "estado": "proyecto",
+   "apertura": null,
+   "bbox": [
+    -4.2222,
+    41.6157,
+    -3.7766,
+    41.656
+   ],
+   "geometria": "recta entre extremos (sin trazado en OSM)",
+   "comparar": {
+    "antes": "PNOA2008",
+    "despues": "actual"
+   },
+   "fuentes": [
+    "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
+   ]
+  },
+  {
+   "id": "va_quintanilla_sanbernardo",
+   "nombre": "Quintanilla de Arriba – San Bernardo",
+   "desde": "Quintanilla de Arriba",
+   "hasta": "San Bernardo",
+   "km": 4.0,
+   "estado": "obras",
+   "apertura": "prevista finales de 2026",
+   "bbox": [
+    -4.285,
+    41.6138,
+    -4.2142,
+    41.6482
+   ],
+   "geometria": "osm + extremos",
+   "comparar": {
+    "antes": "PNOA2017",
+    "despues": "actual"
+   },
+   "fuentes": [
+    "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439",
+    "https://www.elespanol.com/castilla-y-leon/region/valladolid/20260821/puente-inaugura-nuevos-kilometros-a-11-tudela-duero-quintanilla-provincia-valladolid/1003744359259_0.html"
+   ]
+  },
+  {
+   "id": "va_sanbernardo_olivares",
+   "nombre": "San Bernardo – Olivares de Duero",
+   "desde": "San Bernardo",
+   "hasta": "Olivares de Duero",
+   "km": 10.5,
+   "estado": "servicio",
+   "apertura": 2026,
+   "bbox": [
+    -4.3837,
+    41.6198,
+    -4.2343,
+    41.6613
+   ],
+   "geometria": "osm + extremos",
+   "comparar": {
+    "antes": "PNOA2023",
+    "despues": "actual"
+   },
+   "fuentes": [
+    "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439",
+    "https://www.elespanol.com/castilla-y-leon/region/valladolid/20260821/puente-inaugura-nuevos-kilometros-a-11-tudela-duero-quintanilla-provincia-valladolid/1003744359259_0.html"
+   ]
+  },
+  {
+   "id": "va_olivares_tudela",
+   "nombre": "Olivares de Duero – Tudela de Duero",
+   "desde": "Olivares de Duero",
+   "hasta": "Tudela de Duero",
+   "km": 20.2,
+   "estado": "servicio",
+   "apertura": 2026,
+   "bbox": [
+    -4.6077,
+    41.5797,
+    -4.3567,
+    41.6613
+   ],
+   "geometria": "osm + extremos",
+   "comparar": {
+    "antes": "PNOA2023",
+    "despues": "actual"
+   },
+   "fuentes": [
+    "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439",
+    "https://www.elespanol.com/castilla-y-leon/region/valladolid/20260821/puente-inaugura-nuevos-kilometros-a-11-tudela-duero-quintanilla-provincia-valladolid/1003744359259_0.html"
+   ]
+  },
+  {
+   "id": "va_tudela_cisterniga",
+   "nombre": "Tudela de Duero – La Cistérniga (desdoblada en 2002)",
+   "desde": "Tudela de Duero",
+   "hasta": "La Cistérniga",
+   "km": 10.7,
+   "estado": "servicio",
+   "apertura": 2002,
+   "bbox": [
+    -4.697,
+    41.5797,
+    -4.5557,
+    41.6239
+   ],
+   "geometria": "osm + extremos",
+   "comparar": {
+    "antes": "Nacional_1981-1986",
+    "despues": "actual"
+   },
+   "fuentes": [
+    "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
+   ]
+  },
+  {
+   "id": "va_ronda_sur",
+   "nombre": "Ronda Exterior Sur de Valladolid (VA-30)",
+   "desde": "La Cistérniga",
+   "hasta": "Arroyo de la Encomienda",
+   "km": 9.5,
+   "estado": "servicio",
+   "apertura": 2010,
+   "bbox": [
+    -4.785,
+    41.5984,
+    -4.6584,
+    41.6251
+   ],
+   "geometria": "osm + extremos",
+   "comparar": {
+    "antes": "PNOA2007",
+    "despues": "actual"
+   },
+   "fuentes": [
+    "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
+   ]
+  },
+  {
+   "id": "va_arroyo_tordesillas",
+   "nombre": "Arroyo de la Encomienda – Tordesillas (con la A-62)",
+   "desde": "Arroyo de la Encomienda",
+   "hasta": "Tordesillas",
+   "km": 25.5,
+   "estado": "servicio",
+   "apertura": 1989,
+   "bbox": [
+    -5.0291,
+    41.4969,
+    -4.777,
+    41.6251
+   ],
+   "geometria": "osm + extremos",
+   "comparar": {
+    "antes": "Nacional_1981-1986",
+    "despues": "actual"
+   },
+   "fuentes": [
+    "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
+   ]
+  },
+  {
+   "id": "va_tordesillas_villaester",
+   "nombre": "Tordesillas – Villaester",
+   "desde": "Tordesillas",
+   "hasta": "Villaester",
+   "km": 16.9,
+   "estado": "servicio",
+   "apertura": 2003,
+   "bbox": [
+    -5.241,
+    41.4969,
+    -4.9965,
+    41.526
+   ],
+   "geometria": "osm + extremos",
+   "comparar": {
+    "antes": "Nacional_1981-1986",
+    "despues": "actual"
+   },
+   "fuentes": [
+    "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
+   ]
+  },
+  {
+   "id": "za_villaester_toro",
+   "nombre": "Villaester – Toro",
+   "desde": "Villaester",
+   "hasta": "Toro",
+   "km": 14.7,
+   "estado": "servicio",
+   "apertura": 2004,
+   "bbox": [
+    -5.398,
+    41.4981,
+    -5.2265,
+    41.5257
+   ],
+   "geometria": "osm + extremos",
+   "comparar": {
+    "antes": "Nacional_1981-1986",
+    "despues": "actual"
+   },
+   "fuentes": [
+    "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
+   ]
+  },
+  {
+   "id": "za_toro_zamora",
+   "nombre": "Toro – Zamora Este",
+   "desde": "Toro",
+   "hasta": "Zamora",
+   "km": 32.3,
+   "estado": "servicio",
+   "apertura": 2005,
+   "bbox": [
+    -5.8014,
+    41.5123,
+    -5.39,
+    41.5413
+   ],
+   "geometria": "osm + extremos",
+   "comparar": {
+    "antes": "Nacional_1981-1986",
+    "despues": "actual"
+   },
+   "fuentes": [
+    "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
+   ]
+  },
+  {
+   "id": "za_ronda_norte",
+   "nombre": "Zamora Este – Ronda Norte de Zamora",
+   "desde": "Zamora",
+   "hasta": "Zamora",
+   "km": 11.1,
+   "estado": "servicio",
+   "apertura": 2010,
+   "bbox": [
+    -5.8069,
+    41.5123,
+    -5.7631,
+    41.5448
+   ],
+   "geometria": "osm + extremos",
+   "comparar": {
+    "antes": "PNOA2007",
+    "despues": "actual"
+   },
+   "fuentes": [
+    "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
+   ]
+  },
+  {
+   "id": "za_zamora_ricobayo",
+   "nombre": "Zamora – Ricobayo",
+   "desde": "Zamora",
+   "hasta": "Ricobayo",
+   "km": 17.2,
+   "estado": "proyecto",
+   "apertura": null,
+   "bbox": [
+    -5.9887,
+    41.5123,
+    -5.7696,
+    41.5305
+   ],
+   "geometria": "recta entre extremos (sin trazado en OSM)",
+   "comparar": {
+    "antes": "PNOA2008",
+    "despues": "actual"
+   },
+   "fuentes": [
+    "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
+   ]
+  },
+  {
+   "id": "za_ricobayo_fonfria",
+   "nombre": "Ricobayo – Fonfría",
+   "desde": "Ricobayo",
+   "hasta": "Fonfría",
+   "km": 16.3,
+   "estado": "proyecto",
+   "apertura": null,
+   "bbox": [
+    -6.175,
+    41.5225,
+    -5.9807,
+    41.6458
+   ],
+   "geometria": "recta entre extremos (sin trazado en OSM)",
+   "comparar": {
+    "antes": "PNOA2008",
+    "despues": "actual"
+   },
+   "fuentes": [
+    "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
+   ]
+  },
+  {
+   "id": "za_fonfria_alcanices",
+   "nombre": "Fonfría – Alcañices",
+   "desde": "Fonfría",
+   "hasta": "Alcañices",
+   "km": 17.8,
+   "estado": "proyecto",
+   "apertura": null,
+   "bbox": [
+    -6.3697,
+    41.6378,
+    -6.167,
+    41.702
+   ],
+   "geometria": "recta entre extremos (sin trazado en OSM)",
+   "comparar": {
+    "antes": "PNOA2008",
+    "despues": "actual"
+   },
+   "fuentes": [
+    "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
+   ]
+  },
+  {
+   "id": "za_alcanices_portugal",
+   "nombre": "Alcañices – San Martín del Pedroso – frontera",
+   "desde": "Alcañices",
+   "hasta": "San Martín del Pedroso",
+   "km": 16.6,
+   "estado": "proyecto",
+   "apertura": "último 1,5 km en obras, prevista sept. 2027",
+   "bbox": [
+    -6.5578,
+    41.694,
+    -6.3617,
+    41.7345
+   ],
+   "geometria": "recta entre extremos (sin trazado en OSM)",
+   "comparar": {
+    "antes": "PNOA2008",
+    "despues": "actual"
+   },
+   "fuentes": [
+    "https://es.wikipedia.org/w/index.php?title=Autov%C3%ADa_del_Duero&oldid=175319439"
+   ]
+  }
+ ]
+}
