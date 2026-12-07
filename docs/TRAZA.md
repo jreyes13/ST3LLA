@@ -9,12 +9,12 @@ reescribe es *Estado de traspaso*. Protocolo completo en [`../AGENTS.md`](../AGE
 
 ## Estado de traspaso (reescribir al final de cada sesión)
 
-- **Última actualización:** 2026-12-07 17:00 · Claude
+- **Última actualización:** 2026-12-07 17:10 · Claude
 - **Rama / commit base:** `main` @ `58351e6` (portada en tres pilares, Estudio con fotos aéreas PNOA, casos 1-3), **desplegado** el 2026-12-07 con permiso de jreyes13. Sin push a GitHub (jreyes13 lo hace con GitHub Desktop).
 - **Qué funciona:** portada con menú simple y tres pilares; Estudio con mapa de fotos aéreas (PNOA 2004-2024, vuelos de 1956, 1973-86 y 1981-86) y cortinilla; SIGPAC solo en Vendimias; A-11 completa (24 tramos, `a11_trazado.js`); `harvest_eval.py`, `coffee_eval.py`, `build_a11_segments.py`.
 - **Qué se sabe ya:** pilar 1a igual que antes (fusión PNOA + S2 es lo único que gana). Pilar 1b: **negativo**, el NDVI de julio no gana a una tendencia lineal (MAE 17,6 vs 17,5 M kg). Pilar 3: S2 vs Hansen F1 0,67 (Brasil), 0,46 (Honduras), 0,15 (Vietnam).
 - **Qué no está validado:** máscara de viña (solo recoge el 29 % de los recintos SIGPAC de Fuentecén); ventanas de tramos de la A-11 aproximadas; estado/años de la A-11 según Wikipedia y prensa; Sentinel-1 en café; corrección BOA heurística del pipeline (H-16 → B-26).
-- **A-11 (sin desplegar):** vista general + vuelos medidos por tramo en el Estudio, commit local pendiente de despliegue con permiso.
+- **A-11:** vista general + vuelos medidos por tramo en el Estudio, `53e667d`, **desplegado** el 2026-12-07 con permiso de jreyes13.
 - **Siguiente paso recomendado:** push a GitHub de los commits pendientes (tiles sintéticas antiguas ya borradas del servidor, 404 comprobado). Después B-26 (BOA), B-27 (cosechas v2 con SIGPAC de la D.O.), series S2 por tramo de la A-11 y B-25.
 - **Regla para no hacer trampas:** validar en sitios/años no vistos; modelo principal y umbrales fijados antes de ver la prueba; siempre contra un modelo trivial.
 - **No tocar sin avisar:** rutas de `scripts/copernicus/` y `data/st3lla_sr/` (Control Panel de WINE3ai). Despliegue solo con permiso explícito de jreyes13.
@@ -237,3 +237,13 @@ reescribe es *Estado de traspaso*. Protocolo completo en [`../AGENTS.md`](../AGE
 - **Problemas / dudas:** Overpass saturado; se usó el trazado descargado a las 10:39 del mismo día.
 - **Commit(s):** este.
 - **Siguiente paso:** desplegar con permiso; series Sentinel-2 por tramo.
+
+### 2026-12-07 17:10 · Claude · Despliegue de la A-11 completa
+- **Objetivo:** publicar `53e667d` («Yes, deploy», jreyes13).
+- **Backlog:** B-08 desplegado.
+- **Cambios:** `scripts/deploy_st3lla.sh` (≈73 kB enviados).
+- **Resultados / métricas:** comprobado en vivo: 24 tramos, vista «Toda la A-11» con OSM Humanitario, 11 miniaturas en Venta Nueva–Santiuste (10 vuelos + actual), sin errores de consola.
+- **Decisiones:** ninguna nueva.
+- **Problemas / dudas:** ninguno.
+- **Commit(s):** este registro.
+- **Siguiente paso:** push desde GitHub Desktop; series Sentinel-2 por tramo de la A-11; B-26, B-27, B-25.
